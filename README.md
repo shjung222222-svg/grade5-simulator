@@ -3,6 +3,7 @@
 2022 개정 교육과정·내신 5등급제(2028학년도 대입부터 적용)를 기준으로 내신을 계산하고, 고교학점제 선택과목 조합까지 확인하는 **설치 없는 단일 HTML 웹 계산기**입니다.
 
 - 라이브: https://shjung222222-svg.github.io/grade5-simulator/
+- 개인정보처리방침: https://shjung222222-svg.github.io/grade5-simulator/privacy.html
 - 코드: `index.html` 한 파일 (빌드 도구·서버·외부 라이브러리 없음)
 
 ## 기능
