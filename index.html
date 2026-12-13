@@ -1,0 +1,944 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#F8F7F4" media="(prefers-color-scheme:light)">
+<meta name="theme-color" content="#14161B" media="(prefers-color-scheme:dark)">
+<title>5등급제 내신 계산기 · 고교 선택과목 조합기</title>
+<meta name="description" content="2028학년도 대입부터 적용되는 내신 5등급제를 단위수 가중 평균으로 바로 계산하고, 2022 개정 교육과정 고교학점제 선택과목 조합까지 맞춰 보는 무료 웹 계산기입니다. 설치 없이 브라우저에서 바로 쓰고, 입력값은 내 기기에만 저장됩니다.">
+<meta name="keywords" content="5등급제, 내신 계산기, 2028 대입, 2029 대입, 고교학점제, 선택과목, 2022 개정 교육과정, 내신 등급, 생기부">
+<meta name="author" content="5등급제 내신 계산기">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://shjung222222-svg.github.io/grade5-simulator/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="5등급제 내신 계산기">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="5등급제 내신 계산기 · 고교 선택과목 조합기">
+<meta property="og:description" content="내신 5등급제 단위수 가중 평균 계산 + 고교학점제 선택과목 조합 시뮬레이터. 설치 없이 브라우저에서 무료로, 입력값은 기기에만 저장.">
+<meta property="og:url" content="https://shjung222222-svg.github.io/grade5-simulator/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="5등급제 내신 계산기 · 고교 선택과목 조합기">
+<meta name="twitter:description" content="내신 5등급제 가중 평균 계산과 고교학점제 선택과목 조합을 한 화면에서. 무료 웹 계산기.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%233A4A9F'/%3E%3Ctext x='50' y='70' font-size='58' font-family='monospace' font-weight='bold' text-anchor='middle' fill='%23FFFFFF'%3E5%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@400;700&family=JetBrains+Mono:wght@400;700&display=swap">
+<style>
+:root{
+  --paper:#F8F7F4; --paper2:#FFFFFF; --paper3:#F1EFE9;
+  --ink:#1A1D24; --ink2:#4B5160; --ink3:#838894;
+  --rule:#E3DFD5; --rule2:#EDEAE2;
+  --indigo:#3A4A9F; --indigo-soft:#EDEFFA;
+  --emerald:#0E7A5F; --emerald-soft:#E7F3EE;
+  --amber:#B4761C; --amber-soft:#FAF1E2;
+  --g1:#0E7A5F; --g2:#3A4A9F; --g3:#6B7488; --g4:#B4761C; --g5:#A8443F;
+  --pill-ink:#FFFFFF;
+  --chipon-bg:#3A4A9F; --chipon-fg:#FFFFFF;
+  --score-bg:#1A1D24; --score-fg:#F8F7F4; --score-dim:#9AA0AC; --score-acc:#6FE3BE;
+  --shadow:0 1px 0 rgba(26,29,36,.035), 0 10px 26px -20px rgba(26,29,36,.45);
+  --mono:'JetBrains Mono','SFMono-Regular',ui-monospace,monospace;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --paper:#14161B; --paper2:#1B1E25; --paper3:#22262F;
+    --ink:#ECEAE4; --ink2:#B4B8C2; --ink3:#7E8491;
+    --rule:#2E333D; --rule2:#262B34;
+    --indigo:#8E9BE8; --indigo-soft:#232A45;
+    --emerald:#4FBF9B; --emerald-soft:#16302A;
+    --amber:#D8A45C; --amber-soft:#2E2619;
+    --g1:#4FC49F; --g2:#8E9BE8; --g3:#8C93A3; --g4:#D8A45C; --g5:#D0837E;
+    --pill-ink:#0E1116;
+    --chipon-bg:#8E9BE8; --chipon-fg:#0E1116;
+    --score-bg:#0C0E12; --score-fg:#ECEAE4; --score-dim:#7C828F; --score-acc:#6FE3BE;
+    --shadow:0 1px 0 rgba(0,0,0,.3), 0 12px 28px -22px #000;
+  }
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%}
+html,body{margin:0;padding:0}
+body{
+  background:var(--paper); color:var(--ink);
+  font-family:'Pretendard Variable',Pretendard,-apple-system,BlinkMacSystemFont,system-ui,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;
+  font-size:15px; line-height:1.5;
+  padding-bottom:calc(30px + env(safe-area-inset-bottom));
+  overflow-x:hidden;
+}
+button{font-family:inherit;font-size:inherit;color:inherit}
+input{font-family:inherit}
+h1,h2,h3{font-family:'Hahmlet','Pretendard Variable',Pretendard,serif;font-weight:700;margin:0}
+.w{max-width:1060px;margin:0 auto;padding:0 16px}
+
+/* ---------- masthead ---------- */
+.masthead{position:relative;overflow:hidden;border-bottom:1.5px solid var(--ink);padding:24px 0 18px;margin-bottom:14px}
+.masthead::before{
+  content:'';position:absolute;inset:0;pointer-events:none;
+  background-image:linear-gradient(var(--rule) 1px,transparent 1px),linear-gradient(90deg,var(--rule) 1px,transparent 1px);
+  background-size:24px 24px;
+  -webkit-mask-image:linear-gradient(150deg,#000 0%,rgba(0,0,0,.5) 45%,transparent 78%);
+  mask-image:linear-gradient(150deg,#000 0%,rgba(0,0,0,.5) 45%,transparent 78%);
+  opacity:.85;
+}
+.mast-in{position:relative}
+.kicker{font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--indigo);font-weight:700}
+.masthead h1{font-size:clamp(23px,6.4vw,33px);line-height:1.22;letter-spacing:-.02em;margin:8px 0 6px}
+.masthead h1 .thin{font-weight:400;color:var(--ink2)}
+.sub{margin:0;color:var(--ink2);font-size:13px;max-width:min(100%,30em)}
+.seal{
+  position:absolute;right:2px;top:22px;transform:rotate(-8deg);
+  border:1.5px solid var(--indigo);border-radius:7px;color:var(--indigo);
+  padding:6px 8px 5px;text-align:center;line-height:1.18;opacity:.55;
+  font-family:var(--mono);font-size:9px;letter-spacing:.06em;font-weight:700;
+}
+.seal span{display:block}
+@media(max-width:420px){ .seal{font-size:8px;padding:5px 6px;top:16px;right:0} }
+
+/* ---------- tabs ---------- */
+.tabs{
+  position:sticky;top:0;z-index:20;display:flex;gap:4px;
+  background:var(--paper);padding:6px 0 0;margin:0 0 12px;
+  border-bottom:1px solid var(--rule);
+}
+.tab{
+  flex:1;min-width:0;appearance:none;border:0;background:transparent;
+  padding:11px 6px 10px;font-size:13.5px;font-weight:600;color:var(--ink3);
+  border-bottom:2.5px solid transparent;border-radius:8px 8px 0 0;
+  cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  transition:color .15s,border-color .15s,background .15s;
+}
+.tab.on{color:var(--ink);border-bottom-color:var(--indigo)}
+.tab:active{background:var(--paper3)}
+
+/* ---------- panels ---------- */
+.panel{background:var(--paper2);border:1px solid var(--rule);border-radius:14px;box-shadow:var(--shadow);min-width:0;overflow:hidden}
+.phead{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:13px 15px 10px}
+.phead h2{font-size:14.5px;letter-spacing:-.01em}
+.phead .hint{font-family:var(--mono);font-size:11px;color:var(--ink3);white-space:nowrap}
+.inst{margin:0;padding:0 15px 10px;font-size:11.5px;color:var(--ink3);line-height:1.45}
+
+/* ---------- semester chips ---------- */
+.semchips{display:flex;gap:6px;overflow-x:auto;padding:2px 1px 12px;scrollbar-width:none;min-width:0}
+.semchips::-webkit-scrollbar{display:none}
+.sem{
+  flex:0 0 auto;appearance:none;border:1px solid var(--rule);background:var(--paper2);
+  border-radius:999px;padding:8px 13px;font-size:12.5px;font-weight:600;color:var(--ink2);
+  cursor:pointer;transition:.15s;
+}
+.sem.on{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.sem:active{transform:scale(.97)}
+
+/* ---------- grid ---------- */
+.calc-grid{display:grid;grid-template-columns:1fr;gap:12px;align-items:start}
+@media(min-width:920px){ .calc-grid{grid-template-columns:1.12fr .88fr} }
+.aside{display:grid;gap:12px;min-width:0}
+
+/* ---------- ledger rows ---------- */
+.thead{display:none}
+.row{
+  display:grid;grid-template-columns:1fr auto;grid-template-areas:"nm del" "pills cred";
+  gap:6px 10px;padding:11px 14px;border-top:1px solid var(--rule2);align-items:center;
+}
+.rname{
+  grid-area:nm;min-width:0;width:100%;border:0;background:transparent;color:var(--ink);
+  font-size:14.5px;font-weight:600;padding:5px 6px;border-radius:7px;
+  border-bottom:1px dashed transparent;
+}
+.rname:focus{outline:none;background:var(--indigo-soft);border-bottom-color:var(--indigo)}
+.pills{grid-area:pills;display:flex;gap:4px;min-width:0}
+.gp{
+  width:31px;height:31px;border-radius:9px;border:1px solid var(--rule);
+  background:var(--paper2);color:var(--ink2);font-family:var(--mono);font-size:12.5px;font-weight:700;
+  cursor:pointer;padding:0;transition:background .12s,color .12s,border-color .12s,transform .1s;
+}
+.gp:active{transform:scale(.92)}
+.gp[aria-pressed="true"]{color:var(--pill-ink);border-color:transparent}
+.gp.g1[aria-pressed="true"]{background:var(--g1)}
+.gp.g2[aria-pressed="true"]{background:var(--g2)}
+.gp.g3[aria-pressed="true"]{background:var(--g3)}
+.gp.g4[aria-pressed="true"]{background:var(--g4)}
+.gp.g5[aria-pressed="true"]{background:var(--g5)}
+.cred{grid-area:cred;display:flex;align-items:center;gap:2px;justify-self:end}
+.cbtn{
+  width:26px;height:26px;border-radius:7px;border:1px solid var(--rule);background:var(--paper2);
+  color:var(--ink2);font-size:14px;line-height:1;cursor:pointer;padding:0;font-family:var(--mono);
+}
+.cbtn:active{background:var(--paper3)}
+.cv{font-family:var(--mono);font-size:13px;font-weight:700;min-width:22px;text-align:center;font-variant-numeric:tabular-nums}
+.del{
+  grid-area:del;width:26px;height:26px;border:0;background:transparent;color:var(--ink3);
+  font-size:13px;cursor:pointer;border-radius:7px;padding:0;justify-self:end;
+}
+.del:active{background:var(--paper3);color:var(--g5)}
+@media(max-width:559px){ .rname{font-size:16px} }
+@media(min-width:560px){
+  .thead{
+    display:grid;grid-template-columns:1fr auto 108px 26px;gap:10px;align-items:center;
+    padding:0 14px 7px;font-family:var(--mono);font-size:10px;letter-spacing:.08em;
+    color:var(--ink3);text-transform:uppercase;border-top:1px solid var(--rule2);padding-top:9px;
+  }
+  .thead span:nth-child(2){text-align:center}
+  .thead span:nth-child(3){text-align:center}
+  .row{grid-template-columns:1fr auto 108px 26px;grid-template-areas:"nm pills cred del"}
+  .cred{justify-self:center}
+  .pills{justify-content:center}
+}
+.addbtn{
+  display:block;width:calc(100% - 28px);margin:12px 14px 14px;padding:11px;border-radius:10px;
+  border:1px dashed var(--rule);background:transparent;color:var(--ink2);font-size:13px;font-weight:600;cursor:pointer;
+}
+.addbtn:active{background:var(--indigo-soft);border-color:var(--indigo);color:var(--indigo)}
+.empty{padding:22px 15px;color:var(--ink3);font-size:13px;text-align:center}
+
+/* ---------- score card ---------- */
+.score{background:var(--score-bg);color:var(--score-fg);border-radius:14px;padding:16px 16px 13px;position:relative;overflow:hidden;min-width:0;box-shadow:inset 0 0 0 1px rgba(255,255,255,.07)}
+.score::after{
+  content:'';position:absolute;right:-40px;top:-50px;width:170px;height:170px;border-radius:50%;
+  background:radial-gradient(circle,rgba(111,227,190,.16),transparent 65%);
+}
+.sk{font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--score-dim);position:relative}
+.sv{display:flex;align-items:baseline;gap:7px;margin:6px 0 2px;position:relative}
+.sv b{font-family:var(--mono);font-size:42px;line-height:1;font-weight:700;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.sv small{font-family:var(--mono);font-size:12px;color:var(--score-dim)}
+.ssub{font-size:11.5px;color:var(--score-dim);min-height:17px}
+.pctchip{
+  display:inline-block;margin-top:9px;font-family:var(--mono);font-size:11px;font-weight:700;
+  color:var(--score-acc);border:1px solid rgba(111,227,190,.45);border-radius:999px;padding:3px 9px;position:relative;
+}
+.sbar{position:relative;height:5px;border-radius:3px;background:rgba(255,255,255,.14);margin:14px 0 5px}
+.sbar i{position:absolute;top:-4px;width:4px;height:13px;border-radius:2px;background:var(--score-acc);transform:translateX(-50%);transition:left .3s ease;box-shadow:0 0 0 3px rgba(111,227,190,.18)}
+.sticks{display:flex;justify-content:space-between;font-family:var(--mono);font-size:9.5px;color:var(--score-dim)}
+
+/* ---------- distribution ---------- */
+.distbody{padding:0 15px 14px}
+#distSvg{display:block;width:100%;height:18px}
+.legend{display:grid;grid-template-columns:1fr;gap:3px 12px;margin-top:10px}
+@media(min-width:420px){.legend{grid-template-columns:1fr 1fr}}
+.lg{display:flex;align-items:center;gap:6px;font-size:11.5px;color:var(--ink2);min-width:0}
+.lg i{width:8px;height:8px;border-radius:2px;flex:0 0 auto}
+.lg b{font-family:var(--mono);font-size:11px;font-weight:700;margin-left:auto}
+.lg em{font-family:var(--mono);font-style:normal;font-size:10.5px;color:var(--ink3);min-width:34px;text-align:right}
+.lg.off{opacity:.35}
+
+/* ---------- tables ---------- */
+table{width:100%;border-collapse:collapse;font-size:12px}
+th{font-family:var(--mono);font-size:9.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink3);font-weight:700;text-align:left;padding:0 15px 6px}
+td{padding:7px 15px;border-top:1px solid var(--rule2);vertical-align:middle}
+td.num,th.num{text-align:right;font-family:var(--mono);font-variant-numeric:tabular-nums}
+tbody tr:first-child td{border-top:1px solid var(--rule2)}
+.gbadge{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:6px;color:var(--pill-ink);font-family:var(--mono);font-size:11px;font-weight:700}
+.gbadge.k1{background:var(--g1)}.gbadge.k2{background:var(--g2)}.gbadge.k3{background:var(--g3)}.gbadge.k4{background:var(--g4)}.gbadge.k5{background:var(--g5)}
+.tnote{padding:0 15px 14px;font-size:10.5px;color:var(--ink3);line-height:1.5}
+
+/* ---------- bands ---------- */
+.bandwrap{margin-top:16px}
+.bh{font-size:14.5px;padding:0 2px 8px;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.bh span{font-family:var(--mono);font-size:10.5px;color:var(--ink3);font-weight:400;letter-spacing:.02em}
+.bands{display:grid;grid-template-columns:1fr;gap:10px}
+@media(min-width:760px){ .bands{grid-template-columns:repeat(3,1fr)} }
+.band{background:var(--paper2);border:1px solid var(--rule);border-radius:13px;overflow:hidden;min-width:0;box-shadow:var(--shadow)}
+.btop{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 8px;padding:11px 13px;border-bottom:1px solid var(--rule2)}
+.btop b{font-size:13.5px;letter-spacing:-.01em}
+.bpos{font-family:var(--mono);font-size:10px;font-weight:700;padding:3px 7px;border-radius:999px;background:var(--paper3);color:var(--ink3);white-space:nowrap}
+.bpos.hit{background:var(--emerald-soft);color:var(--emerald)}
+.brow{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 13px;border-top:1px solid var(--rule2);font-size:11.5px;color:var(--ink2)}
+.brow:first-of-type{border-top:0}
+.brow .bn{min-width:0;line-height:1.35}
+.brow .bv{font-family:var(--mono);font-size:11px;color:var(--ink3);white-space:nowrap;font-variant-numeric:tabular-nums}
+.brow.hit{background:var(--indigo-soft)}
+.brow.hit .bv{color:var(--indigo);font-weight:700}
+.brow.hit .bn{color:var(--ink);font-weight:600}
+.disc{font-size:10.5px;color:var(--ink3);line-height:1.55;margin:9px 2px 0;padding:0}
+
+/* ---------- cumulative ---------- */
+#cum{margin-top:14px}
+.cumbody{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:2px 15px 12px}
+.bigstat{min-width:0}
+.bigstat b{display:block;font-family:var(--mono);font-size:25px;font-weight:700;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.bigstat span{font-size:10.5px;color:var(--ink3)}
+.semrows{padding:0 15px 14px}
+.semrow{display:flex;align-items:center;gap:8px;padding:7px 0;border-top:1px solid var(--rule2);font-size:12px;color:var(--ink2)}
+.semrow span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.semrow b{font-family:var(--mono);font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums}
+.semrow em{font-family:var(--mono);font-style:normal;font-size:10.5px;color:var(--ink3);min-width:42px;text-align:right}
+
+/* ---------- picks ---------- */
+.tracks-panel{margin-bottom:12px}
+.tracks{display:grid;grid-template-columns:1fr;gap:0;padding:0 15px 14px}
+@media(min-width:700px){ .tracks{grid-template-columns:repeat(3,1fr);gap:16px} }
+.track{min-width:0;padding:6px 0 4px}
+.track .tt{display:flex;align-items:baseline;justify-content:space-between;gap:6px}
+.track .tt b{font-size:13px;letter-spacing:-.01em}
+.track .tt b i{font-style:normal;font-family:var(--mono);font-size:10px;color:var(--ink3);margin-right:4px}
+.track .tp{font-family:var(--mono);font-size:14px;font-weight:700;font-variant-numeric:tabular-nums}
+.meter{height:7px;border-radius:4px;background:var(--paper3);margin:7px 0 7px;overflow:hidden}
+.meter i{display:block;height:100%;border-radius:4px;transition:width .35s ease}
+.miss{display:flex;flex-wrap:wrap;gap:4px;min-height:18px}
+.miss span{font-size:10.5px;color:var(--ink3);background:var(--paper3);border-radius:5px;padding:2px 6px;white-space:nowrap}
+.miss .none{color:var(--emerald);background:var(--emerald-soft);font-weight:600}
+
+.pickpanel{margin-bottom:12px}
+.ptop{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px 15px 4px;flex-wrap:wrap}
+.ptitle{display:flex;align-items:baseline;gap:8px;min-width:0}
+.ptitle h2{font-size:15px}
+.ptitle em{font-style:normal;font-family:var(--mono);font-size:10px;color:var(--ink3);letter-spacing:.04em;white-space:nowrap}
+.counter{font-family:var(--mono);font-size:12px;font-weight:700;color:var(--ink2);border:1px solid var(--rule);border-radius:999px;padding:3px 9px;white-space:nowrap;background:var(--paper);transition:.15s}
+.counter.full{background:var(--indigo-soft);border-color:transparent;color:var(--indigo)}
+.counter.over{background:var(--amber-soft);border-color:transparent;color:var(--amber)}
+.counter.flash{animation:flash .45s ease 2}
+@keyframes flash{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}
+.pnote{margin:0;padding:2px 15px 6px;font-size:11px;color:var(--ink3);line-height:1.45}
+.grps{padding:2px 15px 14px}
+.gr{display:flex;gap:8px;align-items:flex-start;padding:6px 0;min-width:0}
+.gr:first-child{padding-top:10px}
+.glab{flex:0 0 30px;font-family:var(--mono);font-size:10px;color:var(--ink3);padding-top:9px;letter-spacing:.02em}
+.chips{display:flex;flex-wrap:wrap;gap:5px;min-width:0;flex:1}
+.chip{
+  appearance:none;border:1px solid var(--rule);background:var(--paper2);color:var(--ink2);
+  border-radius:999px;padding:7px 11px;font-size:12.5px;cursor:pointer;line-height:1.2;
+  transition:background .12s,color .12s,border-color .12s,transform .1s;white-space:nowrap;
+}
+.chip:active{transform:scale(.97)}
+.chip[aria-pressed="true"]{background:var(--chipon-bg);color:var(--chipon-fg);border-color:transparent;font-weight:600}
+.chip.deny{animation:deny .3s ease}
+@keyframes deny{0%,100%{transform:translateX(0)}25%{transform:translateX(-3px)}75%{transform:translateX(3px)}}
+
+/* ---------- footer ---------- */
+footer{max-width:1060px;margin:22px auto 0;padding:0 16px}
+.resetrow{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.ghost{
+  appearance:none;border:1px solid var(--rule);background:transparent;color:var(--ink2);
+  border-radius:9px;padding:9px 14px;font-size:12.5px;font-weight:600;cursor:pointer;
+}
+.ghost:active{background:var(--paper3)}
+.danger{border-color:transparent;background:var(--g5);color:#fff}
+#resetBox{border:1px solid var(--rule);background:var(--paper2);border-radius:12px;padding:12px 14px;margin-top:10px;box-shadow:var(--shadow)}
+#resetBox p{margin:0 0 10px;font-size:12px;color:var(--ink2);line-height:1.5}
+#resetBox .btnrow{display:flex;gap:8px}
+.foot-note{font-size:10.5px;color:var(--ink3);line-height:1.6;margin:14px 0 0;border-top:1px solid var(--rule);padding-top:12px}
+.foot-note b{color:var(--ink2);font-weight:600}
+[hidden]{display:none !important}
+@media (prefers-reduced-motion:reduce){*{animation:none !important;transition:none !important}}
+</style>
+</head>
+<body>
+
+<header class="masthead">
+  <div class="w mast-in">
+    <div class="kicker">2022 개정 교육과정 · 2028학년도 대입부터 5등급제</div>
+    <h1>내신·과목 <span class="thin">시뮬레이터</span></h1>
+    <p class="sub">학기별 성적을 넣어 5등급제로 계산하고, 2·3학년 선택과목 조합까지 맞춰 보세요. 설치 없이 브라우저에서 바로 씁니다.</p>
+    <div class="seal" aria-hidden="true"><span>2028~</span><span>5등급제</span></div>
+  </div>
+</header>
+
+<main class="w">
+  <nav class="tabs" role="tablist" aria-label="화면 전환">
+    <button class="tab on" type="button" role="tab" data-tab="calc" aria-selected="true">📊 내신 계산기</button>
+    <button class="tab" type="button" role="tab" data-tab="pick" aria-selected="false">📚 선택과목 조합기</button>
+  </nav>
+
+  <section id="pane-calc" class="pane" role="tabpanel" aria-label="5등급제 내신 계산기">
+    <div class="semchips" id="semchips"></div>
+
+    <div class="calc-grid">
+      <div class="panel">
+        <div class="phead">
+          <h2 id="semTitle">과목 성적</h2>
+          <div class="hint" id="rcount">—</div>
+        </div>
+        <p class="inst">등급 버튼을 누르면 바로 반영됩니다. 같은 버튼을 한 번 더 누르면 지워집니다. 과목명과 단위수는 직접 고칠 수 있습니다.</p>
+        <div class="thead"><span>과목</span><span>등급</span><span>단위</span><span></span></div>
+        <div id="rows"></div>
+        <button class="addbtn" id="addRow" type="button">+ 과목 추가</button>
+      </div>
+
+      <aside class="aside">
+        <div class="score">
+          <div class="sk">단위수 가중 평균</div>
+          <div class="sv"><b id="avgv">—</b><small>/ 5.0</small></div>
+          <div class="ssub" id="avgsub">등급을 눌러 입력하세요</div>
+          <div id="pctwrap"></div>
+          <div class="sbar"><i id="smark" style="left:0%;opacity:0"></i></div>
+          <div class="sticks"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span></div>
+        </div>
+
+        <div class="panel">
+          <div class="phead"><h2>등급 분포</h2><div class="hint">단위 가중</div></div>
+          <div class="distbody">
+            <svg id="distSvg" width="100%" height="18" role="img" aria-label="등급 분포 막대"></svg>
+            <div class="legend" id="distLegend"></div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="phead"><h2>9등급제 참고 환산</h2><div class="hint">대략</div></div>
+          <table>
+            <thead><tr><th>5등급제</th><th>누적 비율</th><th class="num">기존 9등급제</th></tr></thead>
+            <tbody>
+              <tr><td><span class="gbadge k1">1</span></td><td>상위 10%</td><td class="num">1.0 ~ 2.2</td></tr>
+              <tr><td><span class="gbadge k2">2</span></td><td>10 ~ 34%</td><td class="num">2.3 ~ 4.0</td></tr>
+              <tr><td><span class="gbadge k3">3</span></td><td>34 ~ 66%</td><td class="num">4.1 ~ 6.0</td></tr>
+              <tr><td><span class="gbadge k4">4</span></td><td>66 ~ 90%</td><td class="num">6.1 ~ 8.0</td></tr>
+              <tr><td><span class="gbadge k5">5</span></td><td>90 ~ 100%</td><td class="num">8.1 ~ 9.0</td></tr>
+            </tbody>
+          </table>
+          <p class="tnote">5등급제는 1등급 10%·2등급 24%·3등급 32%·4등급 24%·5등급 10%로 나뉩니다. 기존 9등급제 환산은 같은 누적 위치를 옮겨 적은 어림값입니다.</p>
+        </div>
+      </aside>
+    </div>
+
+    <div class="bandwrap">
+      <h2 class="bh">목표 학과 참고 구간 <span>선택한 학기 평균 기준 · 5등급제</span></h2>
+      <div class="bands" id="bands"></div>
+      <p class="disc">※ 어림 구간입니다. 같은 학과도 전형(학생부교과·종합·실기)과 학년도에 따라 크게 달라지고, 5등급제 첫 적용 세대라 실제 입결은 아직 없습니다. 지원 전략은 담임·진학 선생님과 함께 확인하세요.</p>
+    </div>
+
+    <div class="panel" id="cum"></div>
+  </section>
+
+  <section id="pane-pick" class="pane" role="tabpanel" aria-label="고2·고3 선택과목 조합기" hidden>
+    <div class="panel tracks-panel">
+      <div class="phead"><h2>진로 적합도</h2><div class="hint">과목을 바꾸면 바로</div></div>
+      <p class="pnote" style="padding-top:0;padding-bottom:10px">2022 개정 교육과정 · 고교학점제 선택과목 조합 시뮬레이터 — 우리 학교 교육과정표에 맞춰 고2·고3 선택과목을 고르면 진로 트랙별 적합도가 바로 바뀝니다.</p>
+      <div class="tracks" id="tracks"></div>
+    </div>
+    <div id="sections"></div>
+  </section>
+</main>
+
+<footer>
+  <div class="resetrow">
+    <button class="ghost" id="resetBtn" type="button">기본값으로 초기화</button>
+    <span class="hint" style="font-size:11px;color:var(--ink3)">입력한 등급·과목·조합이 모두 지워집니다</span>
+  </div>
+  <div id="resetBox" hidden>
+    <p>정말 기본값으로 되돌릴까요? 지금까지 입력한 과목·등급·단위수와 선택과목 조합이 모두 지워지고, 처음 상태로 돌아갑니다.</p>
+    <div class="btnrow">
+      <button class="ghost danger" id="doReset" type="button">초기화</button>
+      <button class="ghost" id="cancelReset" type="button">취소</button>
+    </div>
+  </div>
+  <p class="foot-note">
+    <b>기본값 안내</b> — 1학년 공통과목은 4단위(과학탐구실험 1단위, 정보 2단위), 2학년 선택과목은 학교 교육과정표의 운영 학점대로 3단위로 잡았습니다. 실제 교육과정표와 다르면 단위수를 고쳐 주세요. 예체능·기술·가정처럼 대입 반영에서 빠지는 과목은 넣지 않았습니다.
+  </p>
+  <p class="foot-note">
+    <b>개인정보</b> — 입력한 과목·등급·단위수는 서버로 전송되지 않고 이 브라우저(localStorage)에만 저장됩니다. 브라우저 기록을 지우면 함께 사라집니다.<br>
+    <b>참고용 안내</b> — 이 계산기는 2022 개정 교육과정과 내신 5등급제(1등급 10%·2등급 24%·3등급 32%·4등급 24%·5등급 10%)를 기준으로 만든 어림 계산 도구입니다. 대학별 전형과 반영 방식은 학년도마다 달라지므로, 지원 전략은 학교 진학 담당 선생님과 대학 모집요강에서 확인해 주세요.
+  </p>
+</footer>
+
+<script>
+(function(){
+  'use strict';
+
+  var LS={
+    get:function(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } },
+    set:function(k,v){ try{ localStorage.setItem(k,v); }catch(e){} },
+    del:function(k){ try{ localStorage.removeItem(k); }catch(e){} }
+  };
+  function esc(s){
+    return String(s).replace(/[&<>"']/g,function(c){
+      return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+    });
+  }
+  function $(s,r){ return (r||document).querySelector(s); }
+  function $$(s,r){ return Array.prototype.slice.call((r||document).querySelectorAll(s)); }
+
+  /* ================= data ================= */
+
+  var SEMS=[
+    {id:'1-1',n:'1학년 1학기'},
+    {id:'1-2',n:'1학년 2학기'},
+    {id:'2-1',n:'2학년 1학기'},
+    {id:'2-2',n:'2학년 2학기'}
+  ];
+
+  var MAX_SLOT=26;
+
+  var DEFAULTS={
+    '1-1':[['공통국어1',4],['공통수학1',4],['공통영어1',4],['한국사1',3],['통합사회1',3],['통합과학1',3],['과학탐구실험1',1],['정보',2]],
+    '1-2':[['공통국어2',4],['공통수학2',4],['공통영어2',4],['한국사2',3],['통합사회2',3],['통합과학2',3],['과학탐구실험2',1]],
+    '2-1':[['물리학',3],['정보',3],['인공지능 수학',3],['사회와 문화',3],['화학',3]],
+    '2-2':[['기하',3],['인공지능 기초',3],['경제',3],['역학과 에너지',3],['세계 문화와 영어',3]]
+  };
+
+  var MID=[5,22,50,78,95];
+
+  var SECTIONS=[
+    {
+      id:'2-1', title:'2학년 1학기', tag:'택5 · 5과목', limit:5, defaultCount:5,
+      note:'학교 교육과정표에서 5과목을 고릅니다. 5과목이 차면 하나를 빼고 바꿔 주세요.',
+      groups:[
+        ['국어',['독서 토론과 글쓰기']],
+        ['수학',['인공지능 수학']],
+        ['영어',['미디어 영어']],
+        ['사회',['사회와 문화','법과 사회','현대사회와 윤리','세계시민과 지리']],
+        ['과학',['물리학','화학','생명과학','지구과학']],
+        ['정보',['정보']],
+        ['제2외',['일본어','중국어']]
+      ],
+      selected:['물리학','정보','인공지능 수학','사회와 문화','화학']
+    },
+    {
+      id:'2-2', title:'2학년 2학기', tag:'택5 · 5과목', limit:5, defaultCount:5,
+      note:'2학기 5과목입니다. 기하·경제·역학과 에너지가 경제·정보보호 트랙의 뼈대입니다.',
+      groups:[
+        ['국어',['언어생활 탐구']],
+        ['수학',['기하']],
+        ['영어',['세계 문화와 영어']],
+        ['사회',['경제','정치','한국지리 탐구','인문학과 윤리','세계사']],
+        ['과학',['역학과 에너지','물질과 에너지','세포와 물질대사','지구시스템과학']],
+        ['정보',['인공지능 기초','로봇과 공학세계']],
+        ['제2외',['일본 문화','중국 문화']]
+      ],
+      selected:['기하','인공지능 기초','경제','역학과 에너지','세계 문화와 영어']
+    },
+    {
+      id:'3-1', title:'3학년 1학기', tag:'택9 · 11과목까지', limit:11, defaultCount:9,
+      note:'9과목이 기본이고 11과목까지 고를 수 있습니다. 3학년 2학기는 1학기가 끝난 뒤 짭니다.',
+      groups:[
+        ['국어',['화법과 언어','문학과 영상']],
+        ['수학',['확률과 통계','미적분Ⅱ','경제 수학']],
+        ['영어',['영어 독해와 작문','심화 영어']],
+        ['사회',['국제 관계의 이해','사회문제 탐구','기후변화와 지속가능한 세계']],
+        ['과학',['전자기와 양자','화학 반응의 세계','생물의 유전','행성우주과학']],
+        ['정보',['소프트웨어와 생활']],
+        ['교양',['창의 공학 설계','보건','인문과 심리']],
+        ['미술',['미술 창작']]
+      ],
+      selected:['화법과 언어','확률과 통계','미적분Ⅱ','영어 독해와 작문','전자기와 양자','경제 수학','소프트웨어와 생활','창의 공학 설계','인문과 심리']
+    }
+  ];
+
+  var TRACKS=[
+    {
+      key:'econ', name:'경제·금융', mark:'₩', color:'var(--indigo)',
+      rec:[['경제',3],['경제 수학',3],['미적분Ⅱ',3],['확률과 통계',2],['사회와 문화',2],['세계 문화와 영어',1],['정치',1],['한국지리 탐구',1],['국제 관계의 이해',1],['사회문제 탐구',1],['화법과 언어',1],['영어 독해와 작문',1]],
+      bands:[['연세·고려·서강·한양',1.0,1.25],['성균·중앙·경희·이화',1.25,1.6],['국민·숙명·세종·아주',1.6,2.1],['전남·전북·부산·조선',2.1,2.8],['수도권·지방 중위권',2.8,3.6]]
+    },
+    {
+      key:'sec', name:'정보보호·암호학', mark:'#', color:'var(--emerald)',
+      rec:[['정보',3],['인공지능 기초',3],['기하',3],['미적분Ⅱ',2],['확률과 통계',2],['인공지능 수학',2],['물리학',2],['전자기와 양자',2],['소프트웨어와 생활',2],['경제 수학',1],['창의 공학 설계',1]],
+      bands:[['고려·성균·연세',1.0,1.3],['국민(정보보안암호수학)·세종(정보보호)·아주(사이버보안)',1.3,1.85],['숭실·인하·경기·단국',1.85,2.4],['전남·조선·부경·한남',2.4,3.1]]
+    },
+    {
+      key:'des', name:'산업디자인 (공학·융합)', mark:'△', color:'var(--amber)',
+      rec:[['물리학',3],['창의 공학 설계',3],['기하',2],['정보',2],['미술 창작',2],['인문과 심리',2],['화학',1],['화학 반응의 세계',1],['미술 감상과 비평',1],['확률과 통계',1]],
+      bands:[['홍익·국민·서울과기',1.0,1.5],['건국·세종·숙명',1.5,2.0],['인하·아주·경희·단국',2.0,2.6],['전남·조선·부산·경상',2.6,3.3]]
+    }
+  ];
+
+  /* ================= storage keys ================= */
+
+  function ck(sem,i){ return 'g5.c.'+sem+'.'+i; }
+  function pk(sec,name){ return 'g5.p.'+sec+'.'+name; }
+
+  function seedCalc(){
+    SEMS.forEach(function(s){
+      var defs=DEFAULTS[s.id]||[];
+      for(var i=0;i<defs.length;i++){
+        var b=ck(s.id,i);
+        if(LS.get(b+'.nm')===null) LS.set(b+'.nm',defs[i][0]);
+        if(LS.get(b+'.cr')===null) LS.set(b+'.cr',String(defs[i][1]));
+      }
+    });
+  }
+  function seedPicks(){
+    SECTIONS.forEach(function(sec){
+      var all=allNames(sec);
+      for(var i=0;i<all.length;i++){
+        var k=pk(sec.id,all[i]);
+        if(LS.get(k)===null) LS.set(k, sec.selected.indexOf(all[i])>=0?'1':'0');
+      }
+    });
+  }
+  function allNames(sec){
+    var out=[];
+    sec.groups.forEach(function(g){ out=out.concat(g[1]); });
+    return out;
+  }
+
+  function readRows(sem){
+    var out=[];
+    for(var i=0;i<MAX_SLOT;i++){
+      var b=ck(sem,i);
+      var nm=LS.get(b+'.nm');
+      if(nm===null||nm==='') continue;
+      var cr=parseInt(LS.get(b+'.cr'),10);
+      if(!(cr>0)) cr=3;
+      if(cr>10) cr=10;
+      var g=parseInt(LS.get(b+'.gd'),10);
+      out.push({slot:i,name:nm,credit:cr,grade:(g>=1&&g<=5)?g:null});
+    }
+    return out;
+  }
+
+  function stats(rows){
+    var cw=0,gw=0,pw=0,tc=0,graded=0;
+    var dist=[0,0,0,0,0], dcr=[0,0,0,0,0];
+    rows.forEach(function(r){
+      tc+=r.credit;
+      if(r.grade){
+        graded++;
+        cw+=r.credit; gw+=r.grade*r.credit; pw+=MID[r.grade-1]*r.credit;
+        dist[r.grade-1]++; dcr[r.grade-1]+=r.credit;
+      }
+    });
+    return {
+      avg:cw?gw/cw:null,
+      pct:cw?pw/cw:null,
+      credits:cw, graded:graded, total:rows.length,
+      totalCredits:tc, dist:dist, dcr:dcr
+    };
+  }
+
+  /* ================= state ================= */
+
+  var curSem='1-1';
+  var picks={};
+
+  function loadPicks(){
+    picks={};
+    SECTIONS.forEach(function(sec){
+      var set={};
+      allNames(sec).forEach(function(n){ if(LS.get(pk(sec.id,n))==='1') set[n]=true; });
+      picks[sec.id]=set;
+    });
+  }
+  function selCount(sec){ return Object.keys(picks[sec.id]).length; }
+
+  /* ================= tab 1: render ================= */
+
+  function renderSemChips(){
+    var host=$('#semchips');
+    host.innerHTML=SEMS.map(function(s){
+      return '<button class="sem'+(s.id===curSem?' on':'')+'" type="button" data-sem="'+s.id+'">'+esc(s.n)+'</button>';
+    }).join('');
+    var cur=$('#semTitle');
+    for(var i=0;i<SEMS.length;i++) if(SEMS[i].id===curSem) cur.textContent=SEMS[i].n;
+  }
+
+  function renderLedger(){
+    var R=readRows(curSem);
+    var host=$('#rows');
+    if(!R.length){
+      host.innerHTML='<div class="empty">과목이 없습니다. 아래에서 추가해 주세요.</div>';
+    }else{
+      host.innerHTML=R.map(function(r){
+        var pills='';
+        for(var g=1;g<=5;g++){
+          pills+='<button class="gp g'+g+'" type="button" data-act="g" data-g="'+g+'" aria-pressed="'+(r.grade===g)+'" aria-label="'+g+'등급">'+g+'</button>';
+        }
+        return '<div class="row" data-slot="'+r.slot+'">'
+          +'<input class="rname" type="text" value="'+esc(r.name)+'" data-field="nm" aria-label="과목명" autocomplete="off" spellcheck="false">'
+          +'<div class="pills" role="group" aria-label="'+esc(r.name)+' 등급">'+pills+'</div>'
+          +'<div class="cred">'
+            +'<button class="cbtn" type="button" data-act="minus" aria-label="단위 줄이기">−</button>'
+            +'<span class="cv">'+r.credit+'</span>'
+            +'<button class="cbtn" type="button" data-act="plus" aria-label="단위 늘리기">+</button>'
+          +'</div>'
+          +'<button class="del" type="button" data-act="del" aria-label="'+esc(r.name)+' 삭제">✕</button>'
+        +'</div>';
+      }).join('');
+    }
+    var units=R.reduce(function(a,r){ return a+r.credit; },0);
+    $('#rcount').textContent=R.length+'과목 · '+units+'단위';
+  }
+
+  function renderScore(st){
+    var v=$('#avgv'), sub=$('#avgsub'), mark=$('#smark');
+    if(st.avg===null){
+      v.textContent='—';
+      sub.textContent='등급을 눌러 입력하세요';
+      mark.style.opacity='0';
+      $('#pctwrap').innerHTML='';
+      return;
+    }
+    v.textContent=st.avg.toFixed(2);
+    sub.textContent=st.graded+'/'+st.total+'과목 · '+st.credits+'단위 반영';
+    mark.style.left=((st.avg-1)/4*100).toFixed(2)+'%';
+    mark.style.opacity='1';
+    var p=Math.round(st.pct);
+    $('#pctwrap').innerHTML='<span class="pctchip">추정 상위 '+p+'%</span>';
+  }
+
+  function renderDist(st){
+    var total=st.dcr.reduce(function(a,b){ return a+b; },0);
+    var segs='';
+    if(total>0){
+      var x=0;
+      for(var i=0;i<5;i++){
+        var cr=st.dcr[i];
+        if(!cr) continue;
+        var w=cr/total*100;
+        segs+='<rect x="'+x.toFixed(2)+'%" y="0" width="'+Math.max(w-0.5,0.8).toFixed(2)+'%" height="18" rx="3" fill="var(--g'+(i+1)+')"></rect>';
+        x+=w;
+      }
+    }else{
+      segs='<rect x="0" y="0" width="100%" height="18" rx="3" fill="var(--rule)"></rect>';
+    }
+    $('#distSvg').innerHTML=segs;
+    var lg='';
+    for(var k=0;k<5;k++){
+      lg+='<div class="lg'+(st.dist[k]?'':' off')+'"><i style="background:var(--g'+(k+1)+')"></i><span>'+(k+1)+'등급</span><b>'+st.dist[k]+'과목</b><em>'+st.dcr[k]+'단위</em></div>';
+    }
+    $('#distLegend').innerHTML=lg;
+  }
+
+  function renderBands(st){
+    var host=$('#bands');
+    host.innerHTML=TRACKS.map(function(t){
+      var pos=-1;
+      if(st.avg!==null){
+        for(var i=0;i<t.bands.length;i++){
+          if(st.avg>=t.bands[i][1]&&st.avg<t.bands[i][2]){ pos=i; break; }
+        }
+        if(pos<0&&st.avg>=t.bands[t.bands.length-1][2]) pos=t.bands.length;
+      }
+      var chip = st.avg===null ? '내신 미입력'
+        : (pos>=0&&pos<t.bands.length) ? ('현재 '+st.avg.toFixed(2)+' · '+(pos+1)+'구간')
+        : ('현재 '+st.avg.toFixed(2)+' · 구간 밖');
+      var rows=t.bands.map(function(b,i){
+        return '<div class="brow'+(i===pos?' hit':'')+'"><span class="bn">'+esc(b[0])+'</span><span class="bv">'+b[1].toFixed(2)+'–'+b[2].toFixed(2)+'</span></div>';
+      }).join('');
+      return '<div class="band"><div class="btop"><b>'+esc(t.name)+'</b><span class="bpos'+(pos>=0&&pos<t.bands.length?' hit':'')+'">'+esc(chip)+'</span></div>'+rows+'</div>';
+    }).join('');
+  }
+
+  function renderCum(){
+    var all=[];
+    SEMS.forEach(function(s){ all=all.concat(readRows(s.id)); });
+    var st=stats(all);
+    var perSem=SEMS.map(function(s){
+      var x=stats(readRows(s.id));
+      return {n:s.n,avg:x.avg,graded:x.graded,credits:x.credits};
+    });
+    var body='<div class="phead"><h2>전체 누적</h2><div class="hint">네 학기 합산</div></div>'
+      +'<div class="cumbody">'
+        +'<div class="bigstat"><b>'+(st.avg===null?'—':st.avg.toFixed(2))+'</b><span>단위 가중 평균</span></div>'
+        +'<div class="bigstat"><b>'+st.credits+'</b><span>반영 단위</span></div>'
+        +'<div class="bigstat"><b>'+st.graded+'</b><span>입력 과목</span></div>'
+      +'</div>'
+      +'<div class="semrows">'
+      +perSem.map(function(p){
+        return '<div class="semrow"><span>'+esc(p.n)+'</span><b>'+(p.avg===null?'—':p.avg.toFixed(2))+'</b><em>'+p.graded+'과목</em></div>';
+      }).join('')
+      +'</div>';
+    $('#cum').innerHTML=body;
+  }
+
+  function renderCalcAll(){
+    renderSemChips();
+    renderLedger();
+    var st=stats(readRows(curSem));
+    renderScore(st);
+    renderDist(st);
+    renderBands(st);
+    renderCum();
+  }
+
+  /* ================= tab 2: render ================= */
+
+  function renderTracks(){
+    var have={};
+    SECTIONS.forEach(function(sec){
+      Object.keys(picks[sec.id]).forEach(function(n){ have[n]=true; });
+    });
+    $('#tracks').innerHTML=TRACKS.map(function(t){
+      var tot=0, got=0, miss=[];
+      t.rec.forEach(function(pair){
+        tot+=pair[1];
+        if(have[pair[0]]) got+=pair[1];
+        else miss.push(pair);
+      });
+      var pct= tot? Math.round(got/tot*100):0;
+      miss.sort(function(a,b){ return b[1]-a[1]; });
+      var missHtml= miss.length
+        ? miss.slice(0,4).map(function(m){ return '<span>'+esc(m[0])+'</span>'; }).join('')+(miss.length>4?'<span>+'+(miss.length-4)+'</span>':'')
+        : '<span class="none">빠진 과목 없음</span>';
+      return '<div class="track">'
+        +'<div class="tt"><b><i>'+t.mark+'</i>'+esc(t.name)+'</b><span class="tp">'+pct+'%</span></div>'
+        +'<div class="meter"><i style="width:'+pct+'%;background:'+t.color+'"></i></div>'
+        +'<div class="miss">'+(miss.length?'<span style="background:transparent;padding-left:0">빠짐</span>':'')+missHtml+'</div>'
+      +'</div>';
+    }).join('');
+  }
+
+  function renderSections(){
+    var host=$('#sections');
+    host.innerHTML=SECTIONS.map(function(sec){
+      var cnt=selCount(sec);
+      var cls= cnt>=sec.limit?' full':'';
+      var groups=sec.groups.map(function(g){
+        var chips=g[1].map(function(n){
+          var on=!!picks[sec.id][n];
+          return '<button class="chip" type="button" data-sec="'+sec.id+'" data-name="'+esc(n)+'" aria-pressed="'+on+'">'+esc(n)+'</button>';
+        }).join('');
+        return '<div class="gr"><div class="glab">'+esc(g[0])+'</div><div class="chips">'+chips+'</div></div>';
+      }).join('');
+      return '<div class="panel pickpanel" data-panel="'+sec.id+'">'
+        +'<div class="ptop"><div class="ptitle"><h2>'+esc(sec.title)+'</h2><em>'+esc(sec.tag)+'</em></div>'
+        +'<span class="counter'+cls+'" data-counter="'+sec.id+'">'+cnt+' / '+sec.limit+'</span></div>'
+        +'<p class="pnote">'+esc(sec.note)+'</p>'
+        +'<div class="grps">'+groups+'</div>'
+      +'</div>';
+    }).join('');
+  }
+
+  function renderPickAll(){
+    renderTracks();
+    renderSections();
+  }
+
+  /* ================= events ================= */
+
+  $('#rows').addEventListener('click',function(e){
+    var row=e.target.closest?e.target.closest('.row'):null;
+    if(!row) return;
+    var act=e.target.closest('[data-act]');
+    if(!act) return;
+    var slot=parseInt(row.getAttribute('data-slot'),10);
+    var b=ck(curSem,slot);
+    var a=act.getAttribute('data-act');
+    if(a==='g'){
+      var g=act.getAttribute('data-g');
+      var same=act.getAttribute('aria-pressed')==='true';
+      LS.set(b+'.gd', same?'':g);
+      renderCalcAll();
+    }else if(a==='plus'||a==='minus'){
+      var cr=parseInt(LS.get(b+'.cr'),10);
+      if(!(cr>0)) cr=3;
+      cr+= (a==='plus'?1:-1);
+      if(cr<1) cr=1;
+      if(cr>10) cr=10;
+      LS.set(b+'.cr',String(cr));
+      renderCalcAll();
+    }else if(a==='del'){
+      LS.set(b+'.nm','');
+      renderCalcAll();
+    }
+  });
+
+  $('#rows').addEventListener('change',function(e){
+    var inp=e.target.closest?e.target.closest('.rname'):null;
+    if(!inp) return;
+    var row=inp.closest('.row');
+    var b=ck(curSem,parseInt(row.getAttribute('data-slot'),10));
+    var v=(inp.value||'').replace(/\s+/g,' ').trim();
+    if(!v){ inp.value=LS.get(b+'.nm')||''; return; }
+    LS.set(b+'.nm',v);
+    renderCalcAll();
+  });
+
+  $('#semchips').addEventListener('click',function(e){
+    var b=e.target.closest?e.target.closest('.sem'):null;
+    if(!b) return;
+    curSem=b.getAttribute('data-sem');
+    renderCalcAll();
+  });
+
+  $('#addRow').addEventListener('click',function(){
+    var used={};
+    for(var i=0;i<MAX_SLOT;i++){
+      var nm=LS.get(ck(curSem,i)+'.nm');
+      if(nm!==null&&nm!=='') used[i]=true;
+    }
+    var free=-1;
+    for(var j=0;j<MAX_SLOT;j++){ if(!used[j]){ free=j; break; } }
+    if(free<0) return;
+    var b=ck(curSem,free);
+    LS.set(b+'.nm','새 과목');
+    LS.set(b+'.cr','3');
+    LS.set(b+'.gd','');
+    renderCalcAll();
+    var inp=$('#rows .row[data-slot="'+free+'"] .rname');
+    if(inp){ inp.focus(); inp.select(); }
+  });
+
+  $('#sections').addEventListener('click',function(e){
+    var chip=e.target.closest?e.target.closest('.chip'):null;
+    if(!chip) return;
+    var secId=chip.getAttribute('data-sec');
+    var name=chip.getAttribute('data-name');
+    var sec=null;
+    for(var i=0;i<SECTIONS.length;i++) if(SECTIONS[i].id===secId) sec=SECTIONS[i];
+    if(!sec) return;
+    var set=picks[secId];
+    if(set[name]){
+      delete set[name];
+      LS.set(pk(secId,name),'0');
+      renderPickAll();
+      return;
+    }
+    if(Object.keys(set).length>=sec.limit){
+      var c=$('[data-counter="'+secId+'"]');
+      if(c){ c.classList.add('flash'); setTimeout(function(){ c.classList.remove('flash'); },1000); }
+      chip.classList.add('deny');
+      setTimeout(function(){ chip.classList.remove('deny'); },350);
+      return;
+    }
+    set[name]=true;
+    LS.set(pk(secId,name),'1');
+    renderPickAll();
+  });
+
+  $$('.tab').forEach(function(t){
+    t.addEventListener('click',function(){
+      var id=t.getAttribute('data-tab');
+      $$('.tab').forEach(function(x){
+        var on=x===t;
+        x.classList.toggle('on',on);
+        x.setAttribute('aria-selected', on?'true':'false');
+      });
+      $('#pane-calc').hidden = id!=='calc';
+      $('#pane-pick').hidden = id!=='pick';
+      try{ sessionStorage.setItem('g5.tab',id); }catch(e){}
+      window.scrollTo(0,0);
+    });
+  });
+
+  $('#resetBtn').addEventListener('click',function(){
+    $('#resetBox').hidden=false;
+    $('#resetBtn').hidden=true;
+  });
+  $('#cancelReset').addEventListener('click',function(){
+    $('#resetBox').hidden=true;
+    $('#resetBtn').hidden=false;
+  });
+  $('#doReset').addEventListener('click',function(){
+    try{
+      var ks=[];
+      for(var i=0;i<localStorage.length;i++){
+        var k=localStorage.key(i);
+        if(k&&k.indexOf('g5.')===0) ks.push(k);
+      }
+      ks.forEach(function(k){ localStorage.removeItem(k); });
+    }catch(e){}
+    seedCalc(); seedPicks(); loadPicks();
+    renderCalcAll(); renderPickAll();
+    $('#resetBox').hidden=true;
+    $('#resetBtn').hidden=false;
+  });
+
+  /* ================= init ================= */
+
+  seedCalc();
+  seedPicks();
+  loadPicks();
+  renderCalcAll();
+  renderPickAll();
+
+  try{
+    var savedTab=sessionStorage.getItem('g5.tab');
+    if(savedTab==='pick'){
+      var pb=$('.tab[data-tab="pick"]');
+      if(pb) pb.click();
+    }
+  }catch(e){}
+})();
+</script>
+</body>
+</html>
