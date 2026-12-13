@@ -1036,15 +1036,12 @@ footer{max-width:1060px;margin:22px auto 0;padding:0 16px}
   /* ---------- goal ---------- */
 
   function estimateRem(){
-    var last=-1, sumCr=0, cnt=0;
-    SEMS.forEach(function(s,i){
-      var x=stats(readRows(s.id));
-      if(x.graded>0){ last=i; sumCr+=x.totalCredits; cnt++; }
-    });
+    var last=-1;
+    SEMS.forEach(function(s,i){ if(stats(readRows(s.id)).graded>0) last=i; });
     if(last<0) return 0;
-    var per=cnt? sumCr/cnt : 27;
-    var left=SEMS.length-1-last;
-    return Math.max(0, Math.round(per*left));
+    var sum=0;
+    for(var i=last+1;i<SEMS.length;i++) sum+=stats(readRows(SEMS[i].id)).totalCredits;
+    return sum;
   }
 
   function goalNumbers(){
