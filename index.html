@@ -9,8 +9,8 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 <title>5등급제 내신 계산기 · 고교 선택과목 조합기</title>
-<meta name="description" content="2028학년도 대입부터 적용되는 내신 5등급제를 단위수 가중 평균으로 바로 계산하고, 2022 개정 교육과정 고교학점제 선택과목 조합까지 맞춰 보는 무료 웹 계산기입니다. 설치 없이 브라우저에서 바로 쓰고, 입력값은 내 기기에만 저장됩니다.">
-<meta name="keywords" content="5등급제, 내신 계산기, 2028 대입, 2029 대입, 고교학점제, 선택과목, 2022 개정 교육과정, 내신 등급, 생기부">
+<meta name="description" content="2028학년도 대입부터 적용되는 내신 5등급제를 단위수 가중 평균으로 바로 계산하고, 목표 등급 역산과 2022 개정 교육과정 고교학점제 선택과목 조합·계열별 권장과목 진단까지 한 화면에서 확인하는 무료 웹 계산기입니다. 설치 없이 브라우저에서 바로 쓰고, 입력값은 내 기기에만 저장됩니다.">
+<meta name="keywords" content="5등급제, 내신 계산기, 2028 대입, 2029 대입, 고교학점제, 선택과목, 2022 개정 교육과정, 내신 등급, 생기부, 권장과목, 목표 등급">
 <meta name="author" content="5등급제 내신 계산기">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://shjung222222-svg.github.io/grade5-simulator/">
@@ -18,11 +18,11 @@
 <meta property="og:site_name" content="5등급제 내신 계산기">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:title" content="5등급제 내신 계산기 · 고교 선택과목 조합기">
-<meta property="og:description" content="내신 5등급제 단위수 가중 평균 계산 + 고교학점제 선택과목 조합 시뮬레이터. 설치 없이 브라우저에서 무료로, 입력값은 기기에만 저장.">
+<meta property="og:description" content="내신 5등급제 단위수 가중 평균 계산 + 목표 등급 역산 + 고교학점제 선택과목 조합·계열별 권장과목 진단. 설치 없이 브라우저에서 무료로, 입력값은 기기에만 저장.">
 <meta property="og:url" content="https://shjung222222-svg.github.io/grade5-simulator/">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="5등급제 내신 계산기 · 고교 선택과목 조합기">
-<meta name="twitter:description" content="내신 5등급제 가중 평균 계산과 고교학점제 선택과목 조합을 한 화면에서. 무료 웹 계산기.">
+<meta name="twitter:description" content="내신 5등급제 가중 평균 계산과 고교학점제 선택과목 조합·권장과목 진단을 한 화면에서. 무료 웹 계산기.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%233A4A9F'/%3E%3Ctext x='50' y='70' font-size='58' font-family='monospace' font-weight='bold' text-anchor='middle' fill='%23FFFFFF'%3E5%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -113,17 +113,17 @@ h1,h2,h3{font-family:'Hahmlet','Pretendard Variable',Pretendard,serif;font-weigh
 }
 .tab.on{color:var(--ink);border-bottom-color:var(--indigo)}
 .tab:active{background:var(--paper3)}
+@media(max-width:400px){ .tab{font-size:12.5px;padding:10px 4px 9px} }
 
 /* ---------- panels ---------- */
 .panel{background:var(--paper2);border:1px solid var(--rule);border-radius:14px;box-shadow:var(--shadow);min-width:0;overflow:hidden}
 .phead{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:13px 15px 10px}
-.phead h2{font-size:14.5px;letter-spacing:-.01em}
+.phead h2{font-size:14.5px;letter-spacing:-.01em;min-width:0}
 .phead .hint{font-family:var(--mono);font-size:11px;color:var(--ink3);white-space:nowrap}
 .inst{margin:0;padding:0 15px 10px;font-size:11.5px;color:var(--ink3);line-height:1.45}
 
 /* ---------- semester chips ---------- */
-.semchips{display:flex;gap:6px;overflow-x:auto;padding:2px 1px 12px;scrollbar-width:none;min-width:0}
-.semchips::-webkit-scrollbar{display:none}
+.semchips{display:flex;flex-wrap:wrap;gap:6px;padding:2px 1px 12px;min-width:0}
 .sem{
   flex:0 0 auto;appearance:none;border:1px solid var(--rule);background:var(--paper2);
   border-radius:999px;padding:8px 13px;font-size:12.5px;font-weight:600;color:var(--ink2);
@@ -131,6 +131,7 @@ h1,h2,h3{font-family:'Hahmlet','Pretendard Variable',Pretendard,serif;font-weigh
 }
 .sem.on{background:var(--ink);border-color:var(--ink);color:var(--paper)}
 .sem:active{transform:scale(.97)}
+@media(max-width:430px){ .sem{padding:7px 11px;font-size:12px} }
 
 /* ---------- grid ---------- */
 .calc-grid{display:grid;grid-template-columns:1fr;gap:12px;align-items:start}
@@ -192,7 +193,7 @@ h1,h2,h3{font-family:'Hahmlet','Pretendard Variable',Pretendard,serif;font-weigh
   border:1px dashed var(--rule);background:transparent;color:var(--ink2);font-size:13px;font-weight:600;cursor:pointer;
 }
 .addbtn:active{background:var(--indigo-soft);border-color:var(--indigo);color:var(--indigo)}
-.empty{padding:22px 15px;color:var(--ink3);font-size:13px;text-align:center}
+.empty{padding:22px 15px;color:var(--ink3);font-size:13px;text-align:center;line-height:1.6}
 
 /* ---------- score card ---------- */
 .score{background:var(--score-bg);color:var(--score-fg);border-radius:14px;padding:16px 16px 13px;position:relative;overflow:hidden;min-width:0;box-shadow:inset 0 0 0 1px rgba(255,255,255,.07)}
@@ -266,21 +267,85 @@ tbody tr:first-child td{border-top:1px solid var(--rule2)}
 .semrow b{font-family:var(--mono);font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums}
 .semrow em{font-family:var(--mono);font-style:normal;font-size:10.5px;color:var(--ink3);min-width:42px;text-align:right}
 
-/* ---------- picks ---------- */
-.tracks-panel{margin-bottom:12px}
-.tracks{display:grid;grid-template-columns:1fr;gap:0;padding:0 15px 14px}
-@media(min-width:700px){ .tracks{grid-template-columns:repeat(3,1fr);gap:16px} }
-.track{min-width:0;padding:6px 0 4px}
-.track .tt{display:flex;align-items:baseline;justify-content:space-between;gap:6px}
-.track .tt b{font-size:13px;letter-spacing:-.01em}
-.track .tt b i{font-style:normal;font-family:var(--mono);font-size:10px;color:var(--ink3);margin-right:4px}
-.track .tp{font-family:var(--mono);font-size:14px;font-weight:700;font-variant-numeric:tabular-nums}
-.meter{height:7px;border-radius:4px;background:var(--paper3);margin:7px 0 7px;overflow:hidden}
-.meter i{display:block;height:100%;border-radius:4px;transition:width .35s ease}
-.miss{display:flex;flex-wrap:wrap;gap:4px;min-height:18px}
-.miss span{font-size:10.5px;color:var(--ink3);background:var(--paper3);border-radius:5px;padding:2px 6px;white-space:nowrap}
-.miss .none{color:var(--emerald);background:var(--emerald-soft);font-weight:600}
+/* ---------- trend + goal ---------- */
+.aux{display:grid;grid-template-columns:1fr;gap:12px;margin-top:12px;align-items:start}
+@media(min-width:860px){ .aux{grid-template-columns:1.04fr .96fr} }
+.trendbody{padding:8px 10px 12px}
+#trendSvg{display:block;width:100%;height:auto}
+.tb{cursor:pointer}
+.goalbody{padding:4px 15px 14px}
+.ginputs{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.fl{display:block;min-width:0}
+.fl span{display:block;font-size:10.5px;color:var(--ink3);font-weight:600;margin-bottom:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fl input{
+  width:100%;min-width:0;border:1px solid var(--rule);background:var(--paper);color:var(--ink);
+  border-radius:9px;padding:9px 10px;font-family:var(--mono);font-size:15px;font-weight:700;
+  font-variant-numeric:tabular-nums;-moz-appearance:textfield;
+}
+.fl input::-webkit-outer-spin-button,.fl input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.fl input:focus{outline:2px solid var(--indigo);outline-offset:1px;border-color:transparent}
+.gchips{display:flex;flex-wrap:wrap;gap:4px;margin:9px 0 0}
+.gchips button{
+  appearance:none;border:1px solid var(--rule);background:var(--paper2);color:var(--ink2);
+  border-radius:999px;padding:5px 9px;font-family:var(--mono);font-size:11px;font-weight:700;cursor:pointer;
+}
+.gchips button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;border-top:1px solid var(--rule2);margin-top:11px;padding-top:11px;min-width:0}
+.g3 div{min-width:0}
+.g3 b{display:block;font-family:var(--mono);font-size:22px;font-weight:700;letter-spacing:-.03em;font-variant-numeric:tabular-nums;line-height:1.15}
+.g3 span{display:block;font-size:10px;color:var(--ink3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gmsg{display:flex;align-items:flex-start;gap:7px;margin:10px 0 0;font-size:11.5px;color:var(--ink2);line-height:1.5}
+.gstate{
+  flex:0 0 auto;margin-top:1px;font-family:var(--mono);font-size:10px;font-weight:700;
+  padding:3px 7px;border-radius:999px;background:var(--paper3);color:var(--ink3);white-space:nowrap;
+}
+.gstate.s-ok{background:var(--emerald-soft);color:var(--emerald)}
+.gstate.s-warn{background:var(--amber-soft);color:var(--amber)}
+.gstate.s-bad{background:var(--paper3);color:var(--g5)}
 
+/* ---------- share ---------- */
+.sharebar{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.sbtn{
+  flex:1 1 150px;appearance:none;border-radius:10px;padding:12px 14px;font-size:13px;font-weight:700;
+  cursor:pointer;border:1px solid var(--rule);background:var(--paper2);color:var(--ink2);
+  transition:background .15s,color .15s;
+}
+.sbtn.pri{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.sbtn:active{transform:scale(.99)}
+
+/* ---------- group diagnosis ---------- */
+.gcards{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:2px 15px 12px}
+@media(min-width:620px){ .gcards{grid-template-columns:repeat(3,1fr)} }
+.gcard{
+  appearance:none;text-align:left;border:1px solid var(--rule);background:var(--paper2);border-radius:11px;
+  padding:10px 11px;cursor:pointer;min-width:0;color:var(--ink);transition:background .15s,border-color .15s;
+}
+.gcard[aria-pressed="true"]{border-color:var(--indigo);background:var(--indigo-soft)}
+.gcard .gn{display:flex;align-items:flex-start;gap:5px;font-size:12px;font-weight:700;line-height:1.25;letter-spacing:-.01em;min-height:32px}
+.gcard .gn i{font-style:normal;font-family:var(--mono);font-size:10px;color:var(--indigo);flex:0 0 auto;padding-top:1px}
+.gcard .gpct{display:flex;align-items:baseline;gap:3px;margin-top:4px}
+.gcard .gpct b{font-family:var(--mono);font-size:19px;font-weight:700;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.gcard .gpct em{font-style:normal;font-family:var(--mono);font-size:9.5px;color:var(--ink3)}
+.gcard .gm{height:5px;border-radius:3px;background:var(--rule2);margin-top:6px;overflow:hidden}
+.gcard .gm i{display:block;height:100%;border-radius:3px;background:var(--indigo);transition:width .3s}
+.gdetail{padding:0 15px 13px}
+.gdhead{display:flex;align-items:baseline;justify-content:space-between;gap:8px;padding:12px 0 4px;border-top:1px solid var(--rule2);flex-wrap:wrap}
+.gdhead b{font-size:14px}
+.gdhead span{font-family:var(--mono);font-size:10.5px;color:var(--ink3)}
+.ruleline{display:flex;align-items:center;gap:6px;font-size:11.5px;color:var(--ink2);background:var(--paper3);border-radius:8px;padding:7px 9px;margin:6px 0 2px;line-height:1.45}
+.ruleline.y{background:var(--emerald-soft);color:var(--emerald);font-weight:600}
+.ruleline b{font-family:var(--mono);font-size:11px}
+.subhead{font-family:var(--mono);font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink3);margin:11px 0 6px}
+.subjs{display:flex;flex-wrap:wrap;gap:4px}
+.sj{display:inline-flex;align-items:center;gap:4px;border-radius:7px;padding:4px 8px;font-size:11.5px;line-height:1.35;border:1px solid var(--rule);background:var(--paper2);color:var(--ink3);font-family:inherit}
+.sj.have{background:var(--emerald-soft);border-color:transparent;color:var(--emerald);font-weight:600}
+.sj.need{border-style:dashed;color:var(--ink2);cursor:pointer;appearance:none}
+.sj.need:active{background:var(--indigo-soft)}
+.sj em{font-style:normal;font-family:var(--mono);font-size:9px;opacity:.7;letter-spacing:.02em}
+.gsrc{margin:11px 0 0;font-size:10.5px;color:var(--ink3);line-height:1.55}
+.gempty{font-size:11.5px;color:var(--ink3);margin:0}
+
+/* ---------- picks ---------- */
 .pickpanel{margin-bottom:12px}
 .ptop{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px 15px 4px;flex-wrap:wrap}
 .ptitle{display:flex;align-items:baseline;gap:8px;min-width:0}
@@ -305,6 +370,7 @@ tbody tr:first-child td{border-top:1px solid var(--rule2)}
 .chip:active{transform:scale(.97)}
 .chip[aria-pressed="true"]{background:var(--chipon-bg);color:var(--chipon-fg);border-color:transparent;font-weight:600}
 .chip.deny{animation:deny .3s ease}
+.chip.hi{box-shadow:0 0 0 2px var(--emerald)}
 @keyframes deny{0%,100%{transform:translateX(0)}25%{transform:translateX(-3px)}75%{transform:translateX(3px)}}
 
 /* ---------- footer ---------- */
@@ -322,6 +388,17 @@ footer{max-width:1060px;margin:22px auto 0;padding:0 16px}
 .foot-note{font-size:10.5px;color:var(--ink3);line-height:1.6;margin:14px 0 0;border-top:1px solid var(--rule);padding-top:12px}
 .foot-note b{color:var(--ink2);font-weight:600}
 .foot-note a{color:var(--indigo);text-decoration:underline;text-underline-offset:2px}
+
+/* ---------- toast ---------- */
+#toast{
+  position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));
+  transform:translateX(-50%) translateY(10px);
+  background:var(--ink);color:var(--paper);padding:10px 16px;border-radius:999px;
+  font-size:12.5px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .22s,transform .22s;
+  z-index:60;max-width:calc(100% - 32px);text-align:center;
+  box-shadow:0 10px 26px -12px rgba(0,0,0,.55);
+}
+#toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
 [hidden]{display:none !important}
 @media (prefers-reduced-motion:reduce){*{animation:none !important;transition:none !important}}
 </style>
@@ -332,7 +409,7 @@ footer{max-width:1060px;margin:22px auto 0;padding:0 16px}
   <div class="w mast-in">
     <div class="kicker">2022 개정 교육과정 · 2028학년도 대입부터 5등급제</div>
     <h1>내신·과목 <span class="thin">시뮬레이터</span></h1>
-    <p class="sub">학기별 성적을 넣어 5등급제로 계산하고, 2·3학년 선택과목 조합까지 맞춰 보세요. 설치 없이 브라우저에서 바로 씁니다.</p>
+    <p class="sub">학기별 성적을 넣어 5등급제로 계산하고, 목표 등급 역산과 2·3학년 선택과목 조합까지 맞춰 보세요. 설치 없이 브라우저에서 바로 씁니다.</p>
     <div class="seal" aria-hidden="true"><span>2028~</span><span>5등급제</span></div>
   </div>
 </header>
@@ -352,7 +429,8 @@ footer{max-width:1060px;margin:22px auto 0;padding:0 16px}
           <h2 id="semTitle">과목 성적</h2>
           <div class="hint" id="rcount">—</div>
         </div>
-        <p class="inst">등급 버튼을 누르면 바로 반영됩니다. 같은 버튼을 한 번 더 누르면 지워집니다. 과목명과 단위수는 직접 고칠 수 있습니다.</p>
+        <p class="inst">등급 버튼을 누르면 바로 반영되고 이 기기에 자동 저장됩니다. 같은 버튼을 한 번 더 누르면 지워집니다. 과목명과 단위수는 직접 고칠 수 있습니다.</p>
+        <p class="inst" id="semNote" hidden style="color:var(--amber)">3학년 2학기 성적은 대부분의 전형에서 반영되지 않습니다. 참고용으로만 넣어 두세요.</p>
         <div class="thead"><span>과목</span><span>등급</span><span>단위</span><span></span></div>
         <div id="rows"></div>
         <button class="addbtn" id="addRow" type="button">+ 과목 추가</button>
@@ -393,6 +471,37 @@ footer{max-width:1060px;margin:22px auto 0;padding:0 16px}
       </aside>
     </div>
 
+    <div class="aux">
+      <div class="panel">
+        <div class="phead"><h2>학기별 추이</h2><div class="hint">낮을수록 좋음</div></div>
+        <div class="trendbody">
+          <svg id="trendSvg" viewBox="0 0 320 176" preserveAspectRatio="xMidYMid meet" role="img" aria-label="학기별 평균 등급 막대 그래프"></svg>
+          <p class="tnote" id="trendNote" style="padding:6px 4px 0"></p>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="phead"><h2>목표 등급 역산</h2><div class="hint">남은 학기 필요 평균</div></div>
+        <div class="goalbody">
+          <div class="ginputs">
+            <label class="fl"><span>목표 평균 등급</span>
+              <input id="gTgt" type="number" min="1" max="5" step="0.05" inputmode="decimal" placeholder="2.00" aria-label="목표 평균 등급">
+            </label>
+            <label class="fl"><span>남은 예상 이수 학점</span>
+              <input id="gRem" type="number" min="0" max="150" step="1" inputmode="numeric" placeholder="—" aria-label="남은 예상 이수 학점">
+            </label>
+          </div>
+          <div class="gchips" id="gchips"></div>
+          <div class="g3">
+            <div><b id="gCur">—</b><span>현재 누적 평균</span></div>
+            <div><b id="gNeed">—</b><span>남은 학기 필요</span></div>
+            <div><b id="gRemV">—</b><span>남은 단위</span></div>
+          </div>
+          <div class="gmsg"><span class="gstate" id="gState">대기</span><span id="gMsg">목표 등급을 넣으면 남은 학기에 필요한 평균을 계산합니다.</span></div>
+        </div>
+      </div>
+    </div>
+
     <div class="bandwrap">
       <h2 class="bh">목표 학과 참고 구간 <span>선택한 학기 평균 기준 · 5등급제</span></h2>
       <div class="bands" id="bands"></div>
@@ -400,38 +509,58 @@ footer{max-width:1060px;margin:22px auto 0;padding:0 16px}
     </div>
 
     <div class="panel" id="cum"></div>
+
+    <div class="sharebar">
+      <button class="sbtn pri" type="button" data-share="copy">📋 결과 요약 복사</button>
+      <button class="sbtn" type="button" data-share="share">🔗 공유하기</button>
+    </div>
   </section>
 
   <section id="pane-pick" class="pane" role="tabpanel" aria-label="고2·고3 선택과목 조합기" hidden>
-    <div class="panel tracks-panel">
-      <div class="phead"><h2>진로 적합도</h2><div class="hint">과목을 바꾸면 바로</div></div>
-      <p class="pnote" style="padding-top:0;padding-bottom:10px">2022 개정 교육과정 · 고교학점제 선택과목 조합 시뮬레이터 — 우리 학교 교육과정표에 맞춰 고2·고3 선택과목을 고르면 진로 트랙별 적합도가 바로 바뀝니다.</p>
-      <div class="tracks" id="tracks"></div>
+    <div class="panel">
+      <div class="phead"><h2>계열별 권장과목 진단</h2><div class="hint">2028 대입 기준</div></div>
+      <p class="pnote" style="padding-top:0;padding-bottom:10px">희망 계열을 고르면 지금 고른 과목에서 <b>충족된 권장과목</b>과 <b>보완할 과목</b>을 표시합니다. 아래 학기별 과목을 바꾸면 바로 갱신됩니다. 권장과목은 필수 이수 조건이 아니고 대학·모집단위별로 다릅니다.</p>
+      <div class="gcards" id="gcards"></div>
+      <div class="gdetail" id="gdetail"></div>
     </div>
-    <div id="sections"></div>
+
+    <div class="bandwrap">
+      <h2 class="bh">학기별 선택과목 <span>2학년 5과목 · 3학년 9~11과목</span></h2>
+      <div id="sections"></div>
+    </div>
+
+    <div class="sharebar">
+      <button class="sbtn pri" type="button" data-share="copy">📋 결과 요약 복사</button>
+      <button class="sbtn" type="button" data-share="share">🔗 공유하기</button>
+    </div>
   </section>
 </main>
 
 <footer>
   <div class="resetrow">
     <button class="ghost" id="resetBtn" type="button">기본값으로 초기화</button>
-    <span class="hint" style="font-size:11px;color:var(--ink3)">입력한 등급·과목·조합이 모두 지워집니다</span>
+    <span class="hint" style="font-size:11px;color:var(--ink3)">입력한 등급·과목·조합·목표가 모두 지워집니다</span>
   </div>
   <div id="resetBox" hidden>
-    <p>정말 기본값으로 되돌릴까요? 지금까지 입력한 과목·등급·단위수와 선택과목 조합이 모두 지워지고, 처음 상태로 돌아갑니다.</p>
+    <p>정말 기본값으로 되돌릴까요? 지금까지 입력한 과목·등급·단위수, 선택과목 조합, 목표 등급과 남은 학점이 모두 지워지고 처음 상태로 돌아갑니다.</p>
     <div class="btnrow">
       <button class="ghost danger" id="doReset" type="button">초기화</button>
       <button class="ghost" id="cancelReset" type="button">취소</button>
     </div>
   </div>
   <p class="foot-note">
-    <b>기본값 안내</b> — 1학년 공통과목은 4단위(과학탐구실험 1단위, 정보 2단위), 2학년 선택과목은 학교 교육과정표의 운영 학점대로 3단위로 잡았습니다. 실제 교육과정표와 다르면 단위수를 고쳐 주세요. 예체능·기술·가정처럼 대입 반영에서 빠지는 과목은 넣지 않았습니다.
+    <b>기본값 안내</b> — 1학년 공통과목은 4단위(과학탐구실험 1단위, 정보 2단위), 2·3학년 선택과목은 학교 교육과정표의 운영 학점대로 3단위로 잡았습니다. 3학년 2학기는 학교마다 과목이 달라 비워 두었습니다. 실제 교육과정표와 다르면 단위수를 고쳐 주세요. 예체능·기술·가정처럼 대입 반영에서 빠지는 과목은 넣지 않았습니다.
+  </p>
+  <p class="foot-note">
+    <b>권장과목 진단 기준</b> — 2028학년도 대입 「모집단위별 반영과목 및 대학별 권장과목 자료집」(2025.9.30 대입정보포털 '어디가' 탑재분)과 서울대·연세대·국민대 등 대학별 발표를 참고해, 계열마다 여러 대학이 공통으로 제시한 과목을 핵심·권장으로 나눠 정리했습니다. 필수 이수 조건이 아니며, 대학·모집단위별 최신 모집요강을 확인해 주세요.
   </p>
   <p class="foot-note">
     <b>개인정보</b> — 입력한 과목·등급·단위수는 서버로 전송되지 않고 이 브라우저(localStorage)에만 저장됩니다. 브라우저 기록을 지우면 함께 사라집니다. 자세한 내용은 <a href="privacy.html">개인정보처리방침</a>.<br>
     <b>참고용 안내</b> — 이 계산기는 2022 개정 교육과정과 내신 5등급제(1등급 10%·2등급 24%·3등급 32%·4등급 24%·5등급 10%)를 기준으로 만든 어림 계산 도구입니다. 대학별 전형과 반영 방식은 학년도마다 달라지므로, 지원 전략은 학교 진학 담당 선생님과 대학 모집요강에서 확인해 주세요.
   </p>
 </footer>
+
+<div id="toast" role="status" aria-live="polite"></div>
 
 <script>
 (function(){
@@ -456,7 +585,9 @@ footer{max-width:1060px;margin:22px auto 0;padding:0 16px}
     {id:'1-1',n:'1학년 1학기'},
     {id:'1-2',n:'1학년 2학기'},
     {id:'2-1',n:'2학년 1학기'},
-    {id:'2-2',n:'2학년 2학기'}
+    {id:'2-2',n:'2학년 2학기'},
+    {id:'3-1',n:'3학년 1학기'},
+    {id:'3-2',n:'3학년 2학기'}
   ];
 
   var MAX_SLOT=26;
@@ -465,7 +596,9 @@ footer{max-width:1060px;margin:22px auto 0;padding:0 16px}
     '1-1':[['공통국어1',4],['공통수학1',4],['공통영어1',4],['한국사1',3],['통합사회1',3],['통합과학1',3],['과학탐구실험1',1],['정보',2]],
     '1-2':[['공통국어2',4],['공통수학2',4],['공통영어2',4],['한국사2',3],['통합사회2',3],['통합과학2',3],['과학탐구실험2',1]],
     '2-1':[['물리학',3],['정보',3],['인공지능 수학',3],['사회와 문화',3],['화학',3]],
-    '2-2':[['기하',3],['인공지능 기초',3],['경제',3],['역학과 에너지',3],['세계 문화와 영어',3]]
+    '2-2':[['기하',3],['인공지능 기초',3],['경제',3],['역학과 에너지',3],['세계 문화와 영어',3]],
+    '3-1':[['화법과 언어',3],['확률과 통계',3],['미적분Ⅱ',3],['영어 독해와 작문',3],['전자기와 양자',3],['경제 수학',3],['소프트웨어와 생활',3],['창의 공학 설계',3],['인문과 심리',3]],
+    '3-2':[]
   };
 
   var MID=[5,22,50,78,95];
@@ -487,10 +620,10 @@ footer{max-width:1060px;margin:22px auto 0;padding:0 16px}
     },
     {
       id:'2-2', title:'2학년 2학기', tag:'택5 · 5과목', limit:5, defaultCount:5,
-      note:'2학기 5과목입니다. 기하·경제·역학과 에너지가 경제·정보보호 트랙의 뼈대입니다.',
+      note:'2학기 5과목입니다. 기하·경제·역학과 에너지가 이공계·상경계열의 뼈대입니다.',
       groups:[
         ['국어',['언어생활 탐구']],
-        ['수학',['기하']],
+        ['수학',['기하','미적분Ⅰ']],
         ['영어',['세계 문화와 영어']],
         ['사회',['경제','정치','한국지리 탐구','인문학과 윤리','세계사']],
         ['과학',['역학과 에너지','물질과 에너지','세포와 물질대사','지구시스템과학']],
@@ -504,33 +637,151 @@ footer{max-width:1060px;margin:22px auto 0;padding:0 16px}
       note:'9과목이 기본이고 11과목까지 고를 수 있습니다. 3학년 2학기는 1학기가 끝난 뒤 짭니다.',
       groups:[
         ['국어',['화법과 언어','문학과 영상']],
-        ['수학',['확률과 통계','미적분Ⅱ','경제 수학']],
+        ['수학',['확률과 통계','미적분Ⅰ','미적분Ⅱ','기하','경제 수학']],
         ['영어',['영어 독해와 작문','심화 영어']],
         ['사회',['국제 관계의 이해','사회문제 탐구','기후변화와 지속가능한 세계']],
         ['과학',['전자기와 양자','화학 반응의 세계','생물의 유전','행성우주과학']],
         ['정보',['소프트웨어와 생활']],
         ['교양',['창의 공학 설계','보건','인문과 심리']],
-        ['미술',['미술 창작']]
+        ['미술',['미술 창작','미술 감상과 비평']]
       ],
       selected:['화법과 언어','확률과 통계','미적분Ⅱ','영어 독해와 작문','전자기와 양자','경제 수학','소프트웨어와 생활','창의 공학 설계','인문과 심리']
     }
   ];
 
+  /* 내신 구간 참고용 (탭1) */
   var TRACKS=[
     {
-      key:'econ', name:'경제·금융', mark:'₩', color:'var(--indigo)',
-      rec:[['경제',3],['경제 수학',3],['미적분Ⅱ',3],['확률과 통계',2],['사회와 문화',2],['세계 문화와 영어',1],['정치',1],['한국지리 탐구',1],['국제 관계의 이해',1],['사회문제 탐구',1],['화법과 언어',1],['영어 독해와 작문',1]],
+      key:'econ', name:'경제·금융', mark:'₩',
       bands:[['연세·고려·서강·한양',1.0,1.25],['성균·중앙·경희·이화',1.25,1.6],['국민·숙명·세종·아주',1.6,2.1],['전남·전북·부산·조선',2.1,2.8],['수도권·지방 중위권',2.8,3.6]]
     },
     {
-      key:'sec', name:'정보보호·암호학', mark:'#', color:'var(--emerald)',
-      rec:[['정보',3],['인공지능 기초',3],['기하',3],['미적분Ⅱ',2],['확률과 통계',2],['인공지능 수학',2],['물리학',2],['전자기와 양자',2],['소프트웨어와 생활',2],['경제 수학',1],['창의 공학 설계',1]],
+      key:'sec', name:'정보보호·암호학', mark:'#',
       bands:[['고려·성균·연세',1.0,1.3],['국민(정보보안암호수학)·세종(정보보호)·아주(사이버보안)',1.3,1.85],['숭실·인하·경기·단국',1.85,2.4],['전남·조선·부경·한남',2.4,3.1]]
     },
     {
-      key:'des', name:'산업디자인 (공학·융합)', mark:'△', color:'var(--amber)',
-      rec:[['물리학',3],['창의 공학 설계',3],['기하',2],['정보',2],['미술 창작',2],['인문과 심리',2],['화학',1],['화학 반응의 세계',1],['미술 감상과 비평',1],['확률과 통계',1]],
+      key:'des', name:'산업디자인 (공학·융합)', mark:'△',
       bands:[['홍익·국민·서울과기',1.0,1.5],['건국·세종·숙명',1.5,2.0],['인하·아주·경희·단국',2.0,2.6],['전남·조선·부산·경상',2.6,3.3]]
+    }
+  ];
+
+  /* 계열별 권장과목 (2028 대입 · 2022 개정 교육과정)
+     w: 가중치(핵심 3 · 권장 2 · 참고 1) / t: 표시 이름 / n: 인정 과목(첫 과목이 대표)
+     any: 둘 중 하나만 이수해도 인정되는 묶음 */
+  var GROUPS=[
+    {
+      key:'hum', name:'인문·사회', mark:'文',
+      rec:[
+        {n:['화법과 언어'],w:3,t:'핵심'},
+        {n:['사회와 문화'],w:3,t:'핵심'},
+        {n:['독서 토론과 글쓰기','문학과 영상'],w:2,t:'권장',label:'독서 토론과 글쓰기·문학과 영상'},
+        {n:['세계사'],w:2,t:'권장'},
+        {n:['정치'],w:2,t:'권장'},
+        {n:['인문학과 윤리'],w:2,t:'권장'},
+        {n:['영어 독해와 작문'],w:2,t:'권장'},
+        {n:['일본어','중국어'],w:2,t:'권장',label:'제2외국어 1과목'},
+        {n:['언어생활 탐구'],w:1,t:'권장'},
+        {n:['한국지리 탐구'],w:1,t:'권장'},
+        {n:['세계시민과 지리'],w:1,t:'권장'},
+        {n:['국제 관계의 이해'],w:1,t:'권장'},
+        {n:['사회문제 탐구'],w:1,t:'권장'},
+        {n:['기후변화와 지속가능한 세계'],w:1,t:'권장'}
+      ],
+      src:'서울대는 인문·사회계열 전체에 제2외국어/한문 1과목 이상을 권장하고, 국민대 정치외교학과는 사회와 문화를 핵심으로 제시합니다. 동국대는 어문계열에 일본어·중국어를 제시합니다. 연세대·이화여대·한양대는 인문계열에 특정 과목을 두지 않고 진로에 맞춘 선택을 권합니다.'
+    },
+    {
+      key:'biz', name:'상경(경영·경제)', mark:'₩',
+      rec:[
+        {n:['확률과 통계'],w:3,t:'핵심'},
+        {n:['경제'],w:3,t:'핵심'},
+        {n:['미적분Ⅰ'],w:3,t:'핵심'},
+        {n:['경제 수학'],w:2,t:'권장'},
+        {n:['사회와 문화'],w:2,t:'권장'},
+        {n:['정치'],w:1,t:'권장'},
+        {n:['국제 관계의 이해'],w:1,t:'권장'},
+        {n:['사회문제 탐구'],w:1,t:'권장'},
+        {n:['화법과 언어'],w:1,t:'권장'},
+        {n:['영어 독해와 작문'],w:1,t:'권장'},
+        {n:['미적분Ⅱ'],w:1,t:'권장'}
+      ],
+      src:'경영·경제 계열은 13개 주요 대학 가운데 9곳이 수학 교과를 제시했고, 과목명을 밝힌 곳은 확률과 통계 6곳·미적분Ⅰ 5곳이었습니다. 국민대 경영학부는 확률과 통계를 핵심, 경제 수학을 권장으로 두었고, 부산대 경제·경영은 미적분Ⅱ까지 선택지에 둡니다.'
+    },
+    {
+      key:'eng', name:'공학·SW·정보보호', mark:'⚙',
+      rec:[
+        {n:['미적분Ⅱ'],w:3,t:'핵심'},
+        {n:['기하'],w:3,t:'핵심'},
+        {n:['물리학'],w:3,t:'핵심'},
+        {n:['확률과 통계'],w:2,t:'권장'},
+        {n:['미적분Ⅰ'],w:2,t:'권장'},
+        {n:['정보'],w:2,t:'권장'},
+        {n:['인공지능 기초'],w:2,t:'권장'},
+        {n:['인공지능 수학'],w:2,t:'권장'},
+        {n:['역학과 에너지'],w:2,t:'권장'},
+        {n:['전자기와 양자'],w:2,t:'권장'},
+        {n:['소프트웨어와 생활'],w:1,t:'권장'},
+        {n:['창의 공학 설계'],w:1,t:'권장'},
+        {n:['로봇과 공학세계'],w:1,t:'권장'},
+        {n:['화학'],w:1,t:'권장'}
+      ],
+      src:'컴퓨터·AI 계열은 17개 주요 대학 가운데 미적분Ⅱ 12곳·기하 11곳, 전기·전자 계열은 물리학 14곳·미적분Ⅱ 12곳이 제시했습니다. 서울대·연세대는 자연계열 대부분 모집단위에 기하와 미적분Ⅱ를 함께 권장합니다. 국민대 소프트웨어·인공지능학부는 확률과 통계·미적분Ⅰ을 핵심으로 둡니다.'
+    },
+    {
+      key:'sci', name:'자연과학', mark:'⚛',
+      rec:[
+        {n:['미적분Ⅱ'],w:3,t:'핵심'},
+        {n:['기하'],w:3,t:'핵심'},
+        {n:['물리학'],w:2,t:'권장'},
+        {n:['화학'],w:2,t:'권장'},
+        {n:['생명과학'],w:2,t:'권장'},
+        {n:['지구과학'],w:2,t:'권장'},
+        {n:['물질과 에너지'],w:2,t:'권장'},
+        {n:['세포와 물질대사'],w:2,t:'권장'},
+        {n:['지구시스템과학'],w:2,t:'권장'},
+        {n:['역학과 에너지'],w:1,t:'권장'},
+        {n:['화학 반응의 세계'],w:1,t:'권장'},
+        {n:['생물의 유전'],w:1,t:'권장'},
+        {n:['전자기와 양자'],w:1,t:'권장'},
+        {n:['행성우주과학'],w:1,t:'권장'},
+        {n:['확률과 통계'],w:1,t:'권장'}
+      ],
+      rule:{label:'과학 진로선택 3과목 이상',n:3,from:['역학과 에너지','물질과 에너지','세포와 물질대사','지구시스템과학','전자기와 양자','화학 반응의 세계','생물의 유전','행성우주과학']},
+      src:'서울대·연세대는 자연계열 대부분 모집단위에 기하와 미적분Ⅱ를 권장하고 과학 진로선택 3과목 이상을 요구합니다. 한양대·이화여대는 미적분Ⅱ 또는 기하 중 1과목과 과학 진로선택 2과목 이상을 제시합니다. 일반선택 과학은 모집단위의 전공 축(물리·화학·생명·지구)에 맞춰 고르는 것이 좋습니다.'
+    },
+    {
+      key:'med', name:'의약학', mark:'＋',
+      rec:[
+        {n:['미적분Ⅱ'],w:3,t:'핵심'},
+        {n:['화학'],w:3,t:'핵심'},
+        {n:['생명과학'],w:3,t:'핵심'},
+        {n:['기하'],w:2,t:'권장'},
+        {n:['세포와 물질대사'],w:2,t:'권장'},
+        {n:['생물의 유전'],w:2,t:'권장'},
+        {n:['화학 반응의 세계'],w:1,t:'권장'},
+        {n:['물질과 에너지'],w:1,t:'권장'},
+        {n:['확률과 통계'],w:1,t:'권장'},
+        {n:['미적분Ⅰ'],w:1,t:'권장'}
+      ],
+      rule:{label:'과학 진로선택 3과목 이상',n:3,from:['역학과 에너지','물질과 에너지','세포와 물질대사','지구시스템과학','전자기와 양자','화학 반응의 세계','생물의 유전','행성우주과학']},
+      src:'의약계열은 13개 주요 대학 가운데 10곳이 미적분Ⅱ·화학·생명과학을 각각 제시했고, 7곳이 세포와 물질대사와 생물의 유전을 과목명으로 명시했습니다. 서울대 의예과는 생명과학을 우선 이수하고 과학 진로선택 3과목 이상을 권장하며, 연세대 약학과는 생명과학 또는 화학을 제시합니다.'
+    },
+    {
+      key:'des', name:'산업디자인·융합', mark:'△',
+      rec:[
+        {n:['미술 창작'],w:3,t:'핵심'},
+        {n:['화법과 언어'],w:2,t:'권장'},
+        {n:['문학과 영상'],w:2,t:'권장'},
+        {n:['미술 감상과 비평'],w:2,t:'권장'},
+        {n:['영어 독해와 작문'],w:2,t:'권장'},
+        {n:['사회와 문화'],w:2,t:'권장'},
+        {n:['인문과 심리'],w:2,t:'권장'},
+        {n:['창의 공학 설계'],w:2,t:'권장'},
+        {n:['정보'],w:1,t:'권장'},
+        {n:['물리학'],w:1,t:'권장'},
+        {n:['소프트웨어와 생활'],w:1,t:'권장'},
+        {n:['독서 토론과 글쓰기'],w:1,t:'권장'}
+      ],
+      src:'국민대 조형대학(시각·AI디자인)은 교과를 따로 제시하지 않지만, 다른 대학은 산업디자인 계열에 국어·영어·사회를 주로 제시합니다(동아대 국어·영어·사회, 한밭대 국어·영어, 조선대 국어·사회). 미술 창작·미술 감상과 비평을 핵심으로 두는 대학도 있고, 영상·자동차 디자인처럼 정보·물리학을 권하는 곳도 있습니다.'
     }
   ];
 
@@ -538,6 +789,7 @@ footer{max-width:1060px;margin:22px auto 0;padding:0 16px}
 
   function ck(sem,i){ return 'g5.c.'+sem+'.'+i; }
   function pk(sec,name){ return 'g5.p.'+sec+'.'+name; }
+  var K_TGT='g5.tgt', K_REM='g5.tgt.rem', K_GRP='g5.grp';
 
   function seedCalc(){
     SEMS.forEach(function(s){
@@ -549,6 +801,11 @@ footer{max-width:1060px;margin:22px auto 0;padding:0 16px}
       }
     });
   }
+  function allNames(sec){
+    var out=[];
+    sec.groups.forEach(function(g){ out=out.concat(g[1]); });
+    return out;
+  }
   function seedPicks(){
     SECTIONS.forEach(function(sec){
       var all=allNames(sec);
@@ -557,11 +814,6 @@ footer{max-width:1060px;margin:22px auto 0;padding:0 16px}
         if(LS.get(k)===null) LS.set(k, sec.selected.indexOf(all[i])>=0?'1':'0');
       }
     });
-  }
-  function allNames(sec){
-    var out=[];
-    sec.groups.forEach(function(g){ out=out.concat(g[1]); });
-    return out;
   }
 
   function readRows(sem){
@@ -602,6 +854,7 @@ footer{max-width:1060px;margin:22px auto 0;padding:0 16px}
 
   var curSem='1-1';
   var picks={};
+  var curGroup=null;
 
   function loadPicks(){
     picks={};
@@ -613,22 +866,34 @@ footer{max-width:1060px;margin:22px auto 0;padding:0 16px}
   }
   function selCount(sec){ return Object.keys(picks[sec.id]).length; }
 
+  /* 이수한 과목: 조합기에서 고른 과목 + 계산기에 등급을 넣은 과목 */
+  function haveSet(){
+    var have={};
+    SECTIONS.forEach(function(sec){
+      Object.keys(picks[sec.id]).forEach(function(n){ have[n]=true; });
+    });
+    SEMS.forEach(function(s){
+      readRows(s.id).forEach(function(r){ if(r.grade) have[r.name]=true; });
+    });
+    return have;
+  }
+
   /* ================= tab 1: render ================= */
 
   function renderSemChips(){
-    var host=$('#semchips');
-    host.innerHTML=SEMS.map(function(s){
-      return '<button class="sem'+(s.id===curSem?' on':'')+'" type="button" data-sem="'+s.id+'">'+esc(s.n)+'</button>';
+    $('#semchips').innerHTML=SEMS.map(function(s){
+      return '<button class="sem'+(s.id===curSem?' on':'')+'" type="button" data-sem="'+s.id+'" aria-pressed="'+(s.id===curSem)+'">'+esc(s.n)+'</button>';
     }).join('');
-    var cur=$('#semTitle');
-    for(var i=0;i<SEMS.length;i++) if(SEMS[i].id===curSem) cur.textContent=SEMS[i].n;
+    var t=$('#semTitle');
+    for(var i=0;i<SEMS.length;i++) if(SEMS[i].id===curSem) t.textContent=SEMS[i].n;
+    $('#semNote').hidden = curSem!=='3-2';
   }
 
   function renderLedger(){
     var R=readRows(curSem);
     var host=$('#rows');
     if(!R.length){
-      host.innerHTML='<div class="empty">과목이 없습니다. 아래에서 추가해 주세요.</div>';
+      host.innerHTML='<div class="empty">이 학기에는 아직 과목이 없습니다.<br>아래 <b>+ 과목 추가</b>로 넣을 수 있습니다.</div>';
     }else{
       host.innerHTML=R.map(function(r){
         var pills='';
@@ -664,8 +929,7 @@ footer{max-width:1060px;margin:22px auto 0;padding:0 16px}
     sub.textContent=st.graded+'/'+st.total+'과목 · '+st.credits+'단위 반영';
     mark.style.left=((st.avg-1)/4*100).toFixed(2)+'%';
     mark.style.opacity='1';
-    var p=Math.round(st.pct);
-    $('#pctwrap').innerHTML='<span class="pctchip">추정 상위 '+p+'%</span>';
+    $('#pctwrap').innerHTML='<span class="pctchip">추정 상위 '+Math.round(st.pct)+'%</span>';
   }
 
   function renderDist(st){
@@ -692,8 +956,7 @@ footer{max-width:1060px;margin:22px auto 0;padding:0 16px}
   }
 
   function renderBands(st){
-    var host=$('#bands');
-    host.innerHTML=TRACKS.map(function(t){
+    $('#bands').innerHTML=TRACKS.map(function(t){
       var pos=-1;
       if(st.avg!==null){
         for(var i=0;i<t.bands.length;i++){
@@ -717,20 +980,141 @@ footer{max-width:1060px;margin:22px auto 0;padding:0 16px}
     var st=stats(all);
     var perSem=SEMS.map(function(s){
       var x=stats(readRows(s.id));
-      return {n:s.n,avg:x.avg,graded:x.graded,credits:x.credits};
+      return {id:s.id,n:s.n,avg:x.avg,graded:x.graded,credits:x.credits};
     });
-    var body='<div class="phead"><h2>전체 누적</h2><div class="hint">네 학기 합산</div></div>'
+    $('#cum').innerHTML='<div class="phead"><h2>전체 누적</h2><div class="hint">여섯 학기 합산</div></div>'
       +'<div class="cumbody">'
         +'<div class="bigstat"><b>'+(st.avg===null?'—':st.avg.toFixed(2))+'</b><span>단위 가중 평균</span></div>'
         +'<div class="bigstat"><b>'+st.credits+'</b><span>반영 단위</span></div>'
-        +'<div class="bigstat"><b>'+st.graded+'</b><span>입력 과목</span></div>'
+        +'<div class="bigstat"><b>'+st.graded+'<span style="font-size:14px;color:var(--ink3)">/'+st.total+'</span></b><span>입력 과목</span></div>'
       +'</div>'
       +'<div class="semrows">'
       +perSem.map(function(p){
         return '<div class="semrow"><span>'+esc(p.n)+'</span><b>'+(p.avg===null?'—':p.avg.toFixed(2))+'</b><em>'+p.graded+'과목</em></div>';
       }).join('')
       +'</div>';
-    $('#cum').innerHTML=body;
+  }
+
+  /* ---------- trend ---------- */
+
+  function renderTrend(){
+    var W=320,H=176,padL=21,padR=8,padT=18,padB=30;
+    var plotW=W-padL-padR, plotH=H-padT-padB;
+    function y(g){ return padT+(g-1)/4*plotH; }
+    var data=SEMS.map(function(s){ return {id:s.id,avg:stats(readRows(s.id)).avg}; });
+    var target=goalNumbers().target;
+    var s='';
+    for(var i=1;i<=5;i++){
+      s+='<line x1="'+padL+'" y1="'+y(i).toFixed(1)+'" x2="'+(W-padR)+'" y2="'+y(i).toFixed(1)+'" stroke="var(--rule2)" stroke-width="1"/>';
+      s+='<text x="'+(padL-5)+'" y="'+(y(i)+3).toFixed(1)+'" text-anchor="end" font-size="8.5" font-family="var(--mono)" fill="var(--ink3)">'+i+'</text>';
+    }
+    var slot=plotW/data.length;
+    var bw=Math.min(slot*0.52,24);
+    data.forEach(function(d,i){
+      var cx=padL+slot*i+slot/2;
+      s+='<g class="tb" data-sem="'+d.id+'">';
+      s+='<rect x="'+(padL+slot*i).toFixed(1)+'" y="'+padT+'" width="'+slot.toFixed(1)+'" height="'+(plotH+6)+'" fill="transparent"/>';
+      if(d.avg!==null){
+        var top=y(d.avg), h=y(5)-top;
+        s+='<rect x="'+(cx-bw/2).toFixed(1)+'" y="'+top.toFixed(1)+'" width="'+bw.toFixed(1)+'" height="'+Math.max(h,1.5).toFixed(1)+'" rx="3" fill="var(--indigo)" opacity="'+(d.id===curSem?'1':'.4')+'"/>';
+        s+='<text x="'+cx.toFixed(1)+'" y="'+(top-5).toFixed(1)+'" text-anchor="middle" font-size="9.5" font-weight="700" font-family="var(--mono)" fill="'+(d.id===curSem?'var(--ink)':'var(--ink2)')+'">'+d.avg.toFixed(2)+'</text>';
+      }else{
+        s+='<text x="'+cx.toFixed(1)+'" y="'+(y(5)-5).toFixed(1)+'" text-anchor="middle" font-size="9" font-family="var(--mono)" fill="var(--ink3)">—</text>';
+      }
+      s+='<text x="'+cx.toFixed(1)+'" y="'+(H-10)+'" text-anchor="middle" font-size="8.5" font-family="var(--mono)" font-weight="'+(d.id===curSem?'700':'400')+'" fill="'+(d.id===curSem?'var(--ink)':'var(--ink3)')+'">'+d.id+'</text>';
+      s+='</g>';
+    });
+    if(target!==null){
+      var ty=y(target);
+      s+='<line x1="'+padL+'" y1="'+ty.toFixed(1)+'" x2="'+(W-padR)+'" y2="'+ty.toFixed(1)+'" stroke="var(--emerald)" stroke-width="1.2" stroke-dasharray="4 3" opacity=".9"/>';
+      s+='<text x="'+(W-padR)+'" y="'+(ty-4).toFixed(1)+'" text-anchor="end" font-size="8" font-weight="700" font-family="var(--mono)" fill="var(--emerald)">목표 '+target.toFixed(2)+'</text>';
+    }
+    $('#trendSvg').innerHTML=s;
+    $('#trendNote').textContent='막대를 누르면 그 학기로 이동합니다. 등급은 낮을수록 좋습니다.'+(target!==null?' 점선은 목표 평균입니다.':'');
+  }
+
+  /* ---------- goal ---------- */
+
+  function estimateRem(){
+    var last=-1, sumCr=0, cnt=0;
+    SEMS.forEach(function(s,i){
+      var x=stats(readRows(s.id));
+      if(x.graded>0){ last=i; sumCr+=x.totalCredits; cnt++; }
+    });
+    if(last<0) return 0;
+    var per=cnt? sumCr/cnt : 27;
+    var left=SEMS.length-1-last;
+    return Math.max(0, Math.round(per*left));
+  }
+
+  function goalNumbers(){
+    var all=[];
+    SEMS.forEach(function(s){ all=all.concat(readRows(s.id)); });
+    var st=stats(all);
+    var t=parseFloat(LS.get(K_TGT));
+    var target=(t>=1&&t<=5)?t:null;
+    var raw=LS.get(K_REM);
+    var auto=estimateRem();
+    var rem=(raw===null||raw==='')?auto:Math.max(0,parseInt(raw,10)||0);
+    var sum=(st.avg===null)?0:st.avg*st.credits;
+    var need=null;
+    if(st.avg!==null&&rem>0&&target!==null) need=(target*(st.credits+rem)-sum)/rem;
+    return {st:st,target:target,rem:rem,auto:auto,need:need,sum:sum};
+  }
+
+  function renderGoal(){
+    var g=goalNumbers();
+    $('#gCur').textContent = g.st.avg===null?'—':g.st.avg.toFixed(2);
+    $('#gRemV').textContent = g.rem;
+    $('#gNeed').textContent = (g.need!==null&&g.need>=0)?g.need.toFixed(2):'—';
+    var stEl=$('#gState'), msgEl=$('#gMsg');
+    var stTxt='대기', cls='', msg='목표 등급을 넣으면 남은 학기에 필요한 평균을 계산합니다.';
+    if(g.target===null){
+      var rawT=LS.get(K_TGT);
+      if(rawT!==null&&rawT!=='') msg='목표 등급은 1.00~5.00 사이로 넣어 주세요.';
+      else msg='목표 평균 등급을 넣거나 아래 값을 누르면 바로 계산합니다.'+(g.auto?' (남은 학점 자동 추정 '+g.auto+'단위)':'');
+    }else if(g.st.avg===null){
+      stTxt='등급 입력'; msg='먼저 과목에 등급을 넣어 주세요. 지금까지 반영된 단위가 없습니다.';
+    }else if(g.rem<=0){
+      stTxt='남은 학점 0'; cls='s-warn'; msg='남은 학점이 0단위입니다. 남은 학기를 넣어 주세요.';
+    }else if(g.st.avg<=g.target){
+      stTxt='이미 목표권'; cls='s-ok';
+      msg='현재 누적 '+g.st.avg.toFixed(2)+'로 이미 목표 '+g.target.toFixed(2)+'보다 좋습니다. 이 페이스를 유지하면 됩니다.';
+    }else if(g.need<1){
+      stTxt='불가'; cls='s-bad';
+      var minF=(g.sum+g.rem*1)/(g.st.credits+g.rem);
+      msg='남은 '+g.rem+'단위를 모두 1등급 받아도 최종 '+minF.toFixed(2)+'로 목표 '+g.target.toFixed(2)+'에 닿지 않습니다.';
+    }else if(g.need<=1.3){
+      stTxt='매우 어려움'; cls='s-warn';
+      msg='남은 '+g.rem+'단위에서 평균 '+g.need.toFixed(2)+' 이하가 필요합니다. 거의 전 과목 1등급이어야 합니다.';
+    }else if(g.need<=2.2){
+      stTxt='노력 필요'; cls='s-warn';
+      msg='남은 '+g.rem+'단위에서 평균 '+g.need.toFixed(2)+' 이하가 필요합니다.';
+    }else if(g.need<=5){
+      stTxt='가능'; cls='s-ok';
+      msg='남은 '+g.rem+'단위에서 평균 '+g.need.toFixed(2)+' 이하가 필요합니다.';
+    }else{
+      stTxt='이미 목표권'; cls='s-ok';
+      msg='남은 학기에서 5등급만 받아도 목표 '+g.target.toFixed(2)+'를 지킬 수 있습니다.';
+    }
+    stEl.textContent=stTxt;
+    stEl.className='gstate'+(cls?' '+cls:'');
+    msgEl.textContent=msg;
+
+    var chips='';
+    [1.2,1.5,1.8,2.0,2.5,3.0].forEach(function(v){
+      var on = g.target!==null && Math.abs(g.target-v)<0.001;
+      chips+='<button type="button" data-t="'+v.toFixed(2)+'" aria-pressed="'+on+'">'+v.toFixed(1)+'</button>';
+    });
+    $('#gchips').innerHTML=chips;
+  }
+
+  function syncGoalInputs(){
+    var t=LS.get(K_TGT), r=LS.get(K_REM);
+    $('#gTgt').value=(t===null||t==='')?'':t;
+    $('#gRem').value=(r===null||r==='')?'':r;
+    $('#gRem').placeholder=String(estimateRem()||'—');
+    $('#gTgt').placeholder='2.00';
   }
 
   function renderCalcAll(){
@@ -741,38 +1125,135 @@ footer{max-width:1060px;margin:22px auto 0;padding:0 16px}
     renderDist(st);
     renderBands(st);
     renderCum();
+    renderTrend();
+    renderGoal();
   }
 
   /* ================= tab 2: render ================= */
 
-  function renderTracks(){
-    var have={};
-    SECTIONS.forEach(function(sec){
-      Object.keys(picks[sec.id]).forEach(function(n){ have[n]=true; });
+  function scoreGroup(g,have){
+    var got=0,tot=0,ok=[],miss=[];
+    g.rec.forEach(function(it){
+      tot+=it.w;
+      var hit=null;
+      it.n.forEach(function(nm){ if(have[nm]&&!hit) hit=nm; });
+      var label=it.label||it.n[0];
+      if(hit){ got+=it.w; ok.push({l:label,t:it.t,real:hit}); }
+      else miss.push({l:label,t:it.t,w:it.w,n:it.n});
     });
-    $('#tracks').innerHTML=TRACKS.map(function(t){
-      var tot=0, got=0, miss=[];
-      t.rec.forEach(function(pair){
-        tot+=pair[1];
-        if(have[pair[0]]) got+=pair[1];
-        else miss.push(pair);
-      });
-      var pct= tot? Math.round(got/tot*100):0;
-      miss.sort(function(a,b){ return b[1]-a[1]; });
-      var missHtml= miss.length
-        ? miss.slice(0,4).map(function(m){ return '<span>'+esc(m[0])+'</span>'; }).join('')+(miss.length>4?'<span>+'+(miss.length-4)+'</span>':'')
-        : '<span class="none">빠진 과목 없음</span>';
-      return '<div class="track">'
-        +'<div class="tt"><b><i>'+t.mark+'</i>'+esc(t.name)+'</b><span class="tp">'+pct+'%</span></div>'
-        +'<div class="meter"><i style="width:'+pct+'%;background:'+t.color+'"></i></div>'
-        +'<div class="miss">'+(miss.length?'<span style="background:transparent;padding-left:0">빠짐</span>':'')+missHtml+'</div>'
-      +'</div>';
+    miss.sort(function(a,b){ return b.w-a.w; });
+    var rule=null;
+    if(g.rule){
+      var c=0;
+      g.rule.from.forEach(function(nm){ if(have[nm]) c++; });
+      rule={label:g.rule.label,n:g.rule.n,have:c,ok:c>=g.rule.n};
+    }
+    return {pct:tot?Math.round(got/tot*100):0,got:got,tot:tot,ok:ok,miss:miss,rule:rule};
+  }
+
+  function groupByKey(k){
+    for(var i=0;i<GROUPS.length;i++) if(GROUPS[i].key===k) return GROUPS[i];
+    return null;
+  }
+
+  function renderGroups(){
+    var have=haveSet();
+    var best=null,bestP=-1;
+    var scored=GROUPS.map(function(g){
+      var r=scoreGroup(g,have);
+      if(r.pct>bestP){ bestP=r.pct; best=g.key; }
+      return {g:g,r:r};
+    });
+    var saved=LS.get(K_GRP);
+    curGroup = (saved&&groupByKey(saved))?saved:best;
+    $('#gcards').innerHTML=scored.map(function(x){
+      var on=x.g.key===curGroup;
+      return '<button class="gcard" type="button" data-grp="'+x.g.key+'" aria-pressed="'+on+'">'
+        +'<span class="gn"><i>'+esc(x.g.mark)+'</i>'+esc(x.g.name)+'</span>'
+        +'<span class="gpct"><b>'+x.r.pct+'</b><em>%</em></span>'
+        +'<span class="gm"><i style="width:'+x.r.pct+'%"></i></span>'
+      +'</button>';
     }).join('');
+    renderGroupDetail(have);
+  }
+
+  function renderGroupDetail(have){
+    var g=groupByKey(curGroup);
+    if(!g){ $('#gdetail').innerHTML=''; return; }
+    var r=scoreGroup(g,have);
+    var h='<div class="gdhead"><b>'+esc(g.name)+'</b><span>적합도 '+r.pct+'% · 충족 '+r.ok.length+'/'+g.rec.length+'과목</span></div>';
+    if(r.rule){
+      h+='<div class="ruleline'+(r.rule.ok?' y':'')+'">'+(r.rule.ok?'✓':'·')+' '+esc(r.rule.label)+' — 현재 <b>'+r.rule.have+'</b>과목</div>';
+    }
+    h+='<div class="subhead">충족한 권장과목</div>';
+    h+= r.ok.length
+      ? '<div class="subjs">'+r.ok.map(function(o){ return '<span class="sj have">✓ '+esc(o.l)+' <em>'+esc(o.t)+'</em></span>'; }).join('')+'</div>'
+      : '<p class="gempty">아직 없습니다. 아래 보완 과목부터 골라 보세요.</p>';
+    h+='<div class="subhead">보완하면 좋은 과목</div>';
+    if(r.miss.length){
+      h+='<div class="subjs">'+r.miss.map(function(m){
+        var addable=canAdd(m.n[0]);
+        var tag='<em>'+esc(m.t)+'</em>';
+        return addable
+          ? '<button class="sj need" type="button" data-add="'+esc(m.n[0])+'" title="해당 학기 조합에 추가">+ '+esc(m.l)+' '+tag+'</button>'
+          : '<span class="sj need">'+esc(m.l)+' '+tag+'</span>';
+      }).join('')+'</div>';
+    }else{
+      h+='<p class="gempty">이 계열 권장과목을 모두 채웠습니다.</p>';
+    }
+    h+='<p class="gsrc"><b>근거</b> — '+esc(g.src)+'</p>';
+    h+='<p class="gsrc">※ 대학·모집단위별로 다르고 필수 이수 조건이 아닙니다. 보완 과목을 누르면 해당 학기 조합에 바로 넣을 수 있습니다.</p>';
+    $('#gdetail').innerHTML=h;
+  }
+
+  function sectionsFor(nm){
+    var out=[];
+    SECTIONS.forEach(function(sec){
+      for(var j=0;j<sec.groups.length;j++){
+        if(sec.groups[j][1].indexOf(nm)>=0){ out.push(sec); return; }
+      }
+    });
+    return out;
+  }
+  function canAdd(nm){
+    var secs=sectionsFor(nm);
+    for(var i=0;i<secs.length;i++){
+      if(!picks[secs[i].id][nm]&&Object.keys(picks[secs[i].id]).length<secs[i].limit) return true;
+    }
+    return false;
+  }
+  function flashCounter(id){
+    var c=$('[data-counter="'+id+'"]');
+    if(c){ c.classList.add('flash'); setTimeout(function(){ c.classList.remove('flash'); },1000); }
+  }
+
+  function addPick(nm){
+    var secs=sectionsFor(nm);
+    if(!secs.length){ toast('교육과정표에 없는 과목이에요. 우리 학교 교육과정표를 확인해 주세요.'); return; }
+    var target=null, full=null, already=false;
+    secs.forEach(function(s){
+      if(picks[s.id][nm]){ already=true; return; }
+      if(Object.keys(picks[s.id]).length<s.limit){ if(!target) target=s; }
+      else if(!full) full=s;
+    });
+    if(!target){
+      if(already){ toast('이미 고른 과목입니다.'); return; }
+      if(full){ toast(full.id+' 정원이 찼어요. 하나를 빼고 바꿔 주세요.'); flashCounter(full.id); return; }
+      toast('지금은 넣을 수 없습니다.'); return;
+    }
+    picks[target.id][nm]=true;
+    LS.set(pk(target.id,nm),'1');
+    renderPickAll();
+    toast(target.id+' 선택과목에 '+nm+' 추가');
+    var chip=$('.chip[data-sec="'+target.id+'"][data-name="'+nm+'"]');
+    if(chip){
+      chip.classList.add('hi');
+      setTimeout(function(){ chip.classList.remove('hi'); },1400);
+    }
   }
 
   function renderSections(){
-    var host=$('#sections');
-    host.innerHTML=SECTIONS.map(function(sec){
+    $('#sections').innerHTML=SECTIONS.map(function(sec){
       var cnt=selCount(sec);
       var cls= cnt>=sec.limit?' full':'';
       var groups=sec.groups.map(function(g){
@@ -792,8 +1273,73 @@ footer{max-width:1060px;margin:22px auto 0;padding:0 16px}
   }
 
   function renderPickAll(){
-    renderTracks();
+    renderGroups();
     renderSections();
+  }
+
+  /* ================= summary / share ================= */
+
+  function buildSummary(){
+    var all=[];
+    SEMS.forEach(function(s){ all=all.concat(readRows(s.id)); });
+    var st=stats(all);
+    var L=[];
+    L.push('[5등급제 내신 요약]');
+    L.push('전체 누적 평균 '+(st.avg===null?'미입력':st.avg.toFixed(2)+' / 5.00')+(st.avg===null?'':' ('+st.credits+'단위 · '+st.graded+'과목)'));
+    L.push('학기별 '+SEMS.map(function(s){
+      var x=stats(readRows(s.id));
+      return s.id+' '+(x.avg===null?'—':x.avg.toFixed(2));
+    }).join(' · '));
+    var g=goalNumbers();
+    if(g.target!==null&&g.st.avg!==null){
+      if(g.st.avg<=g.target) L.push('목표 '+g.target.toFixed(2)+' → 현재 누적 '+g.st.avg.toFixed(2)+'로 이미 목표권');
+      else if(g.need!==null&&g.need>=1&&g.need<=5) L.push('목표 '+g.target.toFixed(2)+' → 남은 '+g.rem+'단위에서 평균 '+g.need.toFixed(2)+' 필요');
+      else if(g.need!==null&&g.need<1) L.push('목표 '+g.target.toFixed(2)+' → 남은 '+g.rem+'단위로는 달성 불가');
+    }
+    var pl=[];
+    SECTIONS.forEach(function(sec){
+      var sel=allNames(sec).filter(function(n){ return picks[sec.id][n]; });
+      if(sel.length) pl.push(sec.id+' '+sel.join(', '));
+    });
+    if(pl.length) L.push('선택과목 '+pl.join(' / '));
+    var have=haveSet();
+    var gs=GROUPS.map(function(x){ return {n:x.name,p:scoreGroup(x,have).pct}; }).sort(function(a,b){ return b.p-a.p; });
+    L.push('계열 적합도 '+gs.slice(0,3).map(function(x){ return x.n+' '+x.p+'%'; }).join(' · '));
+    L.push('https://shjung222222-svg.github.io/grade5-simulator/');
+    return L.join('\n');
+  }
+
+  var toastTimer=null;
+  function toast(msg){
+    var el=$('#toast');
+    el.textContent=msg;
+    el.classList.add('on');
+    clearTimeout(toastTimer);
+    toastTimer=setTimeout(function(){ el.classList.remove('on'); },2200);
+  }
+
+  function fallbackCopy(t){
+    try{
+      var ta=document.createElement('textarea');
+      ta.value=t;
+      ta.setAttribute('readonly','');
+      ta.style.position='fixed';
+      ta.style.top='0';
+      ta.style.left='-9999px';
+      document.body.appendChild(ta);
+      ta.select();
+      ta.setSelectionRange(0,t.length);
+      var ok=document.execCommand('copy');
+      document.body.removeChild(ta);
+      return !!ok;
+    }catch(e){ return false; }
+  }
+
+  function copyText(t){
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      return navigator.clipboard.writeText(t).then(function(){ return true; },function(){ return fallbackCopy(t); });
+    }
+    return Promise.resolve(fallbackCopy(t));
   }
 
   /* ================= events ================= */
@@ -851,7 +1397,7 @@ footer{max-width:1060px;margin:22px auto 0;padding:0 16px}
     }
     var free=-1;
     for(var j=0;j<MAX_SLOT;j++){ if(!used[j]){ free=j; break; } }
-    if(free<0) return;
+    if(free<0){ toast('과목을 더 넣을 수 없습니다(최대 '+MAX_SLOT+'과목).'); return; }
     var b=ck(curSem,free);
     LS.set(b+'.nm','새 과목');
     LS.set(b+'.cr','3');
@@ -859,6 +1405,48 @@ footer{max-width:1060px;margin:22px auto 0;padding:0 16px}
     renderCalcAll();
     var inp=$('#rows .row[data-slot="'+free+'"] .rname');
     if(inp){ inp.focus(); inp.select(); }
+  });
+
+  $('#trendSvg').addEventListener('click',function(e){
+    var g=e.target.closest?e.target.closest('[data-sem]'):null;
+    if(!g) return;
+    curSem=g.getAttribute('data-sem');
+    renderCalcAll();
+  });
+
+  $('#gTgt').addEventListener('input',function(){
+    LS.set(K_TGT,(this.value||'').trim());
+    renderGoal();
+    renderTrend();
+  });
+  $('#gRem').addEventListener('input',function(){
+    LS.set(K_REM,(this.value||'').trim());
+    renderGoal();
+  });
+  $('#gchips').addEventListener('click',function(e){
+    var b=e.target.closest?e.target.closest('button[data-t]'):null;
+    if(!b) return;
+    var v=b.getAttribute('data-t');
+    var cur=LS.get(K_TGT);
+    var off = cur!==null && Math.abs(parseFloat(cur)-parseFloat(v))<0.001;
+    LS.set(K_TGT, off?'':v);
+    $('#gTgt').value = off?'':v;
+    renderGoal();
+    renderTrend();
+  });
+
+  $('#gcards').addEventListener('click',function(e){
+    var b=e.target.closest?e.target.closest('.gcard'):null;
+    if(!b) return;
+    curGroup=b.getAttribute('data-grp');
+    LS.set(K_GRP,curGroup);
+    renderGroups();
+  });
+
+  $('#gdetail').addEventListener('click',function(e){
+    var b=e.target.closest?e.target.closest('[data-add]'):null;
+    if(!b) return;
+    addPick(b.getAttribute('data-add'));
   });
 
   $('#sections').addEventListener('click',function(e){
@@ -888,6 +1476,20 @@ footer{max-width:1060px;margin:22px auto 0;padding:0 16px}
     renderPickAll();
   });
 
+  document.addEventListener('click',function(e){
+    var b=e.target.closest?e.target.closest('[data-share]'):null;
+    if(!b) return;
+    var mode=b.getAttribute('data-share');
+    var text=buildSummary();
+    if(mode==='share'&&navigator.share){
+      navigator.share({title:'5등급제 내신 요약',text:text}).catch(function(){});
+      return;
+    }
+    copyText(text).then(function(ok){
+      toast(ok?'결과 요약을 복사했습니다. 카톡에 붙여 넣으세요.':'복사하지 못했습니다. 화면의 값을 직접 옮겨 주세요.');
+    });
+  });
+
   $$('.tab').forEach(function(t){
     t.addEventListener('click',function(){
       var id=t.getAttribute('data-tab');
@@ -898,6 +1500,7 @@ footer{max-width:1060px;margin:22px auto 0;padding:0 16px}
       });
       $('#pane-calc').hidden = id!=='calc';
       $('#pane-pick').hidden = id!=='pick';
+      if(id==='pick') renderPickAll(); else renderCalcAll();
       try{ sessionStorage.setItem('g5.tab',id); }catch(e){}
       window.scrollTo(0,0);
     });
@@ -921,9 +1524,13 @@ footer{max-width:1060px;margin:22px auto 0;padding:0 16px}
       ks.forEach(function(k){ localStorage.removeItem(k); });
     }catch(e){}
     seedCalc(); seedPicks(); loadPicks();
-    renderCalcAll(); renderPickAll();
+    curGroup=null;
+    syncGoalInputs();
+    renderCalcAll();
+    renderPickAll();
     $('#resetBox').hidden=true;
     $('#resetBtn').hidden=false;
+    toast('처음 상태로 되돌렸습니다.');
   });
 
   /* ================= init ================= */
@@ -931,6 +1538,7 @@ footer{max-width:1060px;margin:22px auto 0;padding:0 16px}
   seedCalc();
   seedPicks();
   loadPicks();
+  syncGoalInputs();
   renderCalcAll();
   renderPickAll();
 
