@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><title>모바일 레이아웃 점검 (임시)</title>
+<style>
+html,body{margin:0;background:#333;color:#eee;font:12px/1.5 monospace}
+#out{padding:8px;white-space:pre-wrap}
+iframe{border:0;background:#fff;display:block;margin:6px;box-shadow:0 4px 20px #0008}
+</style></head>
+<body>
+<div id="out">RUNNING</div>
+<script>
+(function(){
+  var res=[], jobs=[];
+  [360,390,430].forEach(function(w){ ['calc','pick'].forEach(function(t){ jobs.push([w,t]); }); });
+  var i=0;
+  function next(){
+    if(i>=jobs.length){ finish(); return; }
+    var job=jobs[i]; i++;
+    var f=document.createElement('iframe');
+    f.style.width=job[0]+'px'; f.style.height='780px';
+    f.src='./index.html?m='+job[0]+job[1]+'&r='+Math.random();
+    f.onload=function(){
+      setTimeout(function(){
+        var d=f.contentDocument, w=f.contentWindow;
+        var bt=d.querySelector('.tab[data-tab="'+job[1]+'"]');
+        if(bt && !bt.classList.contains('on')) bt.click();
+        setTimeout(function(){
+          var over=[];
+          d.querySelectorAll('body *').forEach(function(el){
+            var b=el.getBoundingClientRect();
+            if(b.width>0 && b.height>0 && (b.right>job[0]+1.5 || b.left<-1.5)){
+              over.push(el.tagName.toLowerCase()+'.'+(el.getAttribute('class')||'')+'['+Math.round(b.left)+'~'+Math.round(b.right)+']');
+            }
+          });
+          res.push({w:job[0],tab:job[1],inner:w.innerWidth,scrollW:d.documentElement.scrollWidth,bodyW:d.body.scrollWidth,overCount:over.length,over:over.slice(0,8)});
+          f.remove();
+          next();
+        },320);
+      },900);
+    };
+    document.body.appendChild(f);
+  }
+  function finish(){
+    document.getElementById('out').textContent='DONE\n'+JSON.stringify(res);
+    var f=document.createElement('iframe');
+    f.style.width='390px'; f.style.height='840px';
+    f.src='./index.html?m=390calc&r='+Math.random();
+    document.body.appendChild(f);
+  }
+  next();
+})();
+</script>
+</body></html>
