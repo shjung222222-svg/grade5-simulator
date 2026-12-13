@@ -257,11 +257,13 @@ tbody tr:first-child td{border-top:1px solid var(--rule2)}
 
 /* ---------- cumulative ---------- */
 #cum{margin-top:14px}
-.cumbody{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:2px 15px 12px}
+.cumbody{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:2px 15px 12px}
+@media(min-width:760px){ .cumbody{grid-template-columns:repeat(3,minmax(0,190px));gap:28px} }
 .bigstat{min-width:0}
 .bigstat b{display:block;font-family:var(--mono);font-size:25px;font-weight:700;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
 .bigstat span{font-size:10.5px;color:var(--ink3)}
 .semrows{padding:0 15px 14px}
+@media(min-width:760px){ .semrows{display:grid;grid-template-columns:1fr 1fr;gap:0 28px;align-content:start} .semrow:first-child{border-top:0} }
 .semrow{display:flex;align-items:center;gap:8px;padding:7px 0;border-top:1px solid var(--rule2);font-size:12px;color:var(--ink2)}
 .semrow span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .semrow b{font-family:var(--mono);font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums}
@@ -306,7 +308,7 @@ tbody tr:first-child td{border-top:1px solid var(--rule2)}
 /* ---------- share ---------- */
 .sharebar{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
 .sbtn{
-  flex:1 1 150px;appearance:none;border-radius:10px;padding:12px 14px;font-size:13px;font-weight:700;
+  flex:1 1 150px;max-width:280px;appearance:none;border-radius:10px;padding:12px 14px;font-size:13px;font-weight:700;
   cursor:pointer;border:1px solid var(--rule);background:var(--paper2);color:var(--ink2);
   transition:background .15s,color .15s;
 }
