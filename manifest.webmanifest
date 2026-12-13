@@ -1,0 +1,35 @@
+{
+  "name": "5등급제 내신·과목 시뮬레이터",
+  "short_name": "5등급제",
+  "description": "2028학년도 대입부터 적용되는 내신 5등급제를 단위수 가중 평균으로 계산하고, 고교학점제 선택과목 조합까지 맞춰 보는 무료 계산기. 입력값은 기기에만 저장됩니다.",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "id": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#F8F7F4",
+  "theme_color": "#3A4A9F",
+  "categories": ["education", "productivity"],
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
