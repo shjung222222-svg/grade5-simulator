@@ -290,10 +290,10 @@ tbody tr:first-child td{border-top:1px solid var(--rule2)}
   border-radius:999px;padding:5px 9px;font-family:var(--mono);font-size:11px;font-weight:700;cursor:pointer;
 }
 .gchips button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
-.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;border-top:1px solid var(--rule2);margin-top:11px;padding-top:11px;min-width:0}
-.g3 div{min-width:0}
-.g3 b{display:block;font-family:var(--mono);font-size:22px;font-weight:700;letter-spacing:-.03em;font-variant-numeric:tabular-nums;line-height:1.15}
-.g3 span{display:block;font-size:10px;color:var(--ink3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gstat3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;border-top:1px solid var(--rule2);margin-top:11px;padding-top:11px;min-width:0}
+.gstat3 div{min-width:0}
+.gstat3 b{display:block;font-family:var(--mono);font-size:22px;font-weight:700;letter-spacing:-.03em;font-variant-numeric:tabular-nums;line-height:1.15}
+.gstat3 span{display:block;font-size:10px;color:var(--ink3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .gmsg{display:flex;align-items:flex-start;gap:7px;margin:10px 0 0;font-size:11.5px;color:var(--ink2);line-height:1.5}
 .gstate{
   flex:0 0 auto;margin-top:1px;font-family:var(--mono);font-size:10px;font-weight:700;
@@ -493,7 +493,7 @@ footer{max-width:1060px;margin:22px auto 0;padding:0 16px}
             </label>
           </div>
           <div class="gchips" id="gchips"></div>
-          <div class="g3">
+          <div class="gstat3">
             <div><b id="gCur">—</b><span>현재 누적 평균</span></div>
             <div><b id="gNeed">—</b><span>남은 학기 필요</span></div>
             <div><b id="gRemV">—</b><span>남은 단위</span></div>
