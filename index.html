@@ -1106,6 +1106,9 @@ footer{max-width:1060px;margin:22px auto 0;padding:0 16px}
     stEl.className='gstate'+(cls?' '+cls:'');
     msgEl.textContent=msg;
 
+    var rawRem=LS.get(K_REM);
+    if(rawRem===null||rawRem==='') $('#gRem').placeholder=String(g.auto||'—');
+
     var chips='';
     [1.2,1.5,1.8,2.0,2.5,3.0].forEach(function(v){
       var on = g.target!==null && Math.abs(g.target-v)<0.001;
