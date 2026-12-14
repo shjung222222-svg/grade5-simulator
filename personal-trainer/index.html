@@ -638,6 +638,8 @@ html[data-theme="dark"] .badge.on{color:var(--lime)}
 /* ---------- 웹 배포용 보정 ---------- */
 .stickybar{top:env(safe-area-inset-top,0px)}
 .sg-noaudio{font-size:12px;color:var(--muted);line-height:1.5;margin:6px 0 0}
+/* 피클 앱 전용 대화 링크(prompt:)는 일반 브라우저에서 동작하지 않으므로 숨긴다 */
+#promptLink{display:none!important}
 </style>
 </head>
 <body>
@@ -779,7 +781,7 @@ html[data-theme="dark"] .badge.on{color:var(--lime)}
   </section>
 </main>
 
-<p class="foot"><span id="tnFoot">에이티즈</span> · 몸 상태에 맞춰 매일 처방이 바뀝니다<br>운동 기록은 이 미니앱에 저장돼요</p>
+<p class="foot"><span id="tnFoot">에이티즈</span> · 몸 상태에 맞춰 매일 처방이 바뀝니다<br>운동 기록은 이 브라우저에만 저장돼요</p>
 
 <div class="toast" id="toast" hidden><span class="ic" id="toastIc">💬</span><span id="toastTx"></span></div>
 
@@ -2501,7 +2503,7 @@ function renderFinishArea() {
           ? `${left}세트만 더 하면 오늘 완주예요. 힘드시면 지금까지로 기록해도 괜찮아요.`
           : `${left}세트 남았어요. 마저 하면 오늘 볼륨이 다 채워집니다.`;
       area.innerHTML = `<div class="warnbox">
-        <p>아직 ${left}세트 남았어요. ${stick}</p>
+        <p>${stick}</p>
         <div class="warnrow">
           <button type="button" class="pri" id="keepGoing">남은 세트 마저 하기</button>
           <button type="button" id="recordNow">지금까지로 기록</button>
