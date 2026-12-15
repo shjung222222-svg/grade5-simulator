@@ -4988,6 +4988,12 @@ html[data-fs="2"]{--fs:1.26}
     if(t.hasAttribute('data-obopen')){ openOb(1); return; }
     if(t.hasAttribute('data-obopen2')){ openOb(2); return; }
     if(t.hasAttribute('data-copyurl')){
+      if(IS_MINI){
+        var okMini=fallbackCopy(WEB_URL);
+        if(!okMini) showCopy(WEB_URL);
+        toast(okMini?'웹 주소를 복사했습니다. 브라우저 주소창에 붙여 넣으세요.':'위 주소를 길게 눌러 직접 복사해 주세요.');
+        return;
+      }
       copyText(WEB_URL).then(function(ok){ toast(ok?'웹 주소를 복사했습니다. 브라우저 주소창에 붙여 넣으세요.':'위 주소를 길게 눌러 직접 복사해 주세요.'); });
       return;
     }
