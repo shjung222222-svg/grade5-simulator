@@ -381,6 +381,140 @@ button.sj.need{cursor:pointer;appearance:none;font-family:inherit}
 .chip.hi{box-shadow:0 0 0 2px var(--emerald)}
 @keyframes deny{0%,100%{transform:translateX(0)}25%{transform:translateX(-3px)}75%{transform:translateX(3px)}}
 
+/* ---------- 수강인원·석차 ---------- */
+.nmc{grid-area:nm;min-width:0;display:flex;flex-direction:column;gap:2px;align-items:flex-start}
+.rcut{appearance:none;border:0;background:transparent;color:var(--ink3);font-family:var(--mono);font-size:10px;font-weight:700;padding:2px 4px;border-radius:6px;cursor:pointer;white-space:nowrap}
+.rcut:hover{color:var(--indigo)}
+.rcut.has{background:var(--paper3);color:var(--ink2)}
+.rcut.small{background:rgba(168,68,63,.12);color:var(--g5)}
+.cutrow{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;padding:0 14px 11px 14px;background:var(--paper3);border-top:1px dashed var(--rule)}
+.cutrow .cf{display:flex;align-items:center;gap:5px;font-size:11px;color:var(--ink2)}
+.cutrow input{width:62px;border:1px solid var(--rule);background:var(--paper2);color:var(--ink);border-radius:7px;padding:5px 7px;font-family:var(--mono);font-size:13px;font-weight:700;text-align:right;-moz-appearance:textfield}
+.cutrow input::-webkit-outer-spin-button,.cutrow input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.cutinfo{flex:1 1 100%;font-family:var(--mono);font-size:10.5px;color:var(--ink3);line-height:1.5}
+.cutinfo b{color:var(--ink2)}
+.cutinfo .warn{color:var(--g5);font-weight:700}
+.cutinfo .ok{color:var(--emerald);font-weight:700}
+
+/* ---------- 진단 공통 ---------- */
+.dgrid{display:grid;grid-template-columns:1fr;gap:11px;padding:2px 15px 13px}
+@media(min-width:720px){.dgrid{grid-template-columns:1fr 1fr}}
+.dl{display:block;min-width:0}
+.dl>span{display:block;font-size:10.5px;color:var(--ink3);font-weight:700;margin-bottom:5px;letter-spacing:.01em}
+.dchips{display:flex;flex-wrap:wrap;gap:4px;min-width:0}
+.dchip{appearance:none;border:1px solid var(--rule);background:var(--paper2);color:var(--ink2);border-radius:999px;padding:6px 10px;font-size:12px;font-weight:600;cursor:pointer;white-space:nowrap;transition:background .12s,color .12s,border-color .12s}
+.dchip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.dnum{width:100%;max-width:150px;border:1px solid var(--rule);background:var(--paper);color:var(--ink);border-radius:9px;padding:8px 10px;font-family:var(--mono);font-size:15px;font-weight:700;font-variant-numeric:tabular-nums;-moz-appearance:textfield}
+.dnum::-webkit-outer-spin-button,.dnum::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.dnum:focus{outline:2px solid var(--indigo);outline-offset:1px;border-color:transparent}
+.dhint{font-size:10.5px;color:var(--ink3);margin:5px 0 0;line-height:1.45}
+.dsum{display:flex;flex-wrap:wrap;gap:6px 14px;padding:10px 15px;border-top:1px solid var(--rule2);font-size:11.5px;color:var(--ink2)}
+.dsum b{font-family:var(--mono);font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums}
+
+/* ---------- 사다리 ---------- */
+.ladder{padding:2px 0 6px}
+.lt{display:grid;grid-template-columns:22px 1fr auto;gap:9px;align-items:center;width:100%;text-align:left;appearance:none;border:0;border-top:1px solid var(--rule2);background:transparent;padding:10px 15px;cursor:pointer;min-width:0}
+.lt:first-child{border-top:0}
+.lt.on{background:var(--indigo-soft)}
+.lt .lb{font-family:var(--mono);font-size:10px;font-weight:700;width:22px;height:22px;border-radius:7px;display:flex;align-items:center;justify-content:center;background:var(--paper3);color:var(--ink3)}
+.lt.on .lb{background:var(--indigo);color:var(--paper)}
+.lt .ln{min-width:0;font-size:12.5px;font-weight:600;line-height:1.35}
+.lt .ln em{display:block;font-style:normal;font-size:10.5px;color:var(--ink3);font-weight:400;margin-top:2px}
+.lt .lv{font-family:var(--mono);font-size:10.5px;color:var(--ink3);white-space:nowrap;text-align:right}
+.st{display:inline-block;font-family:var(--mono);font-size:9.5px;font-weight:700;padding:2px 6px;border-radius:999px;white-space:nowrap;letter-spacing:.01em}
+.st.ok{background:var(--emerald-soft);color:var(--emerald)}
+.st.warn{background:var(--amber-soft);color:var(--amber)}
+.st.bad{background:rgba(168,68,63,.13);color:var(--g5)}
+.st.na{background:var(--paper3);color:var(--ink3)}
+
+/* ---------- 수시·정시 비교 ---------- */
+.vsgrid{display:grid;grid-template-columns:1fr;gap:10px;padding:2px 15px 12px}
+@media(min-width:620px){.vsgrid{grid-template-columns:1fr 1fr}}
+.vsbox{border:1px solid var(--rule);border-radius:12px;padding:11px 12px;min-width:0;background:var(--paper)}
+.vsbox .vt{font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink3);font-weight:700}
+.vsbox .vv{font-family:var(--mono);font-size:26px;font-weight:700;letter-spacing:-.03em;margin:4px 0 2px;font-variant-numeric:tabular-nums}
+.vsbox .vn{font-size:11.5px;color:var(--ink2);line-height:1.4;min-height:32px}
+.strat{display:flex;gap:9px;align-items:flex-start;margin:0 15px 12px;padding:11px 12px;border-radius:12px;background:var(--indigo-soft);color:var(--ink)}
+.strat b{font-size:12.5px;display:block;margin-bottom:2px}
+.strat p{margin:0;font-size:11.5px;color:var(--ink2);line-height:1.5}
+.strat .sb{flex:0 0 auto;font-family:var(--mono);font-size:9.5px;font-weight:700;background:var(--indigo);color:#fff;border-radius:6px;padding:3px 6px;margin-top:1px}
+.mkgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;padding:2px 15px 10px}
+@media(min-width:560px){.mkgrid{grid-template-columns:repeat(4,1fr)}}
+.mkf{min-width:0}
+.mkf span{display:block;font-size:10.5px;color:var(--ink3);font-weight:700;margin-bottom:4px}
+.mkf select{width:100%;border:1px solid var(--rule);background:var(--paper);color:var(--ink);border-radius:9px;padding:8px 6px;font-family:var(--mono);font-size:14px;font-weight:700}
+.mkres{padding:0 15px 13px;font-family:var(--mono);font-size:11px;color:var(--ink2)}
+.mkres b{color:var(--ink)}
+
+/* ---------- 경고 ---------- */
+.witem{display:grid;grid-template-columns:24px 1fr;gap:9px;padding:11px 15px;border-top:1px solid var(--rule2)}
+.witem:first-child{border-top:0}
+.witem .wi{width:24px;height:24px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;flex:0 0 auto}
+.witem.bad .wi{background:rgba(168,68,63,.13);color:var(--g5)}
+.witem.warn .wi{background:var(--amber-soft);color:var(--amber)}
+.witem.info .wi{background:var(--indigo-soft);color:var(--indigo)}
+.witem .wb{min-width:0}
+.witem .wb b{font-size:12.5px;display:block;margin-bottom:2px}
+.witem .wb p{margin:0;font-size:11.5px;color:var(--ink2);line-height:1.5}
+.wfix{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
+.wfix button{appearance:none;border:1px dashed var(--rule);background:transparent;color:var(--indigo);border-radius:999px;padding:3px 8px;font-size:11px;font-weight:600;cursor:pointer}
+.wfix button:active{background:var(--indigo-soft)}
+.wfix span{font-size:10.5px;color:var(--ink3);align-self:center}
+
+/* ---------- 하이브리드 ---------- */
+.hyb{padding:2px 15px 13px}
+.hyb p{margin:0 0 9px;font-size:11.5px;color:var(--ink2);line-height:1.55}
+.hyb .hlist{display:grid;gap:0;border:1px solid var(--rule);border-radius:11px;overflow:hidden}
+.hyb .hrow{padding:9px 11px;border-top:1px solid var(--rule2);font-size:11.5px;color:var(--ink2);line-height:1.45;min-width:0}
+.hyb .hrow:first-child{border-top:0}
+.hyb .hrow b{color:var(--ink);font-size:12px}
+.hyb .hrow.on{background:var(--emerald-soft)}
+.hyb .hrow.on b::after{content:' ✓ 지금 조합에 있음';font-family:var(--mono);font-size:9.5px;color:var(--emerald);font-weight:700}
+.hyb .hact{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+
+/* ---------- 학과 목록 ---------- */
+.dfilters{padding:0 15px 10px;display:grid;gap:7px}
+.dfr{display:flex;gap:4px;flex-wrap:wrap;min-width:0}
+.dsearch{width:100%;border:1px solid var(--rule);background:var(--paper);color:var(--ink);border-radius:9px;padding:8px 10px;font-size:12.5px}
+.dsearch:focus{outline:2px solid var(--indigo);outline-offset:1px;border-color:transparent}
+.dlist{padding:0 0 4px}
+.drow{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;width:100%;text-align:left;appearance:none;border:0;border-top:1px solid var(--rule2);background:transparent;padding:9px 15px;cursor:pointer;min-width:0}
+.drow:first-child{border-top:1px solid var(--rule2)}
+.drow .dn{min-width:0}
+.drow .dn b{font-size:11px;font-family:var(--mono);color:var(--ink3);font-weight:700;margin-right:5px}
+.drow .dn span{font-size:12.5px;color:var(--ink);font-weight:600}
+.drow .dn em{display:block;font-style:normal;font-size:10.5px;color:var(--ink3);margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ddet{padding:2px 15px 13px;background:var(--paper3);border-top:1px dashed var(--rule)}
+.ddesc{margin:8px 0 0;padding:9px 11px;background:var(--paper2);border:1px solid var(--rule);border-radius:10px}
+.ddesc b{font-size:11px;color:var(--indigo);font-family:var(--mono);display:block;margin-bottom:3px}
+.ddesc p{margin:0;font-size:11.5px;color:var(--ink2);line-height:1.5}
+.ddesc p+p{margin-top:3px;color:var(--ink3)}
+.dreq{margin-top:8px;font-size:11px;color:var(--ink2);line-height:1.7}
+.dreq b{font-size:10px;font-family:var(--mono);color:var(--ink3);display:block;margin:6px 0 3px;letter-spacing:.04em}
+.tk{display:inline-block;border-radius:6px;padding:2px 6px;margin:0 3px 3px 0;font-size:11px;white-space:nowrap}
+.tk.y{background:var(--emerald-soft);color:var(--emerald)}
+.tk.n{background:rgba(168,68,63,.12);color:var(--g5)}
+.tk.g{background:var(--paper2);color:var(--ink3);border:1px dashed var(--rule)}
+.dnote{margin:8px 0 0;font-size:10.5px;color:var(--ink3);line-height:1.5}
+.dmore{display:block;width:calc(100% - 30px);margin:8px 15px 13px;padding:10px;border-radius:9px;border:1px dashed var(--rule);background:transparent;color:var(--ink2);font-size:12px;font-weight:600;cursor:pointer}
+.dempty{padding:18px 15px;font-size:12px;color:var(--ink3);text-align:center;line-height:1.6}
+
+/* ---------- 조합 비교 ---------- */
+.cmpgrid{display:grid;grid-template-columns:1fr;gap:10px;padding:2px 15px 13px}
+@media(min-width:620px){.cmpgrid{grid-template-columns:1fr 1fr}}
+.cmp{border:1px solid var(--rule);border-radius:12px;padding:10px 12px;min-width:0;background:var(--paper)}
+.cmp h3{font-size:12px;font-family:var(--mono);letter-spacing:.04em;color:var(--ink3);margin-bottom:6px}
+.cmp .cname{font-size:13px;font-weight:700;margin-bottom:6px}
+.cmp ul{margin:0;padding-left:14px}
+.cmp li{font-size:11.5px;color:var(--ink2);line-height:1.55}
+.cmpm{display:flex;flex-wrap:wrap;gap:5px;margin-top:7px}
+.cmpm span{font-family:var(--mono);font-size:10px;background:var(--paper3);color:var(--ink2);border-radius:6px;padding:2px 6px}
+.cmptab{width:100%;border-collapse:collapse;font-size:11.5px}
+.cmptab th,.cmptab td{padding:7px 8px;border-top:1px solid var(--rule2);text-align:left;vertical-align:top}
+.cmptab th{font-family:var(--mono);font-size:10px;color:var(--ink3);letter-spacing:.04em}
+.cmptab td b{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.cmptab .win{color:var(--emerald);font-weight:700}
+
 /* ---------- footer ---------- */
 footer{max-width:1060px;margin:22px auto 0;padding:0 16px}
 .resetrow{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
@@ -409,6 +543,78 @@ footer{max-width:1060px;margin:22px auto 0;padding:0 16px}
 #toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
 [hidden]{display:none !important}
 @media (prefers-reduced-motion:reduce){*{animation:none !important;transition:none !important}}
+
+/* ============================================================
+   마감 레이어 — 여백·라운드·계층 (토스·노션류 모바일 
+   ============================================================ */
+:root{
+  --r-lg:18px; --r-md:13px;
+  --shadow:0 1px 2px rgba(26,29,36,.04), 0 16px 34px -26px rgba(26,29,36,.55);
+  --shadow-soft:0 1px 0 rgba(26,29,36,.03), 0 8px 20px -18px rgba(26,29,36,.4);
+}
+@media (prefers-color-scheme:dark){
+  :root{ --shadow:0 1px 0 rgba(0,0,0,.35), 0 18px 36px -28px #000; --shadow-soft:0 1px 0 rgba(0,0,0,.3), 0 8px 20px -18px #000; }
+}
+body{font-size:15px;line-height:1.55;padding-bottom:calc(38px + env(safe-area-inset-bottom))}
+.w{padding:0 18px}
+.masthead{padding:30px 0 22px;margin-bottom:16px;border-bottom:1px solid var(--rule2)}
+.masthead::before{opacity:.5}
+.masthead h1{font-size:clamp(24px,6.6vw,35px);margin:9px 0 8px}
+.sub{font-size:13px;line-height:1.6;color:var(--ink2)}
+.kicker{font-size:10px}
+footer{max-width:1060px;padding:0 18px}
+
+/* 탭 : 세그먼트 */
+.tabs{position:sticky;top:0;z-index:20;display:flex;gap:3px;background:var(--paper);padding:8px 0 12px;margin:0 0 16px;border-bottom:0}
+.tabs::after{content:'';position:absolute;left:0;right:0;bottom:5px;height:1px;background:var(--rule2)}
+.tab{flex:1 1 0;min-width:0;appearance:none;border:1px solid transparent !important;background:transparent;border-radius:12px;padding:9px 5px;font-size:11.5px;font-weight:700;color:var(--ink3);cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:background .2s ease,color .2s ease,border-color .2s ease,transform .12s ease}
+.tab.on{background:var(--paper2);color:var(--ink);border-color:var(--rule2) !important;box-shadow:var(--shadow-soft)}
+.tab:active{transform:scale(.97)}
+.ts{display:none}
+@media(max-width:600px){ .tl{display:none} .ts{display:inline} .tab{font-size:11px;padding:9px 3px} }
+
+/* 카드 */
+.panel{border-radius:var(--r-lg);border-color:var(--rule2);box-shadow:var(--shadow);margin-bottom:13px}
+.phead{padding:16px 17px 11px}
+.phead h2{font-size:15px;letter-spacing:-.015em}
+.phead .hint{font-size:10.5px;letter-spacing:.02em;color:var(--ink3)}
+.pnote{padding:0 17px 10px;font-size:11.5px;line-height:1.55}
+.dgrid,.mkgrid,.vsgrid,.cmpgrid{gap:12px}
+.dgrid{padding:2px 17px 14px}
+.dsum{padding:12px 17px;gap:8px 16px;border-top:1px solid var(--rule2);background:linear-gradient(180deg,transparent,rgba(58,74,159,.03))}
+.dsum b{font-size:13px}
+.lt{padding:11px 17px}
+.drow{padding:10px 17px}
+.dfilters{padding:0 17px 12px}
+.pane{animation:paneIn .26s ease both}
+@keyframes paneIn{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+.cutrow,.ddet{animation:reveal .2s ease both}
+@keyframes reveal{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+.vsbox,.cmp,.bf{border-radius:15px;border-color:var(--rule2);box-shadow:var(--shadow-soft)}
+.vsbox .vv{font-size:30px}
+.strat{border-radius:15px;margin:0 17px 12px}
+.hyb{padding:2px 17px 14px}
+.hyb .hlist{border-radius:14px;border-color:var(--rule2)}
+
+/* 뉴스·자료 */
+.trend{display:grid;gap:0;padding:2px 0 10px}
+.tr{display:grid;grid-template-columns:28px 1fr;gap:11px;padding:13px 17px;border-top:1px solid var(--rule2)}
+.tr:first-child{border-top:0}
+.trn{font-family:var(--mono);font-size:10px;font-weight:700;color:var(--indigo);background:var(--indigo-soft);border-radius:9px;width:28px;height:28px;display:flex;align-items:center;justify-content:center}
+.tr b{font-size:13px;display:block;margin-bottom:3px;letter-spacing:-.01em}
+.tr p{margin:0;font-size:11.5px;color:var(--ink2);line-height:1.55}
+.brief{display:grid;gap:10px;padding:4px 17px 16px}
+@media(min-width:720px){ .brief{grid-template-columns:repeat(3,1fr)} }
+.bf{border:1px solid var(--rule2);border-radius:15px;padding:14px;background:var(--paper)}
+.bf b{font-size:12.5px;color:var(--indigo);display:block;margin-bottom:5px;letter-spacing:-.01em}
+.bf p{margin:0;font-size:11.5px;color:var(--ink2);line-height:1.55}
+.hub{display:grid;gap:9px;padding:4px 17px 12px}
+@media(min-width:640px){ .hub{grid-template-columns:1fr 1fr} }
+.hubcard{display:grid;grid-template-columns:32px 1fr;grid-template-areas:"i n" "i e";gap:0 11px;align-items:center;border:1px solid var(--rule2);border-radius:15px;padding:12px 13px;text-decoration:none;color:var(--ink);background:var(--paper);box-shadow:var(--shadow-soft);transition:border-color .16s,transform .12s}
+.hubcard:active{transform:scale(.985);border-color:var(--indigo)}
+.hubcard .hi{grid-area:i;font-size:18px;width:32px;height:32px;display:flex;align-items:center;justify-content:center;background:var(--paper3);border-radius:10px}
+.hubcard b{grid-area:n;font-size:12.5px;letter-spacing:-.01em}
+.hubcard em{grid-area:e;font-style:normal;font-size:10.5px;color:var(--ink3);line-height:1.35}
 </style>
 </head>
 <body>
@@ -424,8 +630,11 @@ footer{max-width:1060px;margin:22px auto 0;padding:0 16px}
 
 <main class="w">
   <nav class="tabs" role="tablist" aria-label="화면 전환">
-    <button class="tab on" type="button" role="tab" data-tab="calc" aria-selected="true">📊 내신 계산기</button>
-    <button class="tab" type="button" role="tab" data-tab="pick" aria-selected="false">📚 선택과목 조합기</button>
+    <button class="tab on" type="button" role="tab" data-tab="calc" aria-selected="true"><span class="tl">📊 내신 계산기</span><span class="ts">📊 내신</span></button>
+    <button class="tab" type="button" role="tab" data-tab="pick" aria-selected="false"><span class="tl">📚 선택과목 조합기</span><span class="ts">📚 과목</span></button>
+    <button class="tab" type="button" role="tab" data-tab="diag" aria-selected="false"><span class="tl">🎯 대학 범위 진단</span><span class="ts">🎯 진단</span></button>
+    <button class="tab" type="button" role="tab" data-tab="cmp" aria-selected="false"><span class="tl">⚖️ 조합 비교</span><span class="ts">⚖️ 비교</span></button>
+    <button class="tab" type="button" role="tab" data-tab="news" aria-selected="false"><span class="tl">📰 뉴스·자료</span><span class="ts">📰 자료</span></button>
   </nav>
 
   <section id="pane-calc" class="pane" role="tabpanel" aria-label="5등급제 내신 계산기">
@@ -542,6 +751,129 @@ footer{max-width:1060px;margin:22px auto 0;padding:0 16px}
       <button class="sbtn" type="button" data-share="share">🔗 공유하기</button>
     </div>
   </section>
+
+  <section id="pane-diag" class="pane" role="tabpanel" aria-label="대학 범위 진단" hidden>
+    <div class="panel">
+      <div class="phead"><h2>진단 기준</h2><div class="hint">이 기기에 저장</div></div>
+      <div class="dgrid">
+        <label class="dl"><span>내신 평균 (5등급제 · 단위 가중)</span>
+          <input class="dnum" id="dAvg" type="number" min="1" max="5" step="0.01" inputmode="decimal" placeholder="—" aria-label="내신 평균 등급">
+          <p class="dhint" id="dAvgHint">비우면 계산기의 누적 평균을 그대로 씁니다.</p>
+        </label>
+        <div class="dl"><span>학교 유형</span>
+          <div class="dchips" id="dSchool"></div>
+          <p class="dhint">학교 유형에 따라 유리한 과목과 경쟁 구도가 달라집니다.</p>
+        </div>
+        <div class="dl"><span>희망 계열</span>
+          <div class="dchips" id="dGrp"></div>
+        </div>
+        <div class="dl"><span>목표 대학군 (빠른 필터)</span>
+          <div class="dchips" id="dUgrp"></div>
+        </div>
+      </div>
+      <div class="dsum" id="dSum"></div>
+    </div>
+
+    <div class="panel">
+      <div class="phead"><h2>모의고사 성적</h2><div class="hint">2028 수능 개편 기준</div></div>
+      <p class="pnote">국어·수학·영어·탐구(통합사회·통합과학) 등급을 넣으면 수시(내신)와 정시(모의) 라인을 나란히 비교합니다. 비워 두면 내신만으로 진단합니다.</p>
+      <div class="mkgrid" id="mkGrid"></div>
+      <div class="mkres" id="mkRes"></div>
+    </div>
+
+    <div class="panel">
+      <div class="phead"><h2>수시 vs 정시 라인</h2><div class="hint">나란히 비교</div></div>
+      <div class="vsgrid" id="vsGrid"></div>
+      <div id="stratBox"></div>
+      <div class="pnote" id="minreqBox" style="padding-bottom:13px"></div>
+    </div>
+
+    <div class="panel">
+      <div class="phead"><h2>목표 대학군 요약</h2><div class="hint">정성평가 · 과목 유불리</div></div>
+      <div id="dgrpBox"></div>
+    </div>
+
+    <div class="panel">
+      <div class="phead"><h2>5등급제 내신 라인</h2><div class="hint">추정 · 첫 적용 세대</div></div>
+      <div class="ladder" id="ladder"></div>
+      <p class="disc" style="padding:0 15px 13px">※ 2028학년도 첫 적용 세대라 실제 입결이 없습니다. 경기진학지도협의회·부산광역시교육청의 5등급제 성적 분포(평균 1.50→상위 6~7%, 2.00→17~18%)와 2028 예상 배치표(공개된 추정치)를 참고해 구간을 잡았고, 표의 범위는 대학 안에서도 학과별로 갈리는 폭입니다. 전형·학년도·모집단위에 따라 크게 달라지므로 진학 선생님과 모집요강에서 확인하세요.</p>
+    </div>
+
+    <div class="panel">
+      <div class="phead"><h2>과목 선택 리스크 점검</h2><div class="hint" id="warnCnt">—</div></div>
+      <div id="warnBox"></div>
+    </div>
+
+    <div class="panel">
+      <div class="phead"><h2>문·이과 미결정? 안전 전환 조합</h2><div class="hint">2학년 1학기</div></div>
+      <div class="hyb" id="hybBox"></div>
+    </div>
+
+    <div class="panel">
+      <div class="phead"><h2>학교 유형별 전략</h2><div class="hint" id="schName">미선택</div></div>
+      <div id="schBox"></div>
+    </div>
+
+    <div class="panel">
+      <div class="phead"><h2>대학·학과별 핵심/권장과목</h2><div class="hint" id="dCount">—</div></div>
+      <p class="pnote">2028학년도 권역별 대학별 권장과목 자료집(대교협)의 47개 대학 1,358개 모집단위와 내 이수 과목을 대조합니다. <b>핵심</b>은 필수 이수를 권장하는 과목, <b>권장</b>은 가급적 이수를 권장하는 과목이고, 둘 다 필수 이수 조건은 아닙니다.</p>
+      <div class="dfilters">
+        <div class="dfr" id="dTier"></div>
+        <div class="dfr" id="dCat"></div>
+        <div class="dfr" id="dSt"></div>
+        <input class="dsearch" id="dQ" type="search" placeholder="대학·학과 검색 (예: 경영, 컴퓨터, 자유전공)" aria-label="대학·학과 검색">
+      </div>
+      <div class="dlist" id="dList"></div>
+      <button class="dmore" id="dMore" type="button">더 보기</button>
+    </div>
+  </section>
+
+  <section id="pane-cmp" class="pane" role="tabpanel" aria-label="조합 비교" hidden>
+    <div class="panel">
+      <div class="phead"><h2>조합 저장 · 비교</h2><div class="hint">안 A vs 안 B</div></div>
+      <p class="pnote">지금 고른 2·3학년 선택과목 조합을 안 A / 안 B로 저장해 나란히 비교합니다. 조합기에서 과목을 바꾼 뒤 다시 저장하면 덮어씁니다.</p>
+      <div class="sharebar" style="margin:0 15px 13px">
+        <button class="sbtn pri" type="button" id="saveA">이과형 · 안 A로 저장</button>
+        <button class="sbtn" type="button" id="saveB">문과형 · 안 B로 저장</button>
+      </div>
+      <div class="cmpgrid" id="cmpGrid"></div>
+      <div id="cmpTable" style="padding:0 15px 13px"></div>
+    </div>
+  </section>
+
+  <section id="pane-news" class="pane" role="tabpanel" aria-label="입시·진로 뉴스와 자료실" hidden>
+    <div class="panel">
+      <div class="phead"><h2>요즘 교육·입시 4대 변화</h2><div class="hint">왜 이렇게 바뀌나</div></div>
+      <div class="trend">
+        <div class="tr"><span class="trn">01</span><div><b>전공자율선택(무전공) 확대</b><p>입학 뒤 전공을 고르는 학부가 늘었습니다. 문·이과 한쪽만 파기보다 균형 잡힌 기초 이수가 유리해졌습니다.</p></div></div>
+        <div class="tr"><span class="trn">02</span><div><b>내신 숫자 + 정성평가(20~40%)</b><p>등급 숫자만이 아니라 “어떤 과목을 골라 어떻게 공부했는지(선택과목·세특)”를 함께 봅니다.</p></div></div>
+        <div class="tr"><span class="trn">03</span><div><b>전 계열 AI·데이터 기초 확산</b><p>인문·상경계열도 정보·인공지능 기초 같은 디지털 역량 이수를 긍정적으로 평가합니다.</p></div></div>
+        <div class="tr"><span class="trn">04</span><div><b>5등급제 변별 변화</b><p>1등급이 상위 10%로 넓어져 최상위 변별은 수능 최저·면접·과목 선택에서 갈립니다.</p></div></div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="phead"><h2>2028 대입 3대 핵심 브리핑</h2><div class="hint">한 장 요약</div></div>
+      <div class="brief">
+        <div class="bf"><b>5등급제 내신</b><p>1등급 상위 10% · 2등급 24% · 3등급 32% · 4등급 24% · 5등급 10%. 누적 34%가 2등급까지입니다.</p></div>
+        <div class="bf"><b>교과전형 정성평가 20~40%</b><p>학생부교과전형이 정량에서 정량+정성으로 바뀝니다. 일반선택을 먼저 이수하고 진로선택을 얹는 구성이 안전합니다.</p></div>
+        <div class="bf"><b>통합형 수능</b><p>국어·수학의 선택과목이 사라지고 탐구는 통합사회·통합과학 체제로 바뀝니다. 모의고사도 새 틀로 보세요.</p></div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="phead"><h2>공식 포털 · 최신 뉴스</h2><div class="hint">바로 가기</div></div>
+      <div class="hub">
+        <a class="hubcard" href="https://www.adiga.kr" target="_blank" rel="noopener"><span class="hi">🎓</span><b>대입정보포털 어디가</b><em>대교협 · 전형계획·입결·권장과목</em></a>
+        <a class="hubcard" href="https://www.hscredit.kr" target="_blank" rel="noopener"><span class="hi">📚</span><b>고교학점제 포털</b><em>교육부 · 교육과정·과목 안내</em></a>
+        <a class="hubcard" href="https://www.academyinfo.go.kr" target="_blank" rel="noopener"><span class="hi">🏫</span><b>대학알리미</b><em>학과별 취업률·공시 정보</em></a>
+        <a class="hubcard" href="https://www.career.go.kr" target="_blank" rel="noopener"><span class="hi">🧭</span><b>커리어넷</b><em>진로·직업 심리검사·정보</em></a>
+        <a class="hubcard" href="https://search.naver.com/search.naver?where=news&query=2028%20%EB%8C%80%EC%9E%85%205%EB%93%B1%EA%B8%89%EC%A0%9C" target="_blank" rel="noopener"><span class="hi">📰</span><b>네이버 뉴스 검색</b><em>2028 대입 5등급제 최신 기사</em></a>
+        <a class="hubcard" href="https://news.google.com/search?q=2028%20%EB%8C%80%EC%9E%85%20%EA%B3%A0%EA%B5%90%ED%95%99%EC%A0%90%EC%A0%9C&hl=ko" target="_blank" rel="noopener"><span class="hi">🌐</span><b>구글 뉴스 검색</b><em>2028 대입·고교학점제 뉴스</em></a>
+      </div>
+      <p class="disc" style="padding:0 15px 14px">※ 링크는 공식 포털과 검색 결과로 이동합니다. 기사 내용·전형 계획은 바뀔 수 있으니 지원 전에 대학 모집요강과 어디가 공고를 다시 확인하세요.</p>
+    </div>
+  </section>
 </main>
 
 <footer>
@@ -570,6 +902,7 @@ footer{max-width:1060px;margin:22px auto 0;padding:0 16px}
 
 <div id="toast" role="status" aria-live="polite"></div>
 
+<script src="data/dept.js"></script>
 <script>
 (function(){
   'use strict';
@@ -834,7 +1167,8 @@ footer{max-width:1060px;margin:22px auto 0;padding:0 16px}
       if(!(cr>0)) cr=3;
       if(cr>10) cr=10;
       var g=parseInt(LS.get(b+'.gd'),10);
-      out.push({slot:i,name:nm,credit:cr,grade:(g>=1&&g<=5)?g:null});
+      var pp=parseInt(LS.get(b+'.n'),10), rk=parseInt(LS.get(b+'.r'),10);
+      out.push({slot:i,name:nm,credit:cr,grade:(g>=1&&g<=5)?g:null,people:(pp>0?pp:0),rank:(rk>0?rk:0)});
     }
     return out;
   }
@@ -897,6 +1231,24 @@ footer{max-width:1060px;margin:22px auto 0;padding:0 16px}
     $('#semNote').hidden = curSem!=='3-2';
   }
 
+  var cutOpen={};
+  function cutRowHtml(r){
+    var cut=cutOf(r.people), info;
+    if(cut){
+      info='1등급 컷 <b>'+cut.g1+'등</b> · 2등급 <b>'+cut.g2+'등</b> · 3등급 <b>'+cut.g3+'등</b> · 4등급 <b>'+cut.g4+'등</b> / 전체 '+cut.N+'명';
+      if(r.people<=50) info+=' <span class="warn">소인수 과목 — 1등급 정원 '+cut.g1+'명, 내신 방어 난이도 높음</span>';
+      if(r.rank){ var gk=gradeOfRank(r.people,r.rank); if(gk) info+=' · 내 등수 <b>'+r.rank+'등</b> → <b>'+gk+'등급</b> 예상'; }
+    }else{
+      info='수강 인원을 넣으면 5등급제 등급컷 등수를 바로 계산합니다.';
+    }
+    return '<div class="cutrow" data-cut="'+r.slot+'">'
+      +'<label class="cf">수강 <input type="number" min="1" max="999" inputmode="numeric" data-cf="n" value="'+(r.people||'')+'"> 명</label>'
+      +'<label class="cf">내 등수 <input type="number" min="1" max="999" inputmode="numeric" data-cf="r" value="'+(r.rank||'')+'"> 등</label>'
+      +'<button class="rcut has" type="button" data-act="rank2g">등급에 적용</button>'
+      +'<div class="cutinfo">'+info+'</div>'
+    +'</div>';
+  }
+
   function renderLedger(){
     var R=readRows(curSem);
     var host=$('#rows');
@@ -908,8 +1260,13 @@ footer{max-width:1060px;margin:22px auto 0;padding:0 16px}
         for(var g=1;g<=5;g++){
           pills+='<button class="gp g'+g+'" type="button" data-act="g" data-g="'+g+'" aria-pressed="'+(r.grade===g)+'" aria-label="'+g+'등급">'+g+'</button>';
         }
+        var cut=cutOf(r.people), open=!!cutOpen[r.slot];
+        var cutLab = cut ? ('수강 '+r.people+'명 · 1등급 '+cut.g1+'등'+(r.people<=50?' · 소인수':'')) : '수강 인원·석차';
         return '<div class="row" data-slot="'+r.slot+'">'
-          +'<input class="rname" type="text" value="'+esc(r.name)+'" data-field="nm" aria-label="과목명" autocomplete="off" spellcheck="false">'
+          +'<div class="nmc">'
+            +'<input class="rname" type="text" value="'+esc(r.name)+'" data-field="nm" aria-label="과목명" autocomplete="off" spellcheck="false">'
+            +'<button class="rcut'+(cut?' has':'')+(r.people&&r.people<=50?' small':'')+'" type="button" data-act="cut" aria-expanded="'+open+'">'+esc(cutLab)+'</button>'
+          +'</div>'
           +'<div class="pills" role="group" aria-label="'+esc(r.name)+' 등급">'+pills+'</div>'
           +'<div class="cred">'
             +'<button class="cbtn" type="button" data-act="minus" aria-label="단위 줄이기">−</button>'
@@ -917,7 +1274,8 @@ footer{max-width:1060px;margin:22px auto 0;padding:0 16px}
             +'<button class="cbtn" type="button" data-act="plus" aria-label="단위 늘리기">+</button>'
           +'</div>'
           +'<button class="del" type="button" data-act="del" aria-label="'+esc(r.name)+' 삭제">✕</button>'
-        +'</div>';
+        +'</div>'
+        +(open?cutRowHtml(r):'');
       }).join('');
     }
     var units=R.reduce(function(a,r){ return a+r.credit; },0);
@@ -1350,7 +1708,584 @@ footer{max-width:1060px;margin:22px auto 0;padding:0 16px}
     return Promise.resolve(fallbackCopy(t));
   }
 
-  /* ================= events ================= */
+  /* ============================================================
+     2028 대학 범위 진단 · 5등급제 라인 · 모의고사 · 조합 비교
+     (공개 자료만 사용 · 개인정보 없음)
+     ============================================================ */
+
+  var DEP=(window.G5DEPT&&window.G5DEPT.d)?window.G5DEPT:{u:[],k:[],n:[],d:[]};
+  var GRPSET={};
+  ['국어','수학','영어','사회','과학','정보','제2외국어/한문','한국사','교양','예술','체육','기술·가정'].forEach(function(g){GRPSET[g]=1;});
+
+  var SUBJG={};
+  (function(){
+    var map={'국어':'국어','수학':'수학','영어':'영어','사회':'사회','과학':'과학','정보':'정보','제2외':'제2외국어/한문','교양':'교양','미술':'예술'};
+    SECTIONS.forEach(function(sec){sec.groups.forEach(function(gr){
+      var g=map[gr[0]]||'교양';
+      gr[1].forEach(function(n){ if(!SUBJG[n]) SUBJG[n]=g; });
+    });});
+    Object.keys(DEFAULTS).forEach(function(k){ DEFAULTS[k].forEach(function(pair){
+      var n=pair[0], g=null;
+      if(/^공통국어/.test(n))g='국어'; else if(/^공통수학/.test(n))g='수학'; else if(/^공통영어/.test(n))g='영어';
+      else if(/^한국사/.test(n))g='한국사'; else if(/^통합사회/.test(n))g='사회';
+      else if(/^통합과학|^과학탐구실험/.test(n))g='과학'; else if(n==='정보')g='정보';
+      if(g&&!SUBJG[n]) SUBJG[n]=g;
+    });});
+  })();
+  function appHas(nm){ return !!SUBJG[nm]||!!GRPSET[nm]; }
+  function haveGroups(have){ var g={}; for(var n in have){ var x=SUBJG[n]; if(x) g[x]=1; } return g; }
+
+  /* ---- 5등급제 내신 라인(수시) ---- */
+  var TIERS=[
+    {k:1,n:'서울대 · 포스텍',d:'교과종합평가(정성 40% 수준) 중심',lo:1.00,hi:1.30},
+    {k:2,n:'연세대 · 고려대',d:'1단계 교과 100% → 2단계 서류 20%',lo:1.05,hi:1.28},
+    {k:3,n:'서강 · 성균 · 한양 · 이화',d:'정량 70~90% + 정성 10~30%',lo:1.12,hi:1.42},
+    {k:4,n:'중앙 · 경희 · 한국외대 · 서울시립',d:'교과 정량 중심 + 정성 20~30%',lo:1.24,hi:1.52},
+    {k:5,n:'건국 · 동국 · 홍익 · 숙명 · 국민 · 숭실 · 세종',d:'일반선택 우선 이수를 권하는 대학이 많음',lo:1.30,hi:1.85},
+    {k:6,n:'수도권 주요 · 거점국립대',d:'정량 비중 높음 · 지역인재 전형 별도',lo:1.50,hi:2.20},
+    {k:7,n:'수도권 중위 · 지방 사립 · 교육대',d:'과목 제한이 적고 내신 비중이 큼',lo:1.90,hi:3.20}
+  ];
+  /* ---- 정시(모의고사) 라인 ---- */
+  var JT=[
+    {k:1,n:'서울대 · 의치한',lo:1.0,hi:1.4},
+    {k:2,n:'연세대 · 고려대',lo:1.2,hi:1.7},
+    {k:3,n:'서강 · 성균 · 한양',lo:1.5,hi:2.1},
+    {k:4,n:'중앙 · 경희 · 한국외대 · 서울시립',lo:1.9,hi:2.5},
+    {k:5,n:'건국 · 동국 · 홍익 · 국민 · 숭실',lo:2.2,hi:2.9},
+    {k:6,n:'수도권 주요 · 거점국립대',lo:2.5,hi:3.4},
+    {k:7,n:'수도권 중위 · 지방',lo:3.0,hi:4.2}
+  ];
+
+  var DG=[['hum','인문'],['biz','상경'],['sci','자연'],['eng','공학'],['med','의약'],['free','자유전공']];
+  var CATF={hum:'h',biz:'b',sci:'s',eng:'e',med:'m',free:'f'};
+  var CATN={h:'인문',b:'상경',s:'자연',e:'공학',m:'의약',f:'자유전공',a:'예체능',o:'기타'};
+
+  var UGRP=[
+    {k:'snu',n:'서울대',u:['서울대'],
+     pt:'2028 시행계획에서 교과 정성평가 비중이 40% 수준으로 커졌습니다. 인문·사회는 제2외국어/한문 1과목 이상, 자연은 기하·미적분Ⅱ에 과학 진로선택 3과목 이상을 권장합니다. 등급만으로 갈리지 않고 이수 과목과 세특이 함께 평가됩니다.'},
+    {k:'top',n:'연·고·서·성·한',u:['연세대','고려대','서강대','성균관대','한양대'],
+     pt:'정성평가 20~40%가 들어갑니다(고려대 교과80+서류20·수능최저 폐지, 연세대 1단계 교과100→2단계 교과80+서류20, 서강대 교과90+출결10, 성균관대 정량70+정성30, 한양대 교과60+종합평가40). 같은 내신이라도 이수 과목 구성이 결과를 가릅니다.'},
+    {k:'mid',n:'중·경·외·시',u:['중앙대','경희대','한국외대','서울시립대'],
+     pt:'교과 정량 비중이 높고 정성평가가 20~30% 더해집니다. 일반선택을 먼저 이수하고 진로선택을 얹는 구성이 무난하며, 인문은 제2외국어/한문이 가산이 됩니다.'},
+    {k:'nat',n:'거점국립대',u:['부산대','경북대','전남대(광주)','충남대','전북대','충북대','강원대(춘천)'],
+     pt:'교과 정량 비중이 높고 지역인재 전형이 따로 있습니다. 일반선택 우선 이수와 내신 방어가 유리하고, 같은 계열이면 경쟁이 서울권보다 완만합니다.'}
+  ];
+
+  var SCHOOLS={
+    men:{n:'남고',tips:['수학·물리·정보 같은 자연·공학 과목에 상위권이 몰려 같은 등급을 받기 어렵습니다.',
+      '사회·윤리·제2외국어·국어는 상대적으로 분산되는 편이라 내신 방어에 유리할 수 있습니다.',
+      '자연 계열이라면 물리학·정보처럼 수강 인원이 적은 과목의 1등급 정원을 먼저 확인하세요.']},
+    women:{n:'여고',tips:['국어·영어·사회·윤리·제2외국어·생명과학처럼 성실형·암기형 과목의 경쟁이 촘촘합니다.',
+      '1등급 방어를 위해 수행평가와 세특 관리까지 함께 보세요.',
+      '물리학·공학 계열 과목은 수강 인원이 적어 소인수 리스크가 큽니다.']},
+    coed:{n:'남녀공학',tips:['계열별 인원 분포가 비교적 균형적입니다.',
+      '그래도 학교의 문·이과 비율과 과목별 수강 인원을 함께 봐야 합니다.',
+      '같은 과목이라도 반 편성에 따라 등급 컷과 경쟁자가 달라집니다.']}
+  };
+
+  /* ---- 학과 한눈에 보기: [정규식, 무엇을 배우는지, 선배 진출 트랙, 취업률 키] ---- */
+  var DESC=[
+    [/자유전공|자율전공|무전공|광역|학부대학|계열|융합대학|창의융합|미래인재|기초교육|학부$/,
+      '입학 후 1학년을 거치며 문·이과 제한 없이(또는 계열 안에서) 전공을 고르는 학부입니다.',
+      '대기업·IT 30~40% · 금융 15% · 공기업 15% · 대학원·전문직 15% · 공무원 10% (전공 선택에 따라 갈림)','free'],
+    [/경영|경제|회계|세무|무역|금융|상경/,
+      '기업의 전략·재무·마케팅과 시장·정책의 작동 원리를 배웁니다.',
+      '대기업·금융권 40~50% · 공기업 15% · 회계·세무법인 10% · 로스쿨·대학원 15%','biz'],
+    [/통계|데이터|보험|계리/,
+      '확률·통계 모형과 데이터 분석으로 불확실성을 다룹니다.',
+      'IT·데이터분석 40% · 금융·보험 25% · 대학원 20%','it'],
+    [/인공지능|소프트|컴퓨터|정보보호|보안|AI|데이터사이언스/,
+      '알고리즘·프로그래밍·시스템·인공지능을 다룹니다.',
+      'IT·SW 개발 55~65% · 반도체·통신 10% · 대학원 15%','it'],
+    [/반도체|전자|전기|정보통신|제어/,
+      '회로·반도체 소자·신호처리·전력시스템을 배웁니다.',
+      '반도체·전자·설비 대기업 55~65% · 공기업 10% · 대학원 15%','eng'],
+    [/기계|자동차|모빌리티|로봇|조선|항공|금속|재료|신소재|화공|화학공학|에너지/,
+      '기구·열·유체·공정·소재를 설계하고 시험합니다.',
+      '제조·소재·에너지 대기업 55~65% · 공기업·설비 15% · 대학원 15%','eng'],
+    [/건축|건설|토목|도시|공간정보|교통/,
+      '구조·시공·공간계획과 도시 인프라를 배웁니다.',
+      '건설사·설계사무소 40~50% · 공무원·공공발주처 20% · 대학원·기술사 15%','eng'],
+    [/의예|의학|치의|한의|약학|약대|간호|보건|의료|임상|수의|의생명/,
+      '의료·보건 전문 지식과 임상 수행을 배웁니다.',
+      '보건의료기관 70~85% · 제약·바이오 10% · 전문직·대학원 10%','med'],
+    [/생명|바이오|식품|환경|농|산림|원예|축산|해양|조경|생활과학|의류/,
+      '세포·유전·생태·식품 같은 생명현상과 자원을 다룹니다.',
+      '제약·바이오 25% · 식품·환경기업 20% · 공기업·연구소 15% · 대학원 25%','sci'],
+    [/미디어|언론|신문|방송|커뮤니케이션|광고|홍보|영상/,
+      '미디어 콘텐츠 제작과 커뮤니케이션 이론을 배웁니다.',
+      '방송·콘텐츠 30% · 광고·홍보 20% · 대기업 홍보 20% · 공기업 10%','soc'],
+    [/행정|정치|외교|법학|법과|경찰|사법|국제/,
+      '공공정책·법·국제관계의 원리와 제도를 배웁니다.',
+      '공무원 25~35% · 로스쿨·법조 15% · 공기업 20% · 대기업 15%','soc'],
+    [/심리|사회|복지|아동|가정|소비자/,
+      '인간의 행동과 사회 제도, 복지 서비스를 배웁니다.',
+      '사회서비스·복지기관 30% · 공공·공기업 20% · 상담·교육 15% · 대학원 15%','soc'],
+    [/교육|사범|교수/,
+      '교과 내용과 교수·학습 방법을 배웁니다.',
+      '교원 45~60% · 교육기관·출판 20% · 공기업 10%','soc'],
+    [/국어|국문|영어|영문|불어|독어|중어|일어|노어|언어|문학|사학|철학|윤리|인문|역사|종교|신학|문헌/,
+      '언어·문학·사상·역사를 깊이 읽고 해석하며 씁니다.',
+      '대기업 20% · 출판·언론·문화 20% · 공기업 15% · 로스쿨·대학원 25%','hum'],
+    [/디자인|미술|조형|공예|음악|연극|영화|패션|사진/,
+      '조형·시각·제품 디자인 또는 공연·영상 제작을 배웁니다.',
+      '디자인·브랜드 35% · 콘텐츠·방송 20% · 프리랜서 20%','art'],
+    [/체육|스포츠|운동/,
+      '운동 생리·지도법·스포츠 산업을 배웁니다.',
+      '스포츠 지도·재활 35% · 공공체육 20% · 스포츠 마케팅 15%','art']
+  ];
+  var EMP={
+    eng:{t:'공학 계열 약 70%대',c:'ok'},
+    it:{t:'IT·컴퓨터 약 70%대',c:'ok'},
+    biz:{t:'상경 계열 약 65~70%',c:'ok'},
+    soc:{t:'사회·법정 약 60%대',c:'warn'},
+    hum:{t:'인문·어문 약 55~60%',c:'warn'},
+    med:{t:'의약·보건 약 85~90%',c:'ok'},
+    art:{t:'예체능 약 60% 내외',c:'warn'},
+    sci:{t:'자연과학 약 60%대',c:'warn'},
+    free:{t:'선택한 전공에 따름',c:'na'}
+  };
+  function deptDesc(name,cat){
+    for(var i=0;i<DESC.length;i++) if(DESC[i][0].test(name)) return {what:DESC[i][1],tracks:DESC[i][2],emp:DESC[i][3]};
+    var fallback={h:'hum',b:'biz',s:'sci',e:'eng',m:'med',f:'free',a:'art'};
+    return {what:'대학 홈페이지의 교육과정 안내를 참고하세요.',tracks:null,emp:fallback[cat]||'free'};
+  }
+
+  /* ---- 저장 키 ---- */
+  var K_DAVG='g5.d.avg', K_DSCH='g5.d.sch', K_DGRP='g5.d.grp', K_DUG='g5.d.ug', K_MK='g5.mk.';
+  var K_CMPA='g5.cmp.A', K_CMPB='g5.cmp.B';
+
+  function dGet(k,def){ var v=LS.get(k); return (v===null||v==='')?def:v; }
+  function dSet(k,v){ if(v===''||v===null||v===undefined) LS.del(k); else LS.set(k,v); }
+
+  var diagSchool=dGet(K_DSCH,''), diagG=dGet(K_DGRP,'hum'), diagUgrp=dGet(K_DUG,'');
+  var dTierSel=0, dCatSel='all', dStSel='all', dQuery='', dShow=20, dOpen={};
+
+  function dAvgVal(){
+    var raw=LS.get(K_DAVG), v=(raw===null||raw==='')?NaN:parseFloat(raw);
+    if(v>=1&&v<=5) return {v:v,src:'manual',st:null};
+    var all=[]; SEMS.forEach(function(s){ all=all.concat(readRows(s.id)); });
+    var st=stats(all);
+    return {v:st.avg,src:'calc',st:st};
+  }
+  function tStat(avg,t){ if(avg===null||avg===undefined) return 'na'; if(avg<=t.lo) return 'ok'; if(avg<=t.hi) return 'warn'; return 'bad'; }
+  function reachOf(avg,T){ if(avg===null||avg===undefined) return 0; for(var i=0;i<T.length;i++){ if(avg<=T[i].hi) return T[i].k; } return T.length; }
+  var STTXT={ok:'안정',warn:'도전',bad:'어려움',na:'미입력'};
+
+  function mkVal(k){ var v=parseInt(LS.get(K_MK+k),10); return (v>=1&&v<=9)?v:null; }
+  var MKP=[98,93,83,68,50,32,17,7,2];
+  var MK=[['k','국어'],['m','수학'],['e','영어'],['s','탐구']];
+  function mockStats(){
+    var sum=0,per=0,n=0,arr=[];
+    MK.forEach(function(p){ var v=mkVal(p[0]); if(v){ n++; sum+=v; per+=MKP[v-1]; arr.push(v); } });
+    return {n:n,avg:n?sum/n:null,pct:n?per/n:null,grades:arr};
+  }
+
+  /* ---- 데이터 조회 ---- */
+  function depRows(){ return DEP.d||[]; }
+  function depName(r){ return r[1]; }
+  function depUni(r){ return (DEP.u[r[0]]||['','','—'])[2]; }
+  function depTier(r){ return r[6]||7; }
+
+  function evalDept(row,have,hg){
+    var core=DEP.k[row[3]]||[], rec=DEP.k[row[4]]||[];
+    function split(list){
+      var m=[],u=[];
+      list.forEach(function(t){
+        var ok=GRPSET[t]?!!hg[t]:!!have[t];
+        if(ok) return;
+        if(GRPSET[t]||appHas(t)) m.push(t); else u.push(t);
+      });
+      return {m:m,u:u};
+    }
+    var cm=split(core), rm=split(rec);
+    var st=(!core.length&&!rec.length)?'free':(cm.m.length?'x':(rm.m.length?'w':'ok'));
+    return {st:st,cm:cm.m,rm:rm.m,un:cm.u.concat(rm.u),core:core,rec:rec};
+  }
+  var STBADGE={ok:['✅','충족'],warn:['⚠️','권장 보완'],x:['❌','핵심 누락'],free:['–','과목 제시 없음']};
+
+  function deptCounts(have,hg,maxTier,catKey){
+    var out={ok:0,w:0,x:0,free:0,list:[]};
+    var cat=catKey?CATF[catKey]:null;
+    depRows().forEach(function(r){
+      if(depTier(r)>maxTier) return;
+      if(cat&&r[2]!==cat) return;
+      var e=evalDept(r,have,hg);
+      if(e.st==='x') out.x++; else if(e.st==='w') out.w++; else if(e.st==='ok') out.ok++; else out.free++;
+    });
+    return out;
+  }
+
+  /* ---- 리스크 점검 ---- */
+  var FUZZ=['창의 공학 설계','인공지능 기초','로봇과 공학세계','데이터 과학','소프트웨어와 생활','기후변화와 지속가능한 세계','도시의 미래 탐구','인문과 심리','보건'];
+  var SCIADV=['역학과 에너지','물질과 에너지','세포와 물질대사','지구시스템과학','전자기와 양자','화학 반응의 세계','생물의 유전','행성우주과학'];
+
+  function diagWarns(have){
+    var out=[], hg=haveGroups(have), g=diagG;
+    function cnt(list){ var n=0; list.forEach(function(x){ if(have[x]) n++; }); return n; }
+    function add(lv,t,w,f){ out.push({lv:lv,t:t,w:w,f:f||[]}); }
+
+    if(g==='hum'||g==='biz'){
+      var hard=[];
+      ['기하','미적분Ⅱ','물리학'].forEach(function(n){ if(have[n]) hard.push(n); });
+      if(hard.length) add('warn','내신 방어 리스크',
+        '문과·상경 목표인데 '+hard.join('·')+' 같은 고난도 진로선택이 들어 있습니다. 같은 노력이면 등급이 한 단계 내려가기 쉬운 과목이라, 대학 요구가 없는 경우가 많습니다.',
+        ['확률과 통계','경제 수학','대수']);
+      if(!hg['제2외국어/한문']) add('warn','제2외국어/한문 없음',
+        '서울대 인문·사회계열과 일부 상경 모집단위는 제2외국어/한문 1과목 이상을 권장합니다. 지금 조합에는 한 과목도 없습니다.',
+        ['한문','일본어','중국어']);
+      if(!have['사회와 문화']) add('info','인문 핵심 과목 비어 있음',
+        '사회와 문화는 인문·사회계열 핵심으로 제시하는 대학이 많습니다(예: 국민대 정치외교).',['사회와 문화']);
+    }
+    if(g==='biz'&&!have['확률과 통계']) add('warn','상경 핵심 과목 누락',
+      '확률과 통계는 경영·경제 계열에서 가장 많이 제시되는 핵심 과목입니다.','확률과 통계');
+
+    if(cnt(FUZZ)>=2) add('warn','일반선택 우선 대학과 상성',
+      '융합선택('+FUZZ.filter(function(x){return have[x];}).join('·')+') 비중이 높습니다. 건국대처럼 융합선택을 반영하지 않고 일반선택을 먼저 이수하라고 권하는 대학이 있습니다.',
+      ['독서와 작문','사회와 문화','확률과 통계','물리학']);
+
+    if(g==='sci'||g==='eng'||g==='med'){
+      var need=[];
+      if(!have['기하']) need.push('기하');
+      if(!have['미적분Ⅱ']) need.push('미적분Ⅱ');
+      if(need.length) add('bad','자연·공학 핵심 과목 누락',
+        '자연·공학·의약 계열은 '+need.join('·')+'를 핵심으로 제시하는 대학이 많습니다(서울대·연세대 자연계 대부분 모집단위).',
+        need);
+      var sc=cnt(SCIADV);
+      if(sc<3) add(sc<1?'bad':'warn','과학 진로선택 부족',
+        '서울대·연세대 자연계는 과학 진로선택 3과목 이상을 권장합니다. 지금은 '+sc+'과목입니다.',
+        SCIADV.filter(function(x){return !have[x];}));
+    }
+
+    var small=[];
+    SEMS.forEach(function(s){ readRows(s.id).forEach(function(r){ if(r.people>0&&r.people<=50) small.push(r.name+'('+r.people+'명)'); }); });
+    if(small.length) add('warn','소인수 과목 '+small.length+'개',
+      small.join('·')+'은 수강 인원이 적어 1등급 정원이 좁습니다. 내신 방어 난이도가 높으니 등급컷을 확인하세요.',[]);
+
+    if(!out.length) add('info','눈에 띄는 리스크 없음','지금 조합에서는 계열 핵심 과목 누락이나 일반선택 상성 문제가 발견되지 않았습니다.',[]);
+    return out;
+  }
+
+  /* ---- 수강 인원 → 등급컷 ---- */
+  function cutOf(N){
+    if(!(N>0)) return null;
+    function c(p){ var v=Math.round(N*p/100); return v<1?1:v; }
+    return {g1:c(10),g2:c(34),g3:c(66),g4:c(90),N:N};
+  }
+  function gradeOfRank(N,R){
+    if(!(N>0)||!(R>0)) return null;
+    var p=R/N*100;
+    return p<=10?1:p<=34?2:p<=66?3:p<=90?4:5;
+  }
+
+  /* ================= 진단 탭 렌더 ================= */
+
+  function renderDiagBase(){
+    var a=dAvgVal();
+    var el=$('#dAvg'), raw=(LS.get(K_DAVG)||'');
+    if((el.value||'')!==raw) el.value=raw;
+    $('#dAvgHint').textContent = a.src==='calc'
+      ? (a.v===null?'계산기에 등급을 넣으면 누적 평균을 자동으로 씁니다.':('계산기 누적 평균 '+a.v.toFixed(2)+'를 쓰고 있습니다. 직접 넣으면 그 값을 씁니다.'))
+      : '직접 넣은 평균을 기준으로 진단합니다. 지우면 계산기 누적 평균으로 돌아갑니다.';
+
+    $('#dSchool').innerHTML=['','men','women','coed'].map(function(k){
+      var n=k===''?'선택 안 함':SCHOOLS[k].n;
+      return '<button class="dchip" type="button" data-sch="'+k+'" aria-pressed="'+(diagSchool===k)+'">'+esc(n)+'</button>';
+    }).join('');
+    $('#dGrp').innerHTML=DG.map(function(p){
+      return '<button class="dchip" type="button" data-dg="'+p[0]+'" aria-pressed="'+(diagG===p[0])+'">'+esc(p[1])+'</button>';
+    }).join('');
+    $('#dUgrp').innerHTML=[['','전체']].concat(UGRP.map(function(u){return [u.k,u.n];})).map(function(p){
+      return '<button class="dchip" type="button" data-ug="'+p[0]+'" aria-pressed="'+(diagUgrp===p[0])+'">'+esc(p[1])+'</button>';
+    }).join('');
+
+    var have=haveSet(), m=mockStats();
+    var cnt=0; for(var k in have) cnt++;
+    var ggrp=groupByKey(diagG), fit=ggrp?scoreGroup(ggrp,have).pct:null;
+    $('#dSum').innerHTML=
+       '<span>내신 <b>'+(a.v===null?'—':a.v.toFixed(2))+'</b>'+(a.st?' ('+a.st.credits+'단위)':'')+'</span>'
+      +'<span>이수 과목 <b>'+cnt+'</b></span>'
+      +'<span>계열 적합도 '+(fit===null?'<b>—</b>':'<b>'+fit+'%</b>')+'</span>'
+      +(m.avg!==null?'<span>모의 평균 <b>'+m.avg.toFixed(2)+'</b></span>':'');
+  }
+
+  function renderMock(){
+    $('#mkGrid').innerHTML=MK.map(function(p){
+      var cur=LS.get(K_MK+p[0])||'';
+      var opts='<option value="">—</option>';
+      for(var i=1;i<=9;i++) opts+='<option value="'+i+'"'+(String(cur)===String(i)?' selected':'')+'>'+i+'등급</option>';
+      return '<label class="mkf"><span>'+esc(p[1])+'</span><select data-mk="'+p[0]+'" aria-label="'+esc(p[1])+' 등급">'+opts+'</select></label>';
+    }).join('');
+    var m=mockStats();
+    if(!m.n){ $('#mkRes').textContent='모의고사 등급을 넣으면 정시 라인을 함께 계산합니다.'; return; }
+    var jr=reachOf(m.avg,JT);
+    $('#mkRes').innerHTML='모의 평균 <b>'+m.avg.toFixed(2)+'</b>등급 · 추정 백분위 <b>'+Math.round(m.pct)+'</b> · 정시 <b>'+(JT[jr-1]?JT[jr-1].n:'—')+'</b> 라인'
+      +(m.n<4?' <span style="color:var(--ink3)">('+m.n+'개 영역만 입력)</span>':'');
+  }
+
+  function renderVs(){
+    var a=dAvgVal().v, m=mockStats();
+    var ni=reachOf(a,TIERS), si=reachOf(m.avg,JT);
+    function box(t,v,note){
+      return '<div class="vsbox"><div class="vt">'+t+'</div><div class="vv">'+(v===null?'—':v.toFixed(2))+'</div><div class="vn">'+note+'</div></div>';
+    }
+    var t1=ni?TIERS[ni-1]:null, t2=si?JT[si-1]:null;
+    $('#vsGrid').innerHTML=
+      box('수시 · 내신',a,t1?('가능 라인 <b style="font-family:var(--mono)">'+esc(t1.n)+'</b><br><span style="color:var(--ink3)">'+STTXT[tStat(a,t1)]+'</span>'):'내신을 입력하면 라인을 계산합니다.')
+      + box('정시 · 모의고사',m.avg,t2?('가능 라인 <b style="font-family:var(--mono)">'+esc(t2.n)+'</b><br><span style="color:var(--ink3)">'+STTXT[tStat(m.avg,t2)]+'</span>'):'모의고사 등급을 넣으면 계산합니다.');
+
+    var head='',body='';
+    if(a===null&&m.avg===null){ head='대기'; body='내신이나 모의고사 등급을 넣으면 유불리 방향을 한 줄로 정리해 드립니다.'; }
+    else if(m.avg===null){ head='내신 단독'; body='지금은 내신 '+(a===null?'—':a.toFixed(2))+'로만 판단합니다. 모의고사 등급을 넣으면 수시·정시 유불리를 함께 봅니다.'; }
+    else if(a===null){ head='정시 중심'; body='모의 ' + m.avg.toFixed(2)+'등급이 기준입니다. 내신을 넣으면 수시 라인까지 함께 비교합니다.'; }
+    else {
+      var d=ni-si;
+      if(d>=2){ head='수시 집중형'; body='내신('+a.toFixed(2)+')이 모의('+m.avg.toFixed(2)+')보다 '+d+'구간 앞섭니다. 학생부교과·종합에 집중하고 수능은 최저 대비용으로 유지하세요.'; }
+      else if(d===1){ head='수능최저 활용형'; body='내신이 한 구간 앞서니 수시 상향 지원 + 수능최저 충족 전략이 효율적입니다. 모의 등급을 3개 영역 3등급 이내로 끌어올리는 것이 관건입니다.'; }
+      else if(d===0){ head='수능최저 활용형'; body='두 라인이 비슷합니다. 내신으로 상향 지원하고 수능최저를 확보하는 쪽이 유리합니다.'; }
+      else { head='정시·수능 병행형'; body='모의('+m.avg.toFixed(2)+')가 내신('+a.toFixed(2)+')보다 '+(si-ni)+'구간 앞섭니다. 정시 비중을 높이고 수시는 소신·안정 지원으로 나누세요.'; }
+    }
+    $('#stratBox').innerHTML='<div class="strat"><span class="sb">한 줄 전략</span><div><b>'+esc(head)+'</b><p>'+body+'</p></div></div>';
+
+    var ok3=0; m.grades.forEach(function(g){ if(g<=3) ok3++; });
+    $('#minreqBox').innerHTML= m.n
+      ? '<b>수능최저 충족 가능성</b> — 입력한 '+m.n+'개 영역 중 3등급 이내 <b>'+ok3+'개</b>. '+(ok3>=3?'3개 영역 3등급 이내 기준(서강·한양 등)을 채울 수 있습니다.':(ok3===2?'한 영역이 더 필요합니다.':'아직 3개 영역에 못 미칩니다.'))+' 고려대는 의학과를 뺀 학교추천전형에서 수능최저를 적용하지 않고, 연세대는 전 모집단위에 적용합니다. 모집단위별 세부 기준은 모집요강으로 확인하세요.'
+      : '<b>수능최저 충족 가능성</b> — 모의고사 등급을 넣으면 3개 영역 3등급 이내 같은 기준을 얼마나 채우는지 계산합니다. 전형별 기준은 모집요강에서 확인하세요.';
+  }
+
+  function renderUgrpSummary(){
+    var have=haveSet(), hg=haveGroups(have);
+    if(!diagUgrp){
+      $('#dgrpBox').innerHTML='<div class="dempty">목표 대학군을 하나 고르면 그 군의 정성평가 포인트와 과목 유불리를 요약합니다.</div>';
+      return;
+    }
+    var u=null; UGRP.forEach(function(x){ if(x.k===diagUgrp) u=x; });
+    if(!u) return;
+    var avail=[],miss=[];
+    u.u.forEach(function(nm){ var found=false; depRows().forEach(function(r){ if(depUni(r)===nm) found=true; }); if(found) avail.push(nm); else miss.push(nm); });
+    var c={ok:0,w:0,x:0,free:0};
+    depRows().forEach(function(r){
+      if(u.u.indexOf(depUni(r))<0) return;
+      var e=evalDept(r,have,hg);
+      if(e.st==='x')c.x++; else if(e.st==='w')c.w++; else if(e.st==='ok')c.ok++; else c.free++;
+    });
+    var tot=c.ok+c.w+c.x;
+    var pct= tot?Math.round(c.ok/tot*100):0;
+    $('#dgrpBox').innerHTML=
+      '<div class="dsum" style="border-top:0"><span>자료 있는 대학 <b>'+avail.length+'</b>/'+u.u.length+'</span>'
+      +'<span>충족 <b>'+c.ok+'</b> · 권장 보완 <b>'+c.w+'</b> · 핵심 누락 <b>'+c.x+'</b></span>'
+      +(tot?'<span>충족률 <b>'+pct+'%</b></span>':'')+'</div>'
+      +'<p class="pnote" style="padding:2px 15px 6px;color:var(--ink2)">'+esc(u.pt)+'</p>'
+      +(miss.length?'<p class="pnote" style="padding:0 15px 13px;color:var(--ink3)">이 군 중 대교협 자료에 없는 대학: '+esc(miss.join(', '))+'</p>':'');
+  }
+
+  function renderLadder(){
+    var a=dAvgVal().v;
+    $('#ladder').innerHTML=TIERS.map(function(t){
+      var st=tStat(a,t);
+      return '<button class="lt'+(dTierSel===t.k?' on':'')+'" type="button" data-tk="'+t.k+'" aria-pressed="'+(dTierSel===t.k)+'">'
+        +'<span class="lb">'+t.k+'</span>'
+        +'<span class="ln">'+esc(t.n)+'<em>'+esc(t.d)+'</em></span>'
+        +'<span class="lv">'+t.lo.toFixed(2)+'~'+t.hi.toFixed(2)+'<br><span class="st '+st+'">'+STTXT[st]+'</span></span>'
+      +'</button>';
+    }).join('');
+  }
+
+  function renderWarns(){
+    var have=haveSet(), ws=diagWarns(have);
+    var bad=ws.filter(function(w){return w.lv!=='info';}).length;
+    $('#warnCnt').textContent= bad? ('경고 '+bad+'건') : '이상 없음';
+    $('#warnBox').innerHTML=ws.map(function(w){
+      var icon=w.lv==='bad'?'!':w.lv==='warn'?'!':'i';
+      var fix='';
+      if(w.f.length){
+        fix='<div class="wfix"><span>대체·추천</span>'+w.f.slice(0,6).map(function(n){
+          var can=canAdd(n);
+          return can? '<button type="button" data-add="'+esc(n)+'">+ '+esc(n)+'</button>' : '<span style="border:1px dashed var(--rule);border-radius:999px;padding:3px 8px;color:var(--ink3)">'+esc(n)+'</span>';
+        }).join('')+'</div>';
+      }
+      return '<div class="witem '+w.lv+'"><span class="wi">'+icon+'</span><div class="wb"><b>'+esc(w.t)+'</b><p>'+esc(w.w)+'</p>'+fix+'</div></div>';
+    }).join('');
+  }
+
+  var HYB={
+    set:['물리학','정보','사회와 문화','미디어 영어','인공지능 수학'],
+    why:[
+      ['물리학','이과로 돌아설 때 공학·자연계의 핵심입니다. 2-1에서 확보할 수 있는 과학 일반선택 축이라 이걸 놓치면 3학년에 되돌리기 어렵습니다.'],
+      ['정보','이과(정보·SW)와 문과 모두 가산되는 몇 안 되는 과목입니다.'],
+      ['사회와 문화','인문·상경 계열의 핵심 과목입니다. 문과로 정하면 가장 먼저 필요한 한 과목입니다.'],
+      ['미디어 영어','영어 교과 진로선택으로 인문·상경 권장 목록에 자주 오릅니다.'],
+      ['인공지능 수학','수학 진로선택 중 난도가 낮은 편이면서 상경·공학 양쪽에서 인정됩니다.']
+    ]
+  };
+  function renderHyb(){
+    var have=haveSet();
+    var rows=HYB.why.map(function(p){
+      return '<div class="hrow'+(have[p[0]]?' on':'')+'"><b>'+esc(p[0])+'</b> — '+esc(p[1])+'</div>';
+    }).join('');
+    var none=HYB.set.filter(function(n){return !have[n];}).length;
+    $('#hybBox').innerHTML='<p>아직 문과·이과를 정하지 못했다면 <b>2학년 1학기</b>에서 이과 복귀 문을 닫지 않으면서 문과 전환도 되는 5과목을 고르는 것이 안전합니다. 핵심은 <b>과학 1과목 + 정보</b>를 남기고, <b>미적분Ⅱ·기하</b>는 2-1에서 넣지 않는 것입니다.</p>'
+      +'<div class="hlist">'+rows+'</div>'
+      +'<p style="margin-top:9px;color:var(--ink3)">자연·의약 쪽으로 기울면 <b>화학</b>을 넣고 인공지능 수학을 빼는 조합도 좋습니다. 두 조합은 [⚖️ 조합 비교] 탭에서 나란히 저장해 비교할 수 있습니다.</p>'
+      +'<div class="hact">'
+        +'<button class="ghost" type="button" id="hybApply"'+(none?'':' disabled style="opacity:.5"')+'>2-1 조합에 적용</button>'
+        +'<button class="ghost" type="button" id="hybSave">안 B(문과형)로 저장</button>'
+      +'</div>';
+  }
+
+  function renderSchoolTip(){
+    var s=SCHOOLS[diagSchool];
+    $('#schName').textContent=s?s.n:'미선택';
+    if(!s){ $('#schBox').innerHTML='<div class="dempty">학교 유형(남고·여고·남녀공학)을 고르면 그 학교에서 유리한 과목과 경쟁 구도를 안내합니다.</div>'; return; }
+    $('#schBox').innerHTML='<div style="padding:2px 15px 13px">'+s.tips.map(function(t){
+      return '<p style="margin:0 0 6px;font-size:11.5px;color:var(--ink2);line-height:1.55">· '+esc(t)+'</p>';
+    }).join('')+'<p style="margin:6px 0 0;font-size:10.5px;color:var(--ink3);line-height:1.5">※ 일반적인 경향이고, 실제 경쟁은 학교의 계열 구성·수강 인원·반 편성에 따라 달라집니다.</p></div>';
+  }
+
+  /* ---- 대학·학과 목록 ---- */
+  function filteredDepts(){
+    var have=haveSet(), hg=haveGroups(have);
+    var tier = dTierSel||reachOf(dAvgVal().v,TIERS)||6;
+    var cat = dCatSel==='all'?null:CATF[dCatSel];
+    var q=dQuery.trim();
+    var out=[];
+    depRows().forEach(function(r){
+      if(depTier(r)!==tier) return;
+      if(cat&&r[2]!==cat) return;
+      var uni=depUni(r), nm=depName(r);
+      if(q&&uni.indexOf(q)<0&&nm.indexOf(q)<0) return;
+      var e=evalDept(r,have,hg);
+      if(dStSel!=='all'&&e.st!==dStSel) return;
+      out.push({r:r,e:e,uni:uni,nm:nm});
+    });
+    return {list:out,tier:tier};
+  }
+  function renderDepts(){
+    var f=filteredDepts(), list=f.list;
+    $('#dCount').textContent=list.length+'개 모집단위 · '+f.tier+'구간';
+    $('#dTier').innerHTML=[[0,'내 라인'],'1','2','3','4','5','6','7'].map(function(v){
+      var k=parseInt(v,10)||0;
+      var lab=k?(k+'구간'):v;
+      return '<button class="dchip" type="button" data-tiersel="'+k+'" aria-pressed="'+(dTierSel===k)+'">'+esc(lab)+'</button>';
+    }).join('');
+    $('#dCat').innerHTML=[['all','계열 전체']].concat(DG.map(function(p){return [p[0],p[1]];})).map(function(p){
+      return '<button class="dchip" type="button" data-catsel="'+p[0]+'" aria-pressed="'+(dCatSel===p[0])+'">'+esc(p[1])+'</button>';
+    }).join('');
+    $('#dSt').innerHTML=[['all','상태 전체'],['ok','✅ 충족'],['warn','⚠️ 권장 보완'],['x','❌ 핵심 누락']].map(function(p){
+      return '<button class="dchip" type="button" data-stsel="'+p[0]+'" aria-pressed="'+(dStSel===p[0])+'">'+esc(p[1])+'</button>';
+    }).join('');
+
+    if(!list.length){
+      $('#dList').innerHTML='<div class="dempty">이 조건에 맞는 모집단위가 없습니다. 구간이나 계열을 바꿔 보세요.</div>';
+      $('#dMore').hidden=true;
+      return;
+    }
+    var show=list.slice(0,dShow);
+    var html='';
+    show.forEach(function(x,i){
+      var b=STBADGE[x.e.st];
+      var miss=(x.e.cm.length?('핵심 누락: '+x.e.cm.join(', ')):(x.e.rm.length?('권장 보완: '+x.e.rm.slice(0,3).join(', ')+(x.e.rm.length>3?' 외':'')):'핵심·권장 모두 충족'));
+      html+='<button class="drow" type="button" data-dep="'+list.indexOf(x)+'" aria-expanded="'+(!!dOpen[x.uni+'|'+x.nm])+'">'
+        +'<span class="dn"><b>'+esc(x.uni)+'</b><span>'+esc(x.nm)+'</span><em>'+esc(miss)+'</em></span>'
+        +'<span class="st '+x.e.st+'">'+b[0]+' '+b[1]+'</span>'
+      +'</button>';
+      if(dOpen[x.uni+'|'+x.nm]) html+=deptDetail(x,f.tier);
+    });
+    $('#dList').innerHTML=html;
+    $('#dMore').hidden = list.length<=dShow;
+    $('#dMore').textContent='더 보기 ('+Math.max(0,list.length-dShow)+'개) — 전체 '+list.length+'개';
+  }
+  function deptDetail(x,tier){
+    var e=x.e, d=deptDesc(x.nm,x.r[2]), emp=EMP[d.emp]||EMP.free;
+    var note=(DEP.n[x.r[5]]||'');
+    function chips(arr,mark){
+      if(!arr.length) return '<span class="tk g">없음</span>';
+      return arr.map(function(t){
+        var ok=GRPSET[t]?false:false;
+        return '<span class="tk '+(mark==='y'?'y':(mark==='n'?'n':'g'))+'">'+(mark==='y'?'✓ ':'✗ ')+esc(t)+'</span>';
+      }).join('');
+    }
+    var okChips=[],missChips=[],neutral=[];
+    var hg=haveGroups(haveSet());
+    e.core.forEach(function(t){
+      var ok=GRPSET[t]?!!hg[t]:!!haveSet()[t];
+      if(ok) okChips.push(t); else (GRPSET[t]||appHas(t)?missChips:neutral).push(t);
+    });
+    e.rec.forEach(function(t){
+      var ok=GRPSET[t]?!!hg[t]:!!haveSet()[t];
+      if(ok) okChips.push(t); else (GRPSET[t]||appHas(t)?missChips:neutral).push(t);
+    });
+    var uniq=function(a){var o=[],s={};a.forEach(function(x){if(!s[x]){s[x]=1;o.push(x);}});return o;};
+    okChips=uniq(okChips); missChips=uniq(missChips); neutral=uniq(neutral);
+    return '<div class="ddet">'
+      +'<div class="ddesc"><b>학과 한눈에</b><p>'+esc(d.what)+'</p>'
+        +(d.tracks?'<p>선배 진출: '+esc(d.tracks)+'</p>':'')+'</div>'
+      +'<div class="dreq">'
+        +'<b>참고 취업률 · '+esc(emp.t)+'</b>'
+        +'<span class="st '+emp.c+'">'+esc(emp.t)+'</span> <span style="font-size:10px;color:var(--ink3)">대학·개별 진로에 따라 다름</span>'
+        +'<b>충족한 과목</b>'+(okChips.length?chips(okChips,'y'):'<span class="tk g">아직 없음</span>')
+        +'<b>부족한 과목</b>'+(missChips.length?chips(missChips,'n'):'<span class="tk y">없음</span>')
+        +(neutral.length?'<b>교육과정표 확인</b>'+chips(neutral,'g'):'')
+      +'</div>'
+      +(note?'<p class="dnote">비고 — '+esc(note)+'</p>':'')
+      +'<p class="dnote">※ 2028 「모집단위별 반영과목 및 대학별 권장과목」 자료집 기준이며 필수 이수 조건이 아닙니다.</p>'
+    +'</div>';
+  }
+
+  function renderDiagAll(){
+    var steps=[renderDiagBase,renderMock,renderVs,renderUgrpSummary,renderLadder,renderWarns,renderHyb,renderSchoolTip,renderDepts];
+    for(var i=0;i<steps.length;i++){
+      try{ steps[i](); }catch(e){ if(window.console&&console.warn) console.warn('diag step',i,e); }
+    }
+  }
+
+  /* ================= 조합 비교 ================= */
+
+  function snapNow(){
+    var p={};
+    SECTIONS.forEach(function(sec){ p[sec.id]=allNames(sec).filter(function(n){ return picks[sec.id][n]; }); });
+    return {t:Date.now(),p:p};
+  }
+  function snapHave(s){ var h={}; if(!s||!s.p) return h; Object.keys(s.p).forEach(function(k){ (s.p[k]||[]).forEach(function(n){ h[n]=1; }); }); return h; }
+  function snapMetrics(s){
+    if(!s) return null;
+    var h=snapHave(s), hg=haveGroups(h), n=0;
+    for(var k in h) n++;
+    var ggrp=groupByKey(diagG), fit=ggrp?scoreGroup(ggrp,h).pct:null;
+    var c=deptCounts(h,hg,5,diagG);
+    var ws=diagWarns(h).filter(function(w){return w.lv!=='info';}).length;
+    return {n:n,fit:fit,ok:c.ok,w:c.w,x:c.x,ws:ws};
+  }
+  function loadSnap(k){ try{ var v=LS.get(k); return v?JSON.parse(v):null; }catch(e){ return null; } }
+  function renderCmp(){
+    var A=loadSnap(K_CMPA), B=loadSnap(K_CMPB);
+    function card(s,label,tone){
+      if(!s) return '<div class="cmp"><h3>'+label+'</h3><div class="dempty" style="padding:10px 0">아직 저장하지 않았습니다.</div></div>';
+      var m=snapMetrics(s);
+      var list=Object.keys(s.p).map(function(k){ return s.p[k].length?('<li><b style="font-family:var(--mono);font-size:10.5px;color:var(--ink3)">'+esc(k)+'</b> '+esc(s.p[k].join(', '))+'</li>'):''; }).join('');
+      return '<div class="cmp"><h3>'+label+'</h3><div class="cname">이수 '+m.n+'과목</div><ul>'+list+'</ul>'
+        +'<div class="cmpm"><span>계열 적합도 '+(m.fit===null?'—':m.fit+'%')+'</span><span>5구간 충족 '+m.ok+'</span><span>권장 보완 '+m.w+'</span><span>핵심 누락 '+m.x+'</span><span>경고 '+m.ws+'</span></div></div>';
+    }
+    $('#cmpGrid').innerHTML=card(A,'안 A · 이과형','a')+card(B,'안 B · 문과형','b');
+    if(!A||!B){ $('#cmpTable').innerHTML=''; return; }
+    var ma=snapMetrics(A), mb=snapMetrics(B);
+    function row(lab,a,b,hi){
+      var cls=(a===b)?'':'win';
+      var bigger=hi==='high'?(a>b):(a<b);
+      return '<tr><th>'+lab+'</th><td'+(a===b?'':' class="'+(hi==='high'?(a>b?'win':''):(a<b?'win':''))+'"')+'><b>'+a+'</b></td><td'+(a===b?'':' class="'+(hi==='high'?(b>a?'win':''):(b<a?'win':''))+'"')+'><b>'+b+'</b></td></tr>';
+    }
+    $('#cmpTable').innerHTML='<table class="cmptab"><thead><tr><th>항목</th><th>안 A</th><th>안 B</th></tr></thead><tbody>'
+      +row('이수 과목 수',ma.n,mb.n,'high')
+      +row('계열 적합도 %',ma.fit===null?0:ma.fit,mb.fit===null?0:mb.fit,'high')
+      +row('5구간 이내 핵심 충족',ma.ok,mb.ok,'high')
+      +row('권장 보완',ma.w,mb.w,'low')
+      +row('핵심 누락',ma.x,mb.x,'low')
+      +row('리스크 경고',ma.ws,mb.ws,'low')
+      +'</tbody></table>'
+      +'<p class="dnote" style="margin-top:8px">초록색이 유리한 쪽입니다. 계열은 지금 [🎯 대학 진단]에서 고른 계열('+esc((DG.filter(function(p){return p[0]===diagG;})[0]||['','—'])[1])+') 기준입니다.</p>';
+  }
+
+
 
   $('#rows').addEventListener('click',function(e){
     var row=e.target.closest?e.target.closest('.row'):null;
@@ -1376,6 +2311,43 @@ footer{max-width:1060px;margin:22px auto 0;padding:0 16px}
     }else if(a==='del'){
       LS.set(b+'.nm','');
       renderCalcAll();
+    }else if(a==='cut'){
+      cutOpen[slot]=!cutOpen[slot];
+      renderCalcAll();
+    }else if(a==='rank2g'){
+      var row2=$('.row[data-slot="'+slot+'"]');
+      var N=parseInt(LS.get(b+'.n'),10)||0, R=parseInt(LS.get(b+'.r'),10)||0;
+      var gk=gradeOfRank(N,R);
+      if(!gk){ toast('수강 인원과 내 등수를 먼저 넣어 주세요.'); return; }
+      LS.set(b+'.gd',String(gk));
+      renderCalcAll();
+      toast('석차 '+R+'등 / '+N+'명 → '+gk+'등급으로 넣었습니다.');
+    }
+  });
+
+  $('#rows').addEventListener('input',function(e){
+    var inp=e.target.closest?e.target.closest('[data-cf]'):null;
+    if(!inp) return;
+    var wrap=inp.closest('.cutrow');
+    if(!wrap) return;
+    var slot=parseInt(wrap.getAttribute('data-cut'),10);
+    var b=ck(curSem,slot);
+    var f=inp.getAttribute('data-cf');
+    LS.set(b+(f==='n'?'.n':'.r'),(inp.value||'').trim());
+    var N=parseInt((wrap.querySelector('[data-cf="n"]')||{}).value,10)||0;
+    var R=parseInt((wrap.querySelector('[data-cf="r"]')||{}).value,10)||0;
+    var cut=cutOf(N), info;
+    if(cut){
+      info='1등급 컷 <b>'+cut.g1+'등</b> · 2등급 <b>'+cut.g2+'등</b> · 3등급 <b>'+cut.g3+'등</b> · 4등급 <b>'+cut.g4+'등</b> / 전체 '+cut.N+'명';
+      if(N<=50) info+=' <span class="warn">소인수 과목 — 1등급 정원 '+cut.g1+'명, 내신 방어 난이도 높음</span>';
+      if(R){ var gk=gradeOfRank(N,R); if(gk) info+=' · 내 등수 <b>'+R+'등</b> → <b>'+gk+'등급</b> 예상'; }
+    }else{ info='수강 인원을 넣으면 5등급제 등급컷 등수를 바로 계산합니다.'; }
+    var ci=wrap.querySelector('.cutinfo');
+    if(ci) ci.innerHTML=info;
+    var btn=$('.row[data-slot="'+slot+'"] .rcut');
+    if(btn){
+      btn.textContent = cut? ('수강 '+N+'명 · 1등급 '+cut.g1+'등'+(N<=50?' · 소인수':'')) : '수강 인원·석차';
+      btn.className='rcut'+(cut?' has':'')+((cut&&N<=50)?' small':'');
     }
   });
 
@@ -1498,6 +2470,75 @@ footer{max-width:1060px;margin:22px auto 0;padding:0 16px}
     });
   });
 
+  /* ---- 진단·비교 탭 이벤트 ---- */
+  $('#dAvg').addEventListener('input',function(){ dSet(K_DAVG,(this.value||'').trim()); renderDiagBase(); renderVs(); renderLadder(); renderDepts(); });
+
+  $('#mkGrid').addEventListener('change',function(e){
+    var s=e.target.closest?e.target.closest('select[data-mk]'):null;
+    if(!s) return;
+    dSet(K_MK+s.getAttribute('data-mk'), s.value);
+    renderMock(); renderVs();
+  });
+
+  $('#dQ').addEventListener('input',function(){ dQuery=this.value||''; dShow=20; renderDepts(); });
+  $('#dMore').addEventListener('click',function(){ dShow+=30; renderDepts(); });
+
+  document.addEventListener('click',function(e){
+    var t=e.target.closest?e.target.closest('[data-sch],[data-dg],[data-ug],[data-tk],[data-tiersel],[data-catsel],[data-stsel],[data-dep]'):null;
+    if(!t) return;
+    if(t.hasAttribute('data-sch')){ diagSchool=t.getAttribute('data-sch'); dSet(K_DSCH,diagSchool); renderDiagBase(); renderSchoolTip(); return; }
+    if(t.hasAttribute('data-dg')){ diagG=t.getAttribute('data-dg'); dSet(K_DGRP,diagG); renderDiagBase(); renderUgrpSummary(); renderWarns(); renderDepts(); renderCmp(); return; }
+    if(t.hasAttribute('data-ug')){ diagUgrp=t.getAttribute('data-ug'); dSet(K_DUG,diagUgrp); renderDiagBase(); renderUgrpSummary(); return; }
+    if(t.hasAttribute('data-tk')){
+      var k=parseInt(t.getAttribute('data-tk'),10);
+      dTierSel = (dTierSel===k?0:k); dShow=20; renderLadder(); renderDepts(); return;
+    }
+    if(t.hasAttribute('data-tiersel')){ dTierSel=parseInt(t.getAttribute('data-tiersel'),10)||0; dShow=20; renderDepts(); return; }
+    if(t.hasAttribute('data-catsel')){ dCatSel=t.getAttribute('data-catsel'); dShow=20; renderDepts(); return; }
+    if(t.hasAttribute('data-stsel')){ dStSel=t.getAttribute('data-stsel'); dShow=20; renderDepts(); return; }
+    if(t.hasAttribute('data-dep')){
+      var i=parseInt(t.getAttribute('data-dep'),10);
+      var f=filteredDepts(), x=f.list[i];
+      if(!x) return;
+      var key=x.uni+'|'+x.nm;
+      dOpen[key]=!dOpen[key];
+      renderDepts();
+      return;
+    }
+  });
+
+  $('#warnBox').addEventListener('click',function(e){
+    var b=e.target.closest?e.target.closest('[data-add]'):null;
+    if(!b) return;
+    addPick(b.getAttribute('data-add'));
+  });
+
+  $('#hybBox').addEventListener('click',function(e){
+    var t=e.target.closest?e.target.closest('button'):null;
+    if(!t) return;
+    if(t.id==='hybApply'){
+      var sec=null; SECTIONS.forEach(function(s){ if(s.id==='2-1') sec=s; });
+      if(!sec) return;
+      allNames(sec).forEach(function(n){
+        var on=HYB.set.indexOf(n)>=0;
+        LS.set(pk('2-1',n),on?'1':'0');
+      });
+      loadPicks(); renderPickAll(); renderDiagAll();
+      toast('2학년 1학기 조합을 안전 전환 조합으로 바꿨습니다.');
+    }else if(t.id==='hybSave'){
+      saveSnap(K_CMPB);
+    }
+  });
+
+  function saveSnap(k){
+    var s=snapNow();
+    try{ LS.set(k,JSON.stringify(s)); }catch(e){}
+    renderCmp();
+    toast(k===K_CMPA?'안 A로 저장했습니다.':'안 B로 저장했습니다.');
+  }
+  $('#saveA').addEventListener('click',function(){ saveSnap(K_CMPA); });
+  $('#saveB').addEventListener('click',function(){ saveSnap(K_CMPB); });
+
   $$('.tab').forEach(function(t){
     t.addEventListener('click',function(){
       var id=t.getAttribute('data-tab');
@@ -1506,9 +2547,8 @@ footer{max-width:1060px;margin:22px auto 0;padding:0 16px}
         x.classList.toggle('on',on);
         x.setAttribute('aria-selected', on?'true':'false');
       });
-      $('#pane-calc').hidden = id!=='calc';
-      $('#pane-pick').hidden = id!=='pick';
-      if(id==='pick') renderPickAll(); else renderCalcAll();
+      ['calc','pick','diag','cmp','news'].forEach(function(k){ var el=$('#pane-'+k); if(el) el.hidden=(k!==id); });
+      if(id==='pick') renderPickAll(); else if(id==='diag') renderDiagAll(); else if(id==='cmp') renderCmp(); else if(id==='calc') renderCalcAll();
       try{ sessionStorage.setItem('g5.tab',id); }catch(e){}
       window.scrollTo(0,0);
     });
@@ -1533,9 +2573,13 @@ footer{max-width:1060px;margin:22px auto 0;padding:0 16px}
     }catch(e){}
     seedCalc(); seedPicks(); loadPicks();
     curGroup=null;
+    diagSchool=''; diagG='hum'; diagUgrp=''; dTierSel=0; dCatSel='all'; dStSel='all'; dQuery=''; dShow=20; dOpen={};
+    try{ $('#dQ').value=''; }catch(e){}
     syncGoalInputs();
     renderCalcAll();
     renderPickAll();
+    renderDiagAll();
+    renderCmp();
     $('#resetBox').hidden=true;
     $('#resetBtn').hidden=false;
     toast('처음 상태로 되돌렸습니다.');
@@ -1549,11 +2593,13 @@ footer{max-width:1060px;margin:22px auto 0;padding:0 16px}
   syncGoalInputs();
   renderCalcAll();
   renderPickAll();
+  renderDiagAll();
+  renderCmp();
 
   try{
     var savedTab=sessionStorage.getItem('g5.tab');
-    if(savedTab==='pick'){
-      var pb=$('.tab[data-tab="pick"]');
+    if(savedTab&&savedTab!=='calc'){
+      var pb=$('.tab[data-tab="'+savedTab+'"]');
       if(pb) pb.click();
     }
   }catch(e){}
