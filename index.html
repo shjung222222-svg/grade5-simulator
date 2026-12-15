@@ -2377,14 +2377,14 @@ details.rawbox summary::-webkit-details-marker{display:none}
         +'<details class="rawbox"><summary>인식한 글자 보기</summary><pre class="rawtext">'+esc(ocrRaw||'(없음)')+'</pre></details>';
       return;
     }
-    var h='<div class="sharebar" style="margin:0 0 4px">'
-      +'<button class="sbtn pri" type="button" id="ocrApply">선택 과목 개설로 체크</button>'
-      +'<button class="sbtn" type="button" id="ocrOnly">인식한 과목만 남기기</button>'
-      +'</div>';
-    h+=ocrFound.map(function(f){
+    var h=ocrFound.map(function(f){
       return '<label class="ocrrow"><input type="checkbox" data-ocrpick="'+esc(f.n)+'" checked>'
         +'<span>'+esc(f.n)+'</span><em>'+esc(f.g)+(f.secs.length?' '+esc(f.secs.join('/')):'')+(f.fuzzy?' · 비슷한 이름':'')+'</em></label>';
     }).join('');
+    h+='<div class="sharebar" style="margin:2px 0 0">'
+      +'<button class="sbtn pri" type="button" id="ocrApply">선택 과목 개설로 체크</button>'
+      +'<button class="sbtn" type="button" id="ocrOnly">인식한 과목만 남기기</button>'
+      +'</div>';
     h+='<details class="rawbox"><summary>인식한 글자 보기</summary><pre class="rawtext">'+esc(ocrRaw)+'</pre></details>';
     el.innerHTML=h;
   }
@@ -2408,7 +2408,7 @@ details.rawbox summary::-webkit-details-marker{display:none}
   }
 
   function ocrFallback(msg){
-    ocrStatus('<span style="color:var(--amber)">'+esc(msg)+'</span> 사진을 보며 <b>직접 체크</b>하거나, 위 <b>사진 글자를 붙여넣어 체크하기</b>에 복사한 글자를 넣어 보세요.');
+    ocrStatus('<span style="color:var(--amber)">'+esc(msg)+'</span> 사진을 보며 <b>직접 체크</b>하거나, 아래 <b>사진 글자를 붙여넣어 체크하기</b>에 복사한 글자를 넣어 보세요.');
     openManual();
   }
 
