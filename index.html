@@ -2929,6 +2929,7 @@ footer{max-width:1060px;padding:0 18px}
       var k=parseInt(t.getAttribute('data-tk'),10);
       dTierSel = (dTierSel===k?0:k); dShow=20; renderLadder(); renderDepts(); return;
     }
+    if(t.hasAttribute('data-tiersel')){ dTierSel=parseInt(t.getAttribute('data-tiersel'),10)||0; dShow=20; renderDepts(); return; }
     if(t.hasAttribute('data-regsel')){ dReg=t.getAttribute('data-regsel'); dShow=20; renderDepts(); return; }
     if(t.hasAttribute('data-catsel')){ dCatSel=t.getAttribute('data-catsel'); dShow=20; renderDepts(); return; }
     if(t.hasAttribute('data-stsel')){ dStSel=t.getAttribute('data-stsel'); dShow=20; renderDepts(); return; }
