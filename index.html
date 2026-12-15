@@ -633,6 +633,27 @@ footer{max-width:1060px;padding:0 18px}
 .rt{display:grid;grid-template-columns:88px 1fr;gap:10px;padding:8px 17px;border-top:1px solid var(--rule2);font-size:11.5px;color:var(--ink2)}
 .rt:first-child{border-top:0}
 .rt time{font-family:var(--mono);font-size:10.5px;color:var(--ink3);white-space:nowrap}
+
+/* 적성 진단 */
+.qz{padding:12px 17px;border-top:1px solid var(--rule2)}
+.qz:first-child{border-top:0}
+.qq{margin:0 0 7px;font-size:12.5px;font-weight:600;line-height:1.45;display:flex;gap:7px;align-items:flex-start}
+.qq b{flex:0 0 auto;font-family:var(--mono);font-size:10px;color:var(--indigo);background:var(--indigo-soft);border-radius:6px;padding:2px 5px;margin-top:1px}
+.qa{display:flex;flex-direction:column;gap:5px}
+.qopt{text-align:left;appearance:none;border:1px solid var(--rule);background:var(--paper);color:var(--ink2);border-radius:11px;padding:9px 11px;font-size:12px;cursor:pointer;line-height:1.4;transition:background .15s,border-color .15s,color .15s}
+.qopt[aria-pressed="true"]{background:var(--indigo-soft);border-color:var(--indigo);color:var(--ink);font-weight:600}
+.qres{margin:6px 17px 16px;border:1px solid var(--rule2);border-radius:16px;padding:14px;background:linear-gradient(180deg,var(--indigo-soft),transparent 70%);box-shadow:var(--shadow-soft)}
+.qtop b{display:block;font-size:18px;letter-spacing:-.02em;margin:5px 0 3px}
+.qtop p{margin:0;font-size:11.5px;color:var(--ink2)}
+.qbadge{font-family:var(--mono);font-size:9.5px;font-weight:700;color:var(--indigo);letter-spacing:.08em}
+.qzbarswrap{display:grid;gap:5px;margin:12px 0 4px}
+.qzbar{display:grid;grid-template-columns:98px 1fr 18px;gap:8px;align-items:center;font-size:11px;color:var(--ink3)}
+.qbi{height:6px;border-radius:4px;background:var(--paper3);display:block;overflow:hidden}
+.qbi b{display:block;height:100%;border-radius:4px}
+.qzbar em{font-family:var(--mono);font-style:normal;text-align:right;font-size:10px}
+.qsec{margin-top:9px;font-size:11.5px;color:var(--ink2);line-height:1.55}
+.qsec>b{font-family:var(--mono);font-size:10px;color:var(--ink3);display:block;margin-bottom:3px}
+a.sbtn{text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
 .pc{display:grid;gap:9px;padding:4px 17px 15px}
 @media(min-width:760px){ .pc{grid-template-columns:repeat(3,1fr)} }
 .pcc{border:1px solid var(--rule2);border-radius:15px;padding:13px 14px;background:var(--paper);min-width:0}
@@ -777,6 +798,10 @@ footer{max-width:1060px;padding:0 18px}
   </section>
 
   <section id="pane-diag" class="pane" role="tabpanel" aria-label="대학 범위 진단" hidden>
+    <div class="panel">
+      <div class="phead"><h2>🧭 무료 1분 적성·흥미 진단</h2><div class="hint" id="qProg">0 / 8</div></div>
+      <div id="quizBox"></div>
+    </div>
     <div class="panel">
       <div class="phead"><h2>진단 기준</h2><div class="hint">이 기기에 저장</div></div>
       <div class="dgrid">
@@ -2448,8 +2473,78 @@ footer{max-width:1060px;padding:0 18px}
     +'</div>';
   }
 
+  /* ---- 적성·흥미 진단 ---- */
+  var QUIZ=[
+    {q:'평소 가장 재미있는 일은?',a:[['원리·이유를 파고들며 자료를 뜯어보기',{ana:2}],['숫자·도구로 직접 만들어 보기',{eng:2}],['사람들과 이야기하고 설득하기',{soc:2}]]},
+    {q:'칭찬을 가장 많이 듣는 점은?',a:[['꼼꼼한 정리·기록',{ana:2}],['글쓰기·발표·영상 만들기',{med:2}],['주변을 챙기고 도와주기',{care:2}]]},
+    {q:'문제를 만나면 먼저?',a:[['데이터로 원인 찾기',{ana:2,eng:1}],['설계를 바꾸며 해결하기',{eng:2}],['사람들과 상의해 방법 찾기',{soc:2}]]},
+    {q:'수업 중 가장 끌리는 활동은?',a:[['토론·발표·모둠 진행',{soc:1,med:2}],['그래프·공식·계산',{eng:2}],['실험·관찰 보고서',{ana:2}]]},
+    {q:'쉬는 날 하게 되는 것은?',a:[['그림·영상·음악 만들기',{art:2}],['책·다큐로 새로운 주제 찾기',{ana:2}],['봉사·사람 만나기',{care:2}]]},
+    {q:'진로에서 가장 중요한 것은?',a:[['전문성과 깊이',{ana:2}],['사람을 돕는 보람',{care:2}],['영향력과 리더십',{soc:2}]]},
+    {q:'가장 편한 과목은?',a:[['수학·물리',{eng:2}],['국어·영어',{med:2}],['생명·보건·사회',{care:1,ana:1}]]},
+    {q:'10년 뒤 내 모습은?',a:[['새로운 걸 밝히는 연구자',{ana:2}],['기술로 제품을 만드는 엔지니어',{eng:2}],['사람을 돕는 전문가',{care:2}],['기획하고 표현하는 크리에이터',{art:1,med:2}]]}
+  ];
+  var TYPES={
+    ana:{n:'탐구분석형',d:'왜 그런지 파고들어 정리하는 힘',g:'sci',cat:'s',subj:['미적분Ⅱ','기하','화학','생명과학','주제 탐구 독서'],job:'연구·대학원·데이터분석·품질관리'},
+    eng:{n:'수리공학형',d:'수와 구조로 만들어 내는 힘',g:'eng',cat:'e',subj:['미적분Ⅱ','기하','물리학','정보','인공지능 기초'],job:'공학·반도체·IT개발·설비'},
+    soc:{n:'사회리더형',d:'사람을 움직이고 판을 짜는 힘',g:'hum',cat:'h',subj:['화법과 언어','사회와 문화','정치','경제','세계사'],job:'공무원·법조·경영·정책'},
+    med:{n:'소통미디어형',d:'말과 글로 전달하는 힘',g:'hum',cat:'h',subj:['화법과 언어','문학과 영상','영어 독해와 작문','미디어 영어','사회문제 탐구'],job:'PD·기자·마케팅·콘텐츠'},
+    care:{n:'대인봉사·보건형',d:'돌보고 챙기는 힘',g:'med',cat:'m',subj:['생명과학','화학','인문과 심리','보건','사회와 문화'],job:'의료·간호·복지·상담'},
+    art:{n:'창의예술형',d:'새롭게 표현하는 힘',g:'free',cat:'a',subj:['미술 창작','미술 감상과 비평','문학과 영상','미디어 영어','창의 공학 설계'],job:'디자인·영상·공연·브랜딩'}
+  };
+  var QKEY='g5.qz.';
+  function quizAns(){ var a=[]; for(var i=0;i<QUIZ.length;i++){ var v=LS.get(QKEY+i); a.push(v===null?null:parseInt(v,10)); } return a; }
+  function quizScore(){
+    var a=quizAns(), s={ana:0,eng:0,soc:0,med:0,care:0,art:0}, done=0;
+    a.forEach(function(ci,qi){
+      if(ci===null||isNaN(ci)) return;
+      done++;
+      var opt=QUIZ[qi].a[ci]; if(!opt) return;
+      Object.keys(opt[1]).forEach(function(k){ s[k]+=opt[1][k]; });
+    });
+    var top=null,tv=-1;
+    Object.keys(s).forEach(function(k){ if(s[k]>tv){ tv=s[k]; top=k; } });
+    return {s:s,done:done,top:done>=5?top:null,tv:tv};
+  }
+  function renderQuiz(){
+    var a=quizAns(), sc=quizScore();
+    $('#qProg').textContent=sc.done+' / '+QUIZ.length;
+    var h='';
+    QUIZ.forEach(function(item,qi){
+      h+='<div class="qz"><p class="qq"><b>'+(qi+1)+'</b>'+esc(item.q)+'</p><div class="qa">'+item.a.map(function(opt,oi){
+        return '<button class="qopt" type="button" data-q="'+qi+'" data-o="'+oi+'" aria-pressed="'+(a[qi]===oi)+'">'+esc(opt[0])+'</button>';
+      }).join('')+'</div></div>';
+    }).join('');
+    if(sc.top){
+      var t=TYPES[sc.top];
+      var bands=Object.keys(TYPES).map(function(k){
+        var pct=Math.round(sc.s[k]/(sc.tv||1)*100);
+        var on=(k===sc.top);
+        return '<div class="qzbar"><span'+(on?' style="font-weight:700;color:var(--ink)"':'')+'>'+esc(TYPES[k].n)+'</span><i class="qbi"><b style="width:'+pct+'%;background:'+(on?'var(--indigo)':'var(--rule)' )+'"></b></i><em>'+sc.s[k]+'</em></div>';
+      }).join('');
+      var depts=[]; depRows().forEach(function(r){ if(depts.length<6&&r[2]===t.cat&&depTier(r)<=5) depts.push(depUni(r)+' '+depName(r)); });
+      var gname=(DG.filter(function(p){return p[0]===t.g;})[0]||['',''])[1];
+      h+='<div class="qres">'
+        +'<div class="qtop"><span class="qbadge">진단 결과</span><b>'+esc(t.n)+'</b><p>'+esc(t.d)+'</p></div>'
+        +'<div class="qzbarswrap">'+bands+'</div>'
+        +'<div class="qsec"><b>추천 계열</b> '+esc(gname)+'</div>'
+        +'<div class="qsec"><b>추천 선택과목</b><div class="dchips" style="margin-top:5px">'+t.subj.map(function(n){return '<span class="tk g" style="border-style:solid">'+esc(n)+'</span>';}).join('')+'</div></div>'
+        +'<div class="qsec"><b>어울리는 학과</b> '+(depts.length?esc(depts.join(' · ')):'자료 없음')+'</div>'
+        +'<div class="qsec"><b>선배 진로</b> '+esc(t.job)+'</div>'
+        +'<div class="sharebar" style="margin-top:10px">'
+          +'<button class="sbtn pri" type="button" id="qzApply">이 계열을 시뮬레이터에 적용</button>'
+          +'<a class="sbtn" href="https://www.career.go.kr/cnet/front/examen/inspctMain.do" target="_blank" rel="noopener">커리어넷 무료 진로심리검사</a>'
+        +'</div>'
+        +'<p class="dhint" style="margin-top:8px">※ 간이 흥미 검사입니다. 정밀 진단은 커리어넷·학교 진로상담을 함께 활용하세요.</p>'
+      +'</div>';
+    }else if(sc.done>0){
+      h+='<p class="dhint" style="padding:0 17px 14px">'+ (5-sc.done)+'문항 더 고르면 결과가 나옵니다.</p>';
+    }
+    $('#quizBox').innerHTML=h;
+  }
+
   function renderDiagAll(){
-    var steps=[renderDiagBase,renderMock,renderVs,renderUgrpSummary,renderLadder,renderWarns,renderHyb,renderSchoolTip,renderDepts];
+    var steps=[renderQuiz,renderDiagBase,renderMock,renderVs,renderUgrpSummary,renderLadder,renderWarns,renderHyb,renderSchoolTip,renderDepts];
     for(var i=0;i<steps.length;i++){
       try{ steps[i](); }catch(e){ if(window.console&&console.warn) console.warn('diag step',i,e); }
     }
@@ -2907,6 +3002,22 @@ footer{max-width:1060px;padding:0 18px}
   });
 
   /* ---- 진단·비교 탭 이벤트 ---- */
+  $('#quizBox').addEventListener('click',function(e){
+    var b=e.target.closest?e.target.closest('[data-q]'):null;
+    if(b){
+      LS.set(QKEY+b.getAttribute('data-q'), b.getAttribute('data-o'));
+      renderQuiz();
+      return;
+    }
+    var ap=e.target.closest?e.target.closest('#qzApply'):null;
+    if(ap){
+      var sc=quizScore(); if(!sc.top) return;
+      diagG=TYPES[sc.top].g; dSet(K_DGRP,diagG);
+      renderDiagBase(); renderUgrpSummary(); renderWarns(); renderDepts(); renderPlan();
+      toast('희망 계열을 '+((DG.filter(function(p){return p[0]===diagG;})[0]||['',''])[1])+'으로 바꿨습니다.');
+    }
+  });
+
   $('#dAvg').addEventListener('input',function(){ dSet(K_DAVG,(this.value||'').trim()); renderDiagBase(); renderVs(); renderLadder(); renderDepts(); });
 
   $('#mkGrid').addEventListener('change',function(e){
