@@ -2514,7 +2514,7 @@ a.sbtn{text-decoration:none;display:inline-flex;align-items:center;justify-conte
       h+='<div class="qz"><p class="qq"><b>'+(qi+1)+'</b>'+esc(item.q)+'</p><div class="qa">'+item.a.map(function(opt,oi){
         return '<button class="qopt" type="button" data-q="'+qi+'" data-o="'+oi+'" aria-pressed="'+(a[qi]===oi)+'">'+esc(opt[0])+'</button>';
       }).join('')+'</div></div>';
-    }).join('');
+    });
     if(sc.top){
       var t=TYPES[sc.top];
       var bands=Object.keys(TYPES).map(function(k){
