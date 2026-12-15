@@ -820,7 +820,7 @@ footer{max-width:1060px;padding:0 18px}
     <div class="panel">
       <div class="phead"><h2>5등급제 내신 라인</h2><div class="hint">추정 · 첫 적용 세대</div></div>
       <div class="ladder" id="ladder"></div>
-      <p class="disc" style="padding:0 15px 13px">※ 2028학년도 첫 적용 세대라 실제 입결이 없습니다. 경기진학지도협의회·부산광역시교육청의 5등급제 성적 분포(평균 1.50→상위 6~7%, 2.00→17~18%)와 2028 예상 배치표(공개된 추정치)를 참고해 구간을 잡았고, 표의 범위는 대학 안에서도 학과별로 갈리는 폭입니다. 전형·학년도·모집단위에 따라 크게 달라지므로 진학 선생님과 모집요강에서 확인하세요.</p>
+      <p class="disc" style="padding:0 15px 13px">※ 2028학년도 첫 적용 세대라 실제 입결이 없습니다. 경기진학지도협의회·부산광역시교육청의 5등급제 성적 분포(평균 1.50→상위 6~7%, 2.00→17~18%)와 2028 예상 배치표(공개된 추정치)를 참고해 구간을 잡았고, 표의 범위는 대학 안에서도 학과별로 갈리는 폭입니다. 전형·학년도·모집단위에 따라 크게 달라지므로 진학 선생님과 모집요강에서 확인하세요.<br><b>선배들 입결</b> — 우리 학교 졸업생 진학 통계는 <a href="https://www.schoolinfo.go.kr" target="_blank" rel="noopener" style="color:var(--indigo)">학교알리미</a>, 대학별 전년도 수시·정시 결과는 <a href="https://www.adiga.kr" target="_blank" rel="noopener" style="color:var(--indigo)">어디가 입시결과</a>에서 바로 볼 수 있습니다.</p>
     </div>
 
     <div class="panel">
@@ -955,7 +955,8 @@ footer{max-width:1060px;padding:0 18px}
     <div class="panel">
       <div class="phead"><h2>공식 포털 · 최신 뉴스</h2><div class="hint">바로 가기</div></div>
       <div class="hub">
-        <a class="hubcard" href="https://www.adiga.kr" target="_blank" rel="noopener"><span class="hi">🎓</span><b>대입정보포털 어디가</b><em>대교협 · 전형계획·입결·권장과목</em></a>
+        <a class="hubcard" href="https://www.adiga.kr" target="_blank" rel="noopener"><span class="hi">🎓</span><b>대입정보포털 어디가</b><em>대교협 · 전형계획·전년도 입시결과</em></a>
+        <a class="hubcard" href="https://www.schoolinfo.go.kr" target="_blank" rel="noopener"><span class="hi">🏫</span><b>학교알리미</b><em>우리 학교 졸업생 진학 통계</em></a>
         <a class="hubcard" href="https://www.hscredit.kr" target="_blank" rel="noopener"><span class="hi">📚</span><b>고교학점제 포털</b><em>교육부 · 교육과정·과목 안내</em></a>
         <a class="hubcard" href="https://www.academyinfo.go.kr" target="_blank" rel="noopener"><span class="hi">🏫</span><b>대학알리미</b><em>학과별 취업률·공시 정보</em></a>
         <a class="hubcard" href="https://www.career.go.kr" target="_blank" rel="noopener"><span class="hi">🧭</span><b>커리어넷</b><em>진로·직업 심리검사·정보</em></a>
@@ -1828,14 +1829,14 @@ footer{max-width:1060px;padding:0 18px}
 
   /* ---- 5등급제 내신 라인(수시) ---- */
   var TIERS=[
-    {k:1,n:'서울대 · 포스텍',d:'교과종합평가(정성 40% 수준) 중심',lo:1.00,hi:1.30},
-    {k:2,n:'연세대 · 고려대',d:'1단계 교과 100% → 2단계 서류 20%',lo:1.05,hi:1.28},
-    {k:3,n:'서강 · 성균 · 한양 · 이화',d:'정량 70~90% + 정성 10~30%',lo:1.12,hi:1.42},
-    {k:4,n:'중앙 · 경희 · 한국외대 · 서울시립',d:'교과 정량 중심 + 정성 20~30%',lo:1.24,hi:1.52},
-    {k:5,n:'건국 · 동국 · 홍익 · 숙명 · 국민 · 숭실 · 세종',d:'일반선택 우선 이수를 권하는 대학이 많음',lo:1.30,hi:1.85},
-    {k:6,n:'수도권 주요 · 거점국립대',d:'정량 비중 높음 · 지역인재 전형 별도',lo:1.50,hi:2.20},
-    {k:7,n:'수도권 중위 · 지방 사립 · 교육대',d:'과목 제한이 적고 내신 비중이 큼',lo:1.90,hi:3.20},
-    {k:8,n:'전문대 · 취업 특화',d:'실무·자격·주문식 교육(2~3년제)',lo:2.50,hi:5.00}
+    {k:1,n:'서울대 · 포스텍',d:'교과종합평가(정성 40% 수준) 중심',lo:1.00,hi:1.30,prev:'수시 1.0~1.4 · 정시 백분위 96~99'},
+    {k:2,n:'연세대 · 고려대',d:'1단계 교과 100% → 2단계 서류 20%',lo:1.05,hi:1.28,prev:'수시 1.3~1.8 · 정시 백분위 94~97'},
+    {k:3,n:'서강 · 성균 · 한양 · 이화',d:'정량 70~90% + 정성 10~30%',lo:1.12,hi:1.42,prev:'수시 1.5~2.2 · 정시 백분위 90~95'},
+    {k:4,n:'중앙 · 경희 · 한국외대 · 서울시립',d:'교과 정량 중심 + 정성 20~30%',lo:1.24,hi:1.52,prev:'수시 2.0~2.8 · 정시 백분위 85~92'},
+    {k:5,n:'건국 · 동국 · 홍익 · 숙명 · 국민 · 숭실 · 세종',d:'일반선택 우선 이수를 권하는 대학이 많음',lo:1.30,hi:1.85,prev:'수시 2.5~3.5 · 정시 백분위 78~88'},
+    {k:6,n:'수도권 주요 · 거점국립대',d:'정량 비중 높음 · 지역인재 전형 별도',lo:1.50,hi:2.20,prev:'수시 3.0~4.5 · 정시 백분위 70~85'},
+    {k:7,n:'수도권 중위 · 지방 사립 · 교육대',d:'과목 제한이 적고 내신 비중이 큼',lo:1.90,hi:3.20,prev:'수시 4.0~5.5 · 정시 백분위 55~75'},
+    {k:8,n:'전문대 · 취업 특화',d:'실무·자격·주문식 교육(2~3년제)',lo:2.50,hi:5.00,prev:'수시 5.0~9.0 · 정시 백분위 30~60'}
   ];
 
   /* 대학별 선호 라인·특성화·참고 취업률 (공식 서열 아님 · 입시 선호/지원 라인 기준) */
@@ -1910,6 +1911,22 @@ footer{max-width:1060px;padding:0 18px}
     var line={1:'최상위',2:'SKY',3:'서성한',4:'중경외시',5:'건동홍숙',6:'인서울·수도권',7:'지방·수도권 중위'}[tier]||'일반';
     return {line:line,tag:'',field:'',emp:'계열·전공별 차이 큼'};
   }
+  /* 캠퍼스별 실제 소재지 (시·군·구) */
+  var CAMPUS={
+    '가톨릭대':'서울 서초구','건국대':'서울 광진구','건국대(글로컬)':'충북 충주시','경희대':'서울 동대문구',
+    '고려대':'서울 성북구','광운대':'서울 노원구','국민대':'서울 성북구','덕성여대':'서울 도봉구',
+    '동국대':'서울 중구','서울과기대':'서울 노원구','서울대':'서울 관악구','서울시립대':'서울 동대문구',
+    '숭실대':'서울 동작구','중앙대':'서울 동작구','한국체대':'서울 송파구','한양대':'서울 성동구',
+    '인하대':'인천 미추홀구','경기대':'경기 수원시','단국대':'경기 용인시(죽전)','단국대(천안)':'충남 천안시',
+    '성결대':'경기 안양시','아주대':'경기 수원시','한국항공대':'경기 고양시','한양대(ERICA)':'경기 안산시(ERICA)',
+    '협성대':'경기 화성시','경성대학교':'부산 남구','동아대':'부산 사하구','부산대':'부산 금정구',
+    '경북대':'대구 북구','영남대':'경북 경산시','POSTECH':'경북 포항시','진주교육대':'경남 진주시',
+    '국립한밭대':'대전 유성구','대전가톨릭대':'대전 유성구','충남대':'대전 유성구',
+    '강원대(춘천)':'강원 춘천시','강원대(삼척·도계)':'강원 삼척·동해시','한라대':'강원 원주시',
+    '충북대':'충북 청주시','한국기술교육대':'충남 천안시','광주교육대':'광주 북구',
+    '전남대(광주)':'광주 북구','조선대':'광주 동구','원광대':'전북 익산시','전북대':'전북 전주시',
+    '전주대':'전북 전주시','전남대(여수)':'전남 여수시'
+  };
   /* ---- 정시(모의고사) 라인 ---- */
   var JT=[
     {k:1,n:'서울대 · 의치한',lo:1.0,hi:1.4},
@@ -2256,7 +2273,8 @@ footer{max-width:1060px;padding:0 18px}
       return '<button class="lt'+(dTierSel===t.k?' on':'')+'" type="button" data-tk="'+t.k+'" aria-pressed="'+(dTierSel===t.k)+'">'
         +'<span class="lb">'+t.k+'</span>'
         +'<span class="ln">'+esc(t.n)+'<em>'+esc(t.d)+'</em>'
-          +'<em style="color:var(--indigo)">'+(cu?('대교협 자료 '+cu+'개 대학 · '+c.n+'개 모집단위'):'이 구간은 대교협 자료에 대학이 없습니다')+'</em></span>'
+          +'<em style="color:var(--indigo)">'+(cu?('대교협 자료 '+cu+'개 대학 · '+c.n+'개 모집단위'):'이 구간은 대교협 자료에 대학이 없습니다')+'</em>'
+          +'<em style="color:var(--ink3)">전년(9등급제) 참고: '+esc(t.prev||'')+'</em></span>'
         +'<span class="lv">'+t.lo.toFixed(2)+'~'+t.hi.toFixed(2)+'<br><span class="st '+st+'">'+STTXT[st]+'</span></span>'
       +'</button>';
     }).join('');
@@ -2340,10 +2358,10 @@ footer{max-width:1060px;padding:0 18px}
       +(u.tag?'<p>'+esc(u.tag)+'</p>':'<p>—</p>')
       +(u.field?'<p>특히 잘하는 분야: '+esc(u.field)+'</p>':'')
       +'<p>참고 취업률: '+esc(u.emp)+' · <a href="https://www.academyinfo.go.kr" target="_blank" rel="noopener" style="color:var(--indigo)">대학알리미 공시 확인</a></p>'
-      +'<p>소재지: <b style="font-family:var(--mono);font-size:10.5px;background:var(--paper3);border-radius:5px;padding:2px 6px;color:var(--ink2)">'+esc(reg)+'</b>'
+      +'<p>소재지: <b style="font-family:var(--mono);font-size:10.5px;background:var(--paper3);border-radius:5px;padding:2px 6px;color:var(--ink2)">'+esc(CAMPUS[nm]||(reg+' (시·도)'))+'</b>'
         +' <a href="https://map.naver.com/p/search/'+enc(nm)+'" target="_blank" rel="noopener" style="color:var(--indigo)">네이버 지도</a>'
         +' · <a href="https://map.kakao.com/?q='+enc(nm)+'" target="_blank" rel="noopener" style="color:var(--indigo)">카카오맵</a>'
-        +' <span style="color:var(--ink3);font-size:10px">(시·도 기준 · 캠퍼스별로 다름)</span></p></div>';
+        +' <span style="color:var(--ink3);font-size:10px">(캠퍼스 기준 · 분교는 별도 표기)</span></p></div>';
   }
   function renderDepts(){
     var f=filteredDepts(), list=f.list;
