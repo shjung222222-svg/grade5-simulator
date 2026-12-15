@@ -906,6 +906,12 @@ details.rawbox summary::-webkit-details-marker{display:none}
           <button class="sbtn" type="button" id="ocrManual">사진 보면서 직접 체크</button>
         </div>
         <div class="ocrstat" id="ocrStat">사진을 올리면 준비됩니다.</div>
+        <details class="rawbox" id="pasteBox">
+          <summary>사진 글자를 붙여넣어 체크하기</summary>
+          <p class="pnote" style="padding:6px 0 8px">갤럭시 사진의 ‘텍스트 추출’, 아이폰의 ‘텍스트 복사’로 표의 글자를 복사해 붙여넣으면 같은 방식으로 과목을 찾습니다. 앱 화면처럼 자동 인식이 막히는 곳에서 쓰세요.</p>
+          <textarea id="pasteText" rows="6" placeholder="예) 국어  독서 토론과 글쓰기&#10;수학  인공지능 수학" aria-label="학업설계서 글자 붙여넣기" style="width:100%;appearance:none;border:1px solid var(--rule);background:var(--paper2);border-radius:9px;padding:9px 10px;font-size:13px;color:var(--ink);font-family:inherit;line-height:1.5"></textarea>
+          <div class="sharebar" style="margin:8px 0 0"><button class="sbtn" type="button" id="pasteRun">붙여넣은 글자로 과목 찾기</button></div>
+        </details>
         <div class="ocrres" id="ocrRes"></div>
         <div id="manualBox"></div>
       </div>
@@ -2402,7 +2408,7 @@ details.rawbox summary::-webkit-details-marker{display:none}
   }
 
   function ocrFallback(msg){
-    ocrStatus('<span style="color:var(--amber)">'+esc(msg)+'</span> 앱 안이나 오프라인에서는 자동 인식이 막힐 수 있습니다. <b>사진 보면서 직접 체크</b>로 같은 일을 할 수 있습니다.');
+    ocrStatus('<span style="color:var(--amber)">'+esc(msg)+'</span> 사진을 보며 <b>직접 체크</b>하거나, 위 <b>사진 글자를 붙여넣어 체크하기</b>에 복사한 글자를 넣어 보세요.');
     openManual();
   }
 
@@ -3972,6 +3978,20 @@ details.rawbox summary::-webkit-details-marker{display:none}
   });
   $('#ocrRun').addEventListener('click',function(){ ocrBegin(); });
   $('#ocrManual').addEventListener('click',function(){ openManual(); toast('사진을 보며 찾은 과목을 눌러 체크하세요.'); });
+  $('#pasteRun').addEventListener('click',function(){
+    var ta=$('#pasteText');
+    var txt=ta?ta.value:'';
+    if(!txt.replace(/\s/g,'')){ toast('붙여넣은 글자가 없습니다.'); return; }
+    ocrRaw=txt;
+    var lines=txt.split('\n').map(function(s){ return s.trim(); }).filter(function(s){ return s.length>1; });
+    ocrFound=ocrMatch(lines);
+    renderOcrRes();
+    ocrStatus(ocrFound.length
+      ? '<b>'+ocrFound.length+'개</b> 과목을 찾았습니다. 실제로 열리는 과목만 체크하고 아래 버튼을 눌러 주세요.'
+      : '아는 과목 이름을 찾지 못했습니다.');
+    if(!ocrFound.length) openManual();
+  });
+
   $('#ocrRes').addEventListener('click',function(e){
     var b=e.target.closest?e.target.closest('button'):null;
     if(!b) return;
