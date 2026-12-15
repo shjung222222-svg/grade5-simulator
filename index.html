@@ -843,6 +843,7 @@ footer{max-width:1060px;padding:0 18px}
       <p class="pnote">2028학년도 권역별 대학별 권장과목 자료집(대교협)의 47개 대학 1,358개 모집단위와 내 이수 과목을 대조합니다. <b>핵심</b>은 필수 이수를 권장하는 과목, <b>권장</b>은 가급적 이수를 권장하는 과목이고, 둘 다 필수 이수 조건은 아닙니다.</p>
       <div class="dfilters">
         <div class="dfr" id="dTier"></div>
+        <div class="dfr" id="dReg"></div>
         <div class="dfr" id="dCat"></div>
         <div class="dfr" id="dSt"></div>
         <input class="dsearch" id="dQ" type="search" placeholder="대학·학과 검색 (예: 경영, 컴퓨터, 자유전공)" aria-label="대학·학과 검색">
@@ -1950,6 +1951,8 @@ footer{max-width:1060px;padding:0 18px}
 
   var diagSchool=dGet(K_DSCH,''), diagG=dGet(K_DGRP,'hum'), diagUgrp=dGet(K_DUG,'');
   var dTierSel=0, dCatSel='all', dStSel='all', dQuery='', dShow=20, dOpen={};
+  var REGS=['전체','수도권','충청권','호남권','영남권','강원·제주권'];
+  var dReg='all';
 
   function dAvgVal(){
     var raw=LS.get(K_DAVG), v=(raw===null||raw==='')?NaN:parseFloat(raw);
@@ -2245,6 +2248,7 @@ footer{max-width:1060px;padding:0 18px}
     var out=[];
     depRows().forEach(function(r){
       if(depTier(r)!==tier) return;
+      if(dReg!=='all'&&((DEP.u[r[0]]||[])[4]||'')!==dReg) return;
       if(cat&&r[2]!==cat) return;
       var uni=depUni(r), nm=depName(r);
       if(q&&uni.indexOf(q)<0&&nm.indexOf(q)<0) return;
@@ -2259,8 +2263,11 @@ footer{max-width:1060px;padding:0 18px}
     $('#dCount').textContent=list.length+'개 모집단위 · '+f.tier+'구간';
     $('#dTier').innerHTML=[[0,'내 라인'],'1','2','3','4','5','6','7'].map(function(v){
       var k=parseInt(v,10)||0;
-      var lab=k?(k+'구간'):v;
+      var lab=k?(k+'구간'):'내 라인';
       return '<button class="dchip" type="button" data-tiersel="'+k+'" aria-pressed="'+(dTierSel===k)+'">'+esc(lab)+'</button>';
+    }).join('');
+    $('#dReg').innerHTML=REGS.map(function(v){
+      return '<button class="dchip" type="button" data-regsel="'+esc(v)+'" aria-pressed="'+(dReg===v)+'">'+esc(v)+'</button>';
     }).join('');
     $('#dCat').innerHTML=[['all','계열 전체']].concat(DG.map(function(p){return [p[0],p[1]];})).map(function(p){
       return '<button class="dchip" type="button" data-catsel="'+p[0]+'" aria-pressed="'+(dCatSel===p[0])+'">'+esc(p[1])+'</button>';
@@ -2278,7 +2285,8 @@ footer{max-width:1060px;padding:0 18px}
     var html='';
     show.forEach(function(x,i){
       var b=STBADGE[x.e.st];
-      var miss=(x.e.cm.length?('핵심 누락: '+x.e.cm.join(', ')):(x.e.rm.length?('권장 보완: '+x.e.rm.slice(0,3).join(', ')+(x.e.rm.length>3?' 외':'')):'핵심·권장 모두 충족'));
+      var miss=(x.e.st==='free')?'이 모집단위는 과목을 지정하지 않았습니다'
+        :(x.e.cm.length?('핵심 누락: '+x.e.cm.join(', ')):(x.e.rm.length?('권장 보완: '+x.e.rm.slice(0,3).join(', ')+(x.e.rm.length>3?' 외':'')):'핵심·권장 모두 충족'));
       html+='<button class="drow" type="button" data-dep="'+list.indexOf(x)+'" aria-expanded="'+(!!dOpen[x.uni+'|'+x.nm])+'">'
         +'<span class="dn"><b>'+esc(x.uni)+'</b><span>'+esc(x.nm)+'</span><em>'+esc(miss)+'</em></span>'
         +'<span class="st '+x.e.st+'">'+b[0]+' '+b[1]+'</span>'
@@ -2439,7 +2447,8 @@ footer{max-width:1060px;padding:0 18px}
   ];
 
   /* ---- 동네 학원·공부 장소 ---- */
-  var K_LOC='g5.nb.loc', K_SUBJ='g5.nb.subj', K_PLACE='g5.nb.place';
+  var K_LOC='g5.nb.loc', K_SUBJ='g5.nb.subj', K_PLACE='g5.nb.place', K_SD='g5.nb.sd';
+  var SIDO=['광주','서울','부산','대구','대전','인천','울산','세종','경기','강원','충북','충남','전북','전남','경북','경남','제주'];
   var QUICK_LOC=['광주 남구 봉선동','광주 북구 용봉동','서울 강남구 대치동','서울 양천구 목동','대전 서구 둔산동','부산 해운대구 우동'];
   var LOC_SUBJ=['국어','수학','영어','탐구'];
   var PLACES=[
@@ -2453,7 +2462,8 @@ footer{max-width:1060px;padding:0 18px}
 
   function enc(s){ return encodeURIComponent(s||''); }
   function locState(){
-    return {loc:(LS.get(K_LOC)||'').trim(), subj:LS.get(K_SUBJ)||'수학', place:LS.get(K_PLACE)||'공공도서관'};
+    var sd=(LS.get(K_SD)||'').trim(), dong=(LS.get(K_LOC)||'').trim();
+    return {sd:sd, dong:dong, loc:(sd+' '+dong).trim(), subj:LS.get(K_SUBJ)||'수학', place:LS.get(K_PLACE)||'공공도서관'};
   }
   function mapBtns(q){
     if(!q) return '<span style="font-size:11px;color:var(--ink3)">동네를 먼저 넣어 주세요.</span>';
@@ -2475,8 +2485,13 @@ footer{max-width:1060px;padding:0 18px}
   function renderLoc(){
     var st=locState();
     $('#locBox').innerHTML='<div class="dgrid">'
-      +'<label class="dl"><span>동네 (동·읍·면)</span>'
-        +'<input class="dsearch" id="locQ" type="search" value="'+esc(st.loc)+'" placeholder="예: 광주 남구 봉선동" aria-label="동네">'
+      +'<div class="dl"><span>시·도</span><div class="dchips">'+SIDO.map(function(x){
+          return '<button class="dchip" type="button" data-sd="'+esc(x)+'" aria-pressed="'+(st.sd===x)+'">'+esc(x)+'</button>';
+        }).join('')+'</div>'
+        +'<p class="dhint">시·도를 고르고 아래에 구·동을 넣으세요.</p>'
+      +'</div>'
+      +'<label class="dl"><span>구·동</span>'
+        +'<input class="dsearch" id="locQ" type="search" value="'+esc(st.dong)+'" placeholder="예: 남구 봉선동" aria-label="구·동">'
         +'<div class="dchips" style="margin-top:6px">'+QUICK_LOC.map(function(x){
           return '<button class="dchip" type="button" data-loc="'+esc(x)+'">'+esc(x)+'</button>';
         }).join('')+'</div>'
@@ -2791,7 +2806,7 @@ footer{max-width:1060px;padding:0 18px}
   $('#dMore').addEventListener('click',function(){ dShow+=30; renderDepts(); });
 
   document.addEventListener('click',function(e){
-    var t=e.target.closest?e.target.closest('[data-sch],[data-dg],[data-ug],[data-tk],[data-tiersel],[data-catsel],[data-stsel],[data-dep]'):null;
+    var t=e.target.closest?e.target.closest('[data-sch],[data-dg],[data-ug],[data-tk],[data-tiersel],[data-regsel],[data-catsel],[data-stsel],[data-dep]'):null;
     if(!t) return;
     if(t.hasAttribute('data-sch')){ diagSchool=t.getAttribute('data-sch'); dSet(K_DSCH,diagSchool); renderDiagBase(); renderSchoolTip(); return; }
     if(t.hasAttribute('data-dg')){ diagG=t.getAttribute('data-dg'); dSet(K_DGRP,diagG); renderDiagBase(); renderUgrpSummary(); renderWarns(); renderDepts(); renderCmp(); renderPlan(); return; }
@@ -2800,7 +2815,7 @@ footer{max-width:1060px;padding:0 18px}
       var k=parseInt(t.getAttribute('data-tk'),10);
       dTierSel = (dTierSel===k?0:k); dShow=20; renderLadder(); renderDepts(); return;
     }
-    if(t.hasAttribute('data-tiersel')){ dTierSel=parseInt(t.getAttribute('data-tiersel'),10)||0; dShow=20; renderDepts(); return; }
+    if(t.hasAttribute('data-regsel')){ dReg=t.getAttribute('data-regsel'); dShow=20; renderDepts(); return; }
     if(t.hasAttribute('data-catsel')){ dCatSel=t.getAttribute('data-catsel'); dShow=20; renderDepts(); return; }
     if(t.hasAttribute('data-stsel')){ dStSel=t.getAttribute('data-stsel'); dShow=20; renderDepts(); return; }
     if(t.hasAttribute('data-dep')){
@@ -2854,12 +2869,21 @@ footer{max-width:1060px;padding:0 18px}
     updateLocLinks();
   });
   $('#locBox').addEventListener('click',function(e){
-    var t=e.target.closest?e.target.closest('[data-loc],[data-lsubj],[data-place],#geoBtn'):null;
+    var t=e.target.closest?e.target.closest('[data-loc],[data-sd],[data-lsubj],[data-place],#geoBtn'):null;
     if(!t) return;
+    if(t.hasAttribute('data-sd')){
+      LS.set(K_SD,t.getAttribute('data-sd'));
+      var sb=$$('#locBox [data-sd]');
+      sb.forEach(function(b){ b.setAttribute('aria-pressed',(b===t)+''); });
+      updateLocLinks(); return;
+    }
     if(t.hasAttribute('data-loc')){
       var v=t.getAttribute('data-loc');
-      LS.set(K_LOC,v);
-      var inp=$('#locQ'); if(inp) inp.value=v;
+      var parts=v.split(' ');
+      LS.set(K_SD,parts[0]||'');
+      LS.set(K_LOC,parts.slice(1).join(' '));
+      var inp=$('#locQ'); if(inp) inp.value=parts.slice(1).join(' ');
+      $$('#locBox [data-sd]').forEach(function(b){ b.setAttribute('aria-pressed',(b.getAttribute('data-sd')===(parts[0]||''))+''); });
       updateLocLinks(); return;
     }
     if(t.hasAttribute('data-lsubj')){
