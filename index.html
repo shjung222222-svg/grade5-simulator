@@ -659,6 +659,66 @@ a.sbtn{text-decoration:none;display:inline-flex;align-items:center;justify-conte
 .pcc{border:1px solid var(--rule2);border-radius:15px;padding:13px 14px;background:var(--paper);min-width:0}
 .pcc b{font-size:12.5px;color:var(--indigo);display:block;margin-bottom:4px}
 .pcc p{margin:0;font-size:11.5px;color:var(--ink2);line-height:1.55}
+
+/* ---------- 목표 직업·학과 역설계 / 우리 학교 교육과정 ---------- */
+.revhead{display:flex;align-items:baseline;gap:9px;flex-wrap:wrap;padding:4px 15px 2px}
+.revhead b{font-size:16px;font-family:'Hahmlet','Pretendard Variable',Pretendard,serif}
+.revhead em{font-style:normal;font-size:11px;color:var(--ink3);line-height:1.4}
+.revsec{padding:6px 15px 4px}
+.revsec h3{font-size:11px;color:var(--ink3);font-family:var(--mono);font-weight:700;letter-spacing:.05em;margin:4px 0 6px;text-transform:uppercase}
+.revsec .tk{border:1px solid var(--rule);padding:4px 8px;font-size:11.5px;line-height:1.5}
+.revsec .tk.off{opacity:.5;text-decoration:line-through}
+.revsec .tk em{font-style:normal;font-family:var(--mono);font-size:9px;opacity:.65;margin-left:3px}
+.rkw{display:grid;gap:5px;margin:0;padding:0 15px 8px;list-style:none;font-size:12px;color:var(--ink2);line-height:1.5}
+.rkw li{position:relative;padding-left:12px}
+.rkw li::before{content:'·';position:absolute;left:2px;color:var(--indigo);font-weight:700}
+.revask{display:flex;gap:7px;flex-wrap:wrap;align-items:center;padding:2px 15px 12px;font-size:11.5px;color:var(--amber)}
+.schsum{display:flex;flex-wrap:wrap;gap:5px;padding:0 15px 10px}
+.schsum span{font-family:var(--mono);font-size:10px;color:var(--ink2);background:var(--paper3);border-radius:999px;padding:3px 8px}
+.schtools{display:flex;flex-wrap:wrap;gap:6px;padding:0 15px 12px}
+.fchip{appearance:none;border:1px solid var(--rule);background:var(--paper2);color:var(--ink2);border-radius:999px;padding:7px 11px;font-size:12px;font-weight:600;cursor:pointer;transition:.12s}
+.fchip[aria-pressed="true"]{background:var(--indigo-soft);border-color:var(--indigo);color:var(--indigo)}
+.fchip:active{transform:scale(.98)}
+.addform{display:grid;gap:9px;background:var(--paper);border:1px solid var(--rule);border-radius:12px;padding:12px;margin:0 0 11px}
+.addform .fr{display:grid;gap:5px}
+.addform .fr>span{font-size:11px;color:var(--ink3);font-weight:600}
+.addform input[type=text]{appearance:none;border:1px solid var(--rule);background:var(--paper2);border-radius:9px;padding:9px 10px;font-size:15px;color:var(--ink);width:100%}
+.clist{display:grid;gap:6px}
+.crow{display:flex;align-items:center;gap:8px;border:1px solid var(--rule2);border-radius:10px;padding:8px 10px;font-size:12.5px;background:var(--paper)}
+.crow em{font-style:normal;font-family:var(--mono);font-size:10px;color:var(--ink3)}
+.crow .cdel{margin-left:auto;appearance:none;border:1px solid var(--rule);background:var(--paper2);color:var(--g5);border-radius:8px;padding:4px 9px;font-size:11px;cursor:pointer;white-space:nowrap}
+.chip[data-off="1"]{border-style:dashed;opacity:.72}
+.mwrap{border-top:1px solid var(--rule2)}
+.mwrap summary{list-style:none;cursor:pointer;padding:12px 15px;font-size:12.5px;font-weight:700;display:flex;justify-content:space-between;gap:8px;color:var(--ink2)}
+.mwrap summary::-webkit-details-marker{display:none}
+.mwrap summary::after{content:'▾';color:var(--ink3);font-size:11px}
+.mwrap[open] summary::after{content:'▴'}
+.mwrap summary .mcnt{font-family:var(--mono);font-size:10.5px;font-weight:400;color:var(--ink3);margin-left:auto}
+.mbox{padding:0 15px 14px;max-height:48vh;overflow:auto}
+.mbar{display:flex;gap:6px;flex-wrap:wrap;padding:0 0 10px}
+.mgrp{display:flex;gap:7px;align-items:flex-start;padding:4px 0}
+.mlab{flex:0 0 32px;font-family:var(--mono);font-size:10px;color:var(--ink3);padding-top:8px}
+.mchips{display:flex;flex-wrap:wrap;gap:4px;min-width:0;flex:1}
+.mchip{appearance:none;border:1px solid var(--rule);background:var(--paper2);color:var(--ink2);border-radius:999px;padding:5px 9px;font-size:11.5px;cursor:pointer;white-space:nowrap;transition:.12s}
+.mchip[data-st="on"]{background:var(--emerald-soft);border-color:transparent;color:var(--emerald);font-weight:700}
+.mchip[data-st="on"]::before{content:'✓ '}
+.mchip[data-st="off"]{background:var(--paper3);border-color:transparent;color:var(--ink3);text-decoration:line-through}
+.mleg{display:flex;gap:12px;flex-wrap:wrap;font-size:10.5px;color:var(--ink3);padding:2px 0 8px}
+.ocrbox{padding:0 15px 14px;display:grid;gap:10px}
+.ocrbox input[type=file]{display:block;width:100%;font-size:11.5px;color:var(--ink2);background:var(--paper);border:1px dashed var(--rule);border-radius:11px;padding:11px}
+.ocrprev{border:1px solid var(--rule2);border-radius:11px;overflow:hidden;background:var(--paper3);display:flex;justify-content:center;align-items:center;padding:6px}
+.ocrprev img{display:block;max-width:100%;max-height:250px;width:auto;height:auto;border-radius:7px}
+.ocrstat{font-size:11.5px;color:var(--ink2);line-height:1.55;min-height:16px}
+.ocrstat b{color:var(--indigo)}
+.ocrres{display:grid;gap:6px}
+.ocrrow{display:flex;align-items:center;gap:9px;border:1px solid var(--rule2);border-radius:9px;padding:7px 10px;font-size:12.5px;background:var(--paper)}
+.ocrrow input{width:18px;height:18px;accent-color:var(--indigo);margin:0;flex:0 0 auto}
+.ocrrow em{font-style:normal;margin-left:auto;font-family:var(--mono);font-size:10px;color:var(--ink3);white-space:nowrap}
+.rawtext{font-family:var(--mono);font-size:10.5px;white-space:pre-wrap;color:var(--ink3);max-height:170px;overflow:auto;background:var(--paper3);border-radius:9px;padding:9px;margin:0}
+details.rawbox summary{cursor:pointer;font-size:11px;color:var(--ink3);padding:2px 0}
+details.rawbox summary::-webkit-details-marker{display:none}
+.slnote{font-size:11.5px;color:var(--amber);background:var(--amber-soft);border-radius:10px;padding:9px 11px;line-height:1.5}
+@media(max-width:430px){ .mbox{max-height:none} }
 </style>
 </head>
 <body>
@@ -780,10 +840,75 @@ a.sbtn{text-decoration:none;display:inline-flex;align-items:center;justify-conte
 
   <section id="pane-pick" class="pane" role="tabpanel" aria-label="고2·고3 선택과목 조합기" hidden>
     <div class="panel">
+      <div class="phead"><h2>🎯 목표 직업·학과 → 들을 과목 역설계</h2><div class="hint">거꾸로 찾기</div></div>
+      <p class="pnote">희망 직업이나 학과군을 고르면 고2·고3 때 먼저 들으면 좋은 선택과목과 세특·탐구 키워드를 알려 줍니다. 추천 과목은 아래 조합기에 한 번에 채울 수 있습니다.</p>
+      <div class="dl" style="padding:0 15px 9px"><span>직업</span><div class="dchips" id="jobChips"></div></div>
+      <div class="dl" style="padding:0 15px 13px"><span>학과군</span><div class="dchips" id="majorChips"></div></div>
+      <div id="revBox"></div>
+    </div>
+
+    <div class="panel">
       <div class="phead"><h2>계열별 권장과목 진단</h2><div class="hint">2028 대입 기준</div></div>
       <p class="pnote" style="padding-top:0;padding-bottom:10px">희망 계열을 고르면 지금 고른 과목에서 <b>충족된 권장과목</b>과 <b>보완할 과목</b>을 표시합니다. 아래 학기별 과목을 바꾸면 바로 갱신됩니다. 권장과목은 필수 이수 조건이 아니고 대학·모집단위별로 다릅니다.</p>
       <div class="gcards" id="gcards"></div>
       <div class="gdetail" id="gdetail"></div>
+    </div>
+
+    <div class="panel">
+      <div class="phead"><h2>🏫 우리 학교 개설과목 맞추기</h2><div class="hint" id="schCnt">—</div></div>
+      <p class="pnote">학교마다 열리는 선택과목이 다릅니다. 표준 목록에 없는 과목은 직접 추가하고, 우리 학교에 열리지 않는 과목은 <b>미개설</b>로 표시해 두면 실제로 고를 수 있는 과목만 남습니다.</p>
+      <div class="schsum" id="schSum"></div>
+      <div class="schtools" id="schFilters"></div>
+      <div style="padding:0 15px 13px">
+        <button class="addbtn" type="button" id="addSubjBtn">+ 우리 학교 과목 직접 추가</button>
+        <div class="addform" id="addSubjForm" hidden>
+          <div class="fr"><span>과목명</span><input type="text" id="csName" placeholder="예: 데이터 과학, 미디어 리터러시" aria-label="우리 학교 과목 이름" autocomplete="off"></div>
+          <div class="fr"><span>구분</span><div class="dchips" id="csKind"></div></div>
+          <div class="fr"><span>교과군</span><div class="dchips" id="csGroup"></div></div>
+          <div class="sharebar" style="margin:0">
+            <button class="sbtn pri" type="button" id="csAdd">추가</button>
+            <button class="sbtn" type="button" id="csCancel">닫기</button>
+          </div>
+          <p class="pnote" style="padding:0;font-size:10.5px">추가한 과목은 모든 학기의 해당 교과군에 나타나고, 조합·요약·계열 진단에도 함께 반영됩니다.</p>
+        </div>
+        <div class="clist" id="customList"></div>
+      </div>
+      <details class="mwrap" id="markWrap">
+        <summary><span>과목별 개설 체크</span><span class="mcnt" id="markCnt"></span></summary>
+        <div class="mbox">
+          <div class="mbar">
+            <button class="fchip" type="button" data-markall="on">모두 개설</button>
+            <button class="fchip" type="button" data-markall="off">모두 미개설</button>
+            <button class="fchip" type="button" data-markall="none">표시 지우기</button>
+          </div>
+          <div class="mleg"><span>한 번 누르면 ✓개설 · 두 번 누르면 미개설 · 세 번이면 표시 없음</span></div>
+          <div id="markBox"></div>
+        </div>
+      </details>
+      <div style="padding:14px 15px 6px">
+        <h3 style="font-size:12.5px;margin:0 0 6px">우리 학교 교육과정표 먼저 보기</h3>
+        <div class="hub" style="padding-top:2px">
+          <a class="hubcard" href="https://www.schoolinfo.go.kr" target="_blank" rel="noopener"><span class="hi">🏫</span><b>학교알리미</b><em>교육과정 편성·운영(2-가) 공시 · 매년 4월</em></a>
+          <a class="hubcard" href="https://www.hscredit.kr" target="_blank" rel="noopener"><span class="hi">📚</span><b>고교학점제 포털</b><em>과목 안내·교육과정 편성 자료</em></a>
+        </div>
+      </div>
+      <p class="disc" style="padding:0 15px 14px">학교알리미에서 우리 학교를 검색하면 <b>‘학교교육과정 편성·운영 및 평가에 관한 사항’</b>에 그해 개설 과목과 학점이 올라옵니다. 이 표를 사진으로 찍어 두면 아래 스캔 도우미로 바로 옮길 수 있습니다. 중학생은 우리 지역 고등학교의 편성표를 미리 비교해 보세요.</p>
+    </div>
+
+    <div class="panel">
+      <div class="phead"><h2>📷 학업설계서·교육과정표 사진으로 자동 체크</h2><div class="hint">OCR</div></div>
+      <p class="pnote">학교에서 나눠 준 선택과목 안내표(학업설계서)를 찍거나 캡처해 올리면 과목 이름을 읽어 우리 학교 개설과목으로 체크합니다. 사진은 이 기기 안에서만 처리되고 어디로도 전송되지 않습니다.</p>
+      <div class="ocrbox">
+        <input type="file" id="ocrFile" accept="image/*" aria-label="학업설계서 사진 선택">
+        <div class="ocrprev" id="ocrPrev" hidden><img id="ocrImg" alt="올린 학업설계서 사진"></div>
+        <div class="sharebar" style="margin:0">
+          <button class="sbtn pri" type="button" id="ocrRun">사진에서 과목 읽기</button>
+          <button class="sbtn" type="button" id="ocrManual">사진 보면서 직접 체크</button>
+        </div>
+        <div class="ocrstat" id="ocrStat">사진을 올리면 준비됩니다.</div>
+        <div class="ocrres" id="ocrRes"></div>
+        <div id="manualBox"></div>
+      </div>
     </div>
 
     <div class="bandwrap">
@@ -1012,7 +1137,7 @@ a.sbtn{text-decoration:none;display:inline-flex;align-items:center;justify-conte
     <b>권장과목 진단 기준</b> — 2028학년도 대입 「모집단위별 반영과목 및 대학별 권장과목 자료집」(2025.9.30 대입정보포털 '어디가' 탑재분)과 서울대·연세대·국민대 등 대학별 발표를 참고해, 계열마다 여러 대학이 공통으로 제시한 과목을 핵심·권장으로 나눠 정리했습니다. 필수 이수 조건이 아니며, 대학·모집단위별 최신 모집요강을 확인해 주세요.
   </p>
   <p class="foot-note">
-    <b>개인정보</b> — 입력한 과목·등급·단위수는 서버로 전송되지 않고 이 브라우저(localStorage)에만 저장됩니다. 브라우저 기록을 지우면 함께 사라집니다. 자세한 내용은 <a href="privacy.html">개인정보처리방침</a>.<br>
+    <b>개인정보</b> — 입력한 과목·등급·단위수는 서버로 전송되지 않고 이 브라우저(localStorage)에만 저장됩니다. 브라우저 기록을 지우면 함께 사라집니다. 학업설계서 사진도 기기 안에서만 글자를 읽고 어디로도 보내지 않습니다. 자세한 내용은 <a href="privacy.html">개인정보처리방침</a>.<br>
     <b>참고용 안내</b> — 이 계산기는 2022 개정 교육과정과 내신 5등급제(1등급 10%·2등급 24%·3등급 32%·4등급 24%·5등급 10%)를 기준으로 만든 어림 계산 도구입니다. 대학별 전형과 반영 방식은 학년도마다 달라지므로, 지원 전략은 학교 진학 담당 선생님과 대학 모집요강에서 확인해 주세요.
   </p>
 </footer>
@@ -1740,9 +1865,12 @@ a.sbtn{text-decoration:none;display:inline-flex;align-items:center;justify-conte
       var cnt=selCount(sec);
       var cls= cnt>=sec.limit?' full':'';
       var groups=sec.groups.map(function(g){
-        var chips=g[1].map(function(n){
+        var vis=g[1].filter(function(n){ return subjVisible(n, !!picks[sec.id][n]); });
+        if(!vis.length) return '';
+        var chips=vis.map(function(n){
           var on=!!picks[sec.id][n];
-          return '<button class="chip" type="button" data-sec="'+sec.id+'" data-name="'+esc(n)+'" aria-pressed="'+on+'">'+esc(n)+'</button>';
+          var off=subjState(n)==='off';
+          return '<button class="chip" type="button" data-sec="'+sec.id+'" data-name="'+esc(n)+'" aria-pressed="'+on+'"'+(off?' data-off="1" title="우리 학교 미개설로 표시한 과목"':'')+'>'+esc(n)+'</button>';
         }).join('');
         return '<div class="gr"><div class="glab">'+esc(g[0])+'</div><div class="chips">'+chips+'</div></div>';
       }).join('');
@@ -1758,7 +1886,571 @@ a.sbtn{text-decoration:none;display:inline-flex;align-items:center;justify-conte
   function renderPickAll(){
     renderGroups();
     renderSections();
+    renderSchool();
+    renderRev();
   }
+
+  /* ============================================================
+     우리 학교 개설과목 커스텀 · 개설/미개설 표시
+     ============================================================ */
+
+  var K_CS='g5.cs.', K_ST='g5.st.', K_FH='g5.f.hide', K_FO='g5.f.only', K_REV='g5.rev';
+  var GLAB={'국어':'국어','수학':'수학','영어':'영어','사회':'사회','과학':'과학','정보':'정보','제2외국어':'제2외','교양':'교양'};
+  var GMAP_SUB={'국어':'국어','수학':'수학','영어':'영어','사회':'사회','과학':'과학','정보':'정보','제2외국어':'제2외국어/한문','교양':'교양'};
+  var GORDER=['국어','수학','영어','사회','과학','정보','제2외','교양','미술'];
+  var CS_KINDS=['일반','진로','융합'];
+  var CS_GROUPS=['국어','수학','영어','사회','과학','정보','제2외국어','교양'];
+  var customList=[], BASE_SECTIONS=null, csKindSel='진로', csGroupSel='교양', manualOpen=false, manualQuery='';
+
+  function loadCustom(){
+    customList=[];
+    try{
+      for(var i=0;i<localStorage.length;i++){
+        var k=localStorage.key(i);
+        if(!k||k.indexOf(K_CS)!==0) continue;
+        try{
+          var o=JSON.parse(localStorage.getItem(k)||'{}');
+          if(o&&o.n) customList.push({id:k.slice(K_CS.length),n:String(o.n),k:o.k||'일반',g:o.g||'교양'});
+        }catch(e){}
+      }
+    }catch(e){}
+    customList.sort(function(a,b){ return a.n<b.n?-1:(a.n>b.n?1:0); });
+  }
+
+  function rebuildSections(){
+    if(!BASE_SECTIONS) BASE_SECTIONS=JSON.parse(JSON.stringify(SECTIONS));
+    SECTIONS.length=0;
+    for(var i=0;i<BASE_SECTIONS.length;i++) SECTIONS.push(JSON.parse(JSON.stringify(BASE_SECTIONS[i])));
+    customList.forEach(function(c){
+      var lab=GLAB[c.g]||'교양';
+      SECTIONS.forEach(function(sec){
+        var gr=null;
+        sec.groups.forEach(function(x){ if(x[0]===lab) gr=x; });
+        if(!gr){ gr=[lab,[]]; sec.groups.push(gr); }
+        if(gr[1].indexOf(c.n)<0) gr[1].push(c.n);
+      });
+      if(!SUBJG[c.n]) SUBJG[c.n]=GMAP_SUB[c.g]||'교양';
+    });
+  }
+
+  function subjState(nm){ var v=LS.get(K_ST+nm); return v==='on'?'on':(v==='off'?'off':''); }
+  function setSubjState(nm,st){ if(st==='on'||st==='off') LS.set(K_ST+nm,st); else LS.del(K_ST+nm); }
+  function hideOff(){ return LS.get(K_FH)==='1'; }
+  function onlyOn(){ return LS.get(K_FO)==='1'; }
+  function subjVisible(nm,picked){
+    if(picked) return true;
+    var st=subjState(nm);
+    if(hideOff()&&st==='off') return false;
+    if(onlyOn()&&st!=='on') return false;
+    return true;
+  }
+
+  function allSubjects(){
+    var map={}, order=[];
+    SECTIONS.forEach(function(sec){
+      sec.groups.forEach(function(g){
+        g[1].forEach(function(n){
+          if(!map[n]){ map[n]={n:n,g:g[0],secs:[]}; order.push(n); }
+          if(map[n].secs.indexOf(sec.id)<0) map[n].secs.push(sec.id);
+        });
+      });
+    });
+    return order.map(function(n){ return map[n]; });
+  }
+
+  function renderSchFilters(){
+    var el=$('#schFilters'); if(!el) return;
+    el.innerHTML='<button class="fchip" type="button" data-fh="1" aria-pressed="'+hideOff()+'">🚫 미개설 숨기기</button>'
+      +'<button class="fchip" type="button" data-fo="1" aria-pressed="'+onlyOn()+'">✅ 개설한 과목만 보기</button>';
+  }
+
+  function renderCustomList(){
+    var el=$('#customList'); if(!el) return;
+    if(!customList.length){ el.innerHTML=''; return; }
+    el.innerHTML=customList.map(function(c){
+      return '<div class="crow"><b>'+esc(c.n)+'</b><em>'+esc(c.k)+' · '+esc(c.g)+'</em>'
+        +'<button class="cdel" type="button" data-cdel="'+esc(c.id)+'">삭제</button></div>';
+    }).join('');
+  }
+
+  function renderMarkList(sel,q){
+    var el=$(sel); if(!el) return;
+    var subs=allSubjects();
+    if(q){
+      var nq=String(q).replace(/\s+/g,'').toLowerCase();
+      subs=subs.filter(function(s){ return s.n.replace(/\s+/g,'').toLowerCase().indexOf(nq)>=0; });
+    }
+    if(!subs.length){ el.innerHTML='<p class="pnote" style="padding:6px 0">찾는 과목이 없습니다. 위에서 직접 추가해 주세요.</p>'; return; }
+    var byG={};
+    subs.forEach(function(s){ (byG[s.g]=byG[s.g]||[]).push(s); });
+    var keys=GORDER.filter(function(g){ return byG[g]; });
+    el.innerHTML=keys.map(function(g){
+      return '<div class="mgrp"><div class="mlab">'+esc(g)+'</div><div class="mchips">'
+        +byG[g].map(function(s){
+          var st=subjState(s.n);
+          return '<button class="mchip" type="button" data-mark="'+esc(s.n)+'" data-st="'+(st||'none')+'" aria-pressed="'+(st==='on')+'">'+esc(s.n)+'</button>';
+        }).join('')
+        +'</div></div>';
+    }).join('');
+  }
+
+  function cycleMark(nm){
+    var st=subjState(nm);
+    setSubjState(nm, st===''?'on':(st==='on'?'off':''));
+    renderSchool(); renderSections();
+  }
+
+  function renderSchool(){
+    if(!$('#schSum')) return;
+    var subs=allSubjects(), on=0, off=0, un=0;
+    subs.forEach(function(s){ var st=subjState(s.n); if(st==='on') on++; else if(st==='off') off++; else un++; });
+    $('#schSum').innerHTML='<span>과목 '+subs.length+'</span><span>✓ 개설 '+on+'</span><span>미개설 '+off+'</span><span>미확인 '+un+'</span><span>직접 추가 '+customList.length+'</span>';
+    var c=$('#schCnt'); if(c) c.textContent='개설 '+on+' / 전체 '+subs.length;
+    renderSchFilters();
+    renderCustomList();
+    var mc=$('#markCnt'); if(mc) mc.textContent='✓'+on+' · ✕'+off+' · ?'+un;
+    renderMarkList('#markBox','');
+    if(manualOpen) renderMarkList('#manualList',manualQuery);
+  }
+
+  function addCustom(nm,kind,group){
+    nm=(nm||'').replace(/\s+/g,' ').trim();
+    if(!nm){ toast('과목 이름을 넣어 주세요.'); return false; }
+    if(nm.length>20) nm=nm.slice(0,20);
+    var dup=allSubjects().filter(function(s){ return s.n===nm; });
+    if(dup.length){ toast('이미 목록에 있는 과목입니다: '+nm); return false; }
+    var id=String(Date.now());
+    LS.set(K_CS+id, JSON.stringify({n:nm,k:kind||'진로',g:group||'교양'}));
+    loadCustom(); rebuildSections(); seedPicks(); loadPicks();
+    renderSchool(); renderPickAll();
+    toast(nm+'을(를) 우리 학교 과목으로 추가했습니다.');
+    return true;
+  }
+
+  function delCustom(id){
+    var cur=customList.filter(function(c){ return c.id===id; })[0];
+    LS.del(K_CS+id);
+    loadCustom(); rebuildSections(); loadPicks();
+    renderSchool(); renderPickAll();
+    if(cur) toast(cur.n+'을(를) 목록에서 지웠습니다.');
+  }
+
+  /* ============================================================
+     목표 직업·학과 → 선택과목 역설계
+     ============================================================ */
+
+  var JOBS=[
+    {k:'ai', e:'💻', n:'AI·SW 개발자', g:'eng', track:'컴퓨터공학 · 소프트웨어 · 인공지능 · 데이터사이언스',
+      must:[['정보','일반'],['인공지능 기초','진로'],['미적분Ⅱ','진로'],['기하','진로']],
+      good:[['확률과 통계','일반'],['물리학','일반'],['인공지능 수학','진로'],['소프트웨어와 생활','진로'],['로봇과 공학세계','진로']],
+      kw:['자료구조·알고리즘을 직접 구현한 프로젝트','AI 학습 데이터의 편향과 윤리 토론','학교 급식·시간표 문제를 푸는 앱 개발','해커톤·공모전 참가와 오픈소스 기여','파이썬으로 만든 지역 데이터 분석 보고서'],
+      note:'수학(미적분Ⅱ·기하)과 정보를 함께 두는 것이 가장 중요합니다. 2학년에 정보·인공지능 기초로 기초를 세우고 3학년에 미적분Ⅱ·확률과 통계로 힘을 더하는 구성이 일반적입니다.'},
+    {k:'semi', e:'🔧', n:'반도체·기계 엔지니어', g:'eng', track:'전자공학 · 신소재 · 기계공학 · 반도체공학',
+      must:[['물리학','일반'],['미적분Ⅱ','진로'],['기하','진로'],['화학','일반']],
+      good:[['확률과 통계','일반'],['역학과 에너지','진로'],['전자기와 양자','진로'],['물질과 에너지','진로'],['창의 공학 설계','진로']],
+      kw:['반도체 공정과 클린룸 원리 조사','모터·센서로 만든 자동화 장치','신소재의 전기전도도 실험','공학 설계 보고서 작성','지역 산업단지 기업 탐방 보고서'],
+      note:'물리학과 미적분Ⅱ·기하가 기본이고, 3학년에 전자기와 양자·역학과 에너지를 얹으면 전공 적합성이 크게 올라갑니다.'},
+    {k:'arch', e:'🏛', n:'건축·도시공학자', g:'eng', track:'건축학(5년) · 건축공학 · 도시공학 · 조경',
+      must:[['물리학','일반'],['기하','진로'],['미적분Ⅱ','진로'],['미술 창작','진로']],
+      good:[['사회와 문화','일반'],['한국지리 탐구','진로'],['기후변화와 지속가능한 세계','진로'],['창의 공학 설계','진로'],['미술 감상과 비평','진로']],
+      kw:['우리 동네 도시재생·재개발 사례 분석','구조역학과 내진 설계 원리 탐구','공공임대주택 평면 설계와 모형 제작','기후 대응 그린리모델링 제안','건축 답사 보고서와 스케치'],
+      note:'건축학은 물리·수학과 함께 도시·사회·미술 교과를 같이 봅니다. 기하와 미술 창작을 함께 두면 설계 계열에서 유리합니다.'},
+    {k:'med', e:'🩺', n:'의사·약사', g:'med', track:'의예 · 치의 · 한의 · 약학 · 제약',
+      must:[['화학','일반'],['생명과학','일반'],['미적분Ⅱ','진로'],['세포와 물질대사','진로']],
+      good:[['생물의 유전','진로'],['화학 반응의 세계','진로'],['확률과 통계','일반'],['기하','진로'],['보건','교양']],
+      kw:['신약 후보물질과 임상시험 단계 조사','유전질환 가계도 분석','항생제 내성과 미생물 실험','지역 보건의료 격차 탐구','의료 윤리 딜레마 토론'],
+      note:'의·약학은 화학·생명과학이 뼈대이고, 3학년 과학 진로선택(세포와 물질대사·생물의 유전·화학 반응의 세계) 3과목 이상을 권하는 대학이 많습니다.'},
+    {k:'nurse', e:'💉', n:'간호·보건 전문가', g:'med', track:'간호학 · 물리치료 · 임상병리 · 보건행정',
+      must:[['생명과학','일반'],['보건','교양'],['인문과 심리','진로'],['사회와 문화','일반']],
+      good:[['화학','일반'],['세포와 물질대사','진로'],['생물의 유전','진로'],['확률과 통계','일반'],['현대사회와 윤리','일반']],
+      kw:['감염관리와 손 위생 실험','환자 의사소통·돌봄 사례 관찰','지역 보건소 프로그램 제안','만성질환 관리 교육 자료 제작','보건의료 통계 읽기'],
+      note:'간호·보건은 생명과학과 함께 사람을 보는 교과(심리·사회·보건)를 같이 봅니다. 3학년에는 세포와 물질대사·생물의 유전으로 생명 기초를 다지세요.'},
+    {k:'bio', e:'🧬', n:'생명·바이오 연구자', g:'sci', track:'생명과학 · 바이오융합 · 식품 · 환경',
+      must:[['생명과학','일반'],['화학','일반'],['세포와 물질대사','진로'],['생물의 유전','진로']],
+      good:[['미적분Ⅱ','진로'],['확률과 통계','일반'],['화학 반응의 세계','진로'],['지구시스템과학','진로'],['기후변화와 지속가능한 세계','진로']],
+      kw:['미세조류·미생물 배양 실험','유전자 편집 기술의 윤리','지역 하천 수질과 생물다양성 조사','식품 첨가물 성분 분석','논문 요약과 발표'],
+      note:'생명 계열 연구는 생명과학·화학 두 축과 진로선택 과학 과목이 핵심입니다. 미적분Ⅱ·확률과 통계를 두면 대학 1학년 과정과 이어집니다.'},
+    {k:'law', e:'⚖️', n:'변호사·법조인', g:'hum', track:'법학 · 법학전문대학원 · 경찰행정',
+      must:[['사회와 문화','일반'],['법과 사회','일반'],['현대사회와 윤리','일반'],['화법과 언어','진로']],
+      good:[['정치','진로'],['국제 관계의 이해','진로'],['사회문제 탐구','진로'],['세계사','진로'],['인문학과 윤리','진로']],
+      kw:['모의재판·모의법정 역할 수행','헌법재판 주요 결정문 분석','청소년 보호법 개정 토론','지역 조례의 문제점 제안','판례 요약과 쟁점 정리'],
+      note:'법조인은 사회 교과의 폭과 논리적 글쓰기가 핵심입니다. 법과 사회·정치·국제 관계의 이해를 잇고 화법과 언어로 말하기를 함께 준비하세요.'},
+    {k:'fin', e:'📊', n:'회계사·금융인', g:'biz', track:'경영 · 경제 · 회계 · 금융',
+      must:[['경제','진로'],['확률과 통계','일반'],['미적분Ⅰ','진로'],['사회와 문화','일반']],
+      good:[['경제 수학','진로'],['미적분Ⅱ','진로'],['정치','진로'],['정보','일반'],['세계사','진로']],
+      kw:['기업 재무제표 읽기와 비율 분석','금리·환율 변동이 가계에 미치는 영향','지역 소상공인 매출 데이터 분석','주식·채권 포트폴리오 모의 운용','회계 원리와 분식회계 사례'],
+      note:'상경 계열은 확률과 통계와 경제가 핵심입니다. 경제 수학·미적분Ⅰ을 얹으면 회계·금융 전공 적합성이 올라갑니다.'},
+    {k:'ceo', e:'👔', n:'사장·창업가(CEO)', g:'biz', track:'경영 · 자유전공 · 창업트랙 · 산업경영',
+      must:[['경제','진로'],['확률과 통계','일반'],['법과 사회','일반'],['정보','일반']],
+      good:[['사회와 문화','일반'],['인공지능 기초','진로'],['경제 수학','진로'],['화법과 언어','진로'],['미디어 영어','진로']],
+      kw:['지역 소상공인 문제를 푸는 창업 아이템 제안','손익분기점·가격 전략 계산','시장 조사와 설문 결과 분석','스타트업 성장·실패 사례 분석','모의 투자·크라우드펀딩 계획서'],
+      note:'창업·경영은 경제·확률과 통계에 정보(데이터)를 더하면 강합니다. 법과 사회로 계약·회사법 기초를 잡고, 화법과 언어·미디어 영어로 발표와 협상을 준비하세요. 자유전공·창업트랙으로 진학해도 2학년 조합은 경영·상경과 거의 같습니다.'},
+    {k:'gov', e:'🏛', n:'공무원·행정가', g:'hum', track:'행정학 · 정치외교 · 도시행정 · 정책학',
+      must:[['사회와 문화','일반'],['정치','진로'],['법과 사회','일반'],['한국지리 탐구','진로']],
+      good:[['경제','진로'],['사회문제 탐구','진로'],['국제 관계의 이해','진로'],['확률과 통계','일반'],['기후변화와 지속가능한 세계','진로']],
+      kw:['지자체 청년정책 비교 분석','지방소멸 대응 정책 제안서','공공데이터로 본 우리 지역 통계','예산 편성 과정 모의 실습','주민참여예산 사례 조사'],
+      note:'행정·정책은 사회 교과 전반과 데이터 해석 능력을 봅니다. 정치·법과 사회·한국지리 탐구에 확률과 통계를 더하면 정책 분석 역량이 드러납니다.'},
+    {k:'teach', e:'📚', n:'교사·교수', g:'hum', track:'사범대 · 교육학 · 교과교육',
+      must:[['화법과 언어','진로'],['사회와 문화','일반'],['인문과 심리','진로'],['문학과 영상','진로']],
+      good:[['확률과 통계','일반'],['세계사','진로'],['보건','교양'],['언어생활 탐구','진로'],['미디어 영어','진로']],
+      kw:['또래 학습 멘토링과 수업 시연','교육 격차·사교육 실태 조사','교과 교재를 직접 만들어 본 프로젝트','발달 단계별 학습법 비교','진로 상담 사례 연구'],
+      note:'교대·사범대는 가르칠 교과에 따라 달라집니다. 국어·사회 교사는 화법과 언어·사회와 문화, 수학·과학 교사는 해당 교과 진로선택을 먼저 챙기세요.'},
+    {k:'media', e:'🎬', n:'미디어·PD·마케터', g:'hum', track:'미디어커뮤니케이션 · 광고홍보 · 영상 · 콘텐츠',
+      must:[['문학과 영상','진로'],['화법과 언어','진로'],['미디어 영어','진로'],['사회문제 탐구','진로']],
+      good:[['사회와 문화','일반'],['인문과 심리','진로'],['현대사회와 윤리','일반'],['미술 감상과 비평','진로'],['정보','일반']],
+      kw:['학교 축제 영상 기획·편집','가짜뉴스와 추천 알고리즘의 영향 분석','지역 브랜드 SNS 캠페인 제안','인터뷰·기사 작성과 팩트체크','광고 크리에이티브 분석'],
+      note:'미디어·마케팅은 말과 글, 영상 제작, 사회 이슈를 함께 봅니다. 문학과 영상·화법과 언어를 축으로 미디어 영어로 콘텐츠 리터러시를 보여 주세요.'},
+    {k:'design', e:'🎨', n:'디자이너·크리에이터', g:'des', track:'시각·산업디자인 · 영상디자인 · 콘텐츠',
+      must:[['미술 창작','진로'],['미술 감상과 비평','진로'],['문학과 영상','진로'],['화법과 언어','진로']],
+      good:[['사회와 문화','일반'],['인문과 심리','진로'],['창의 공학 설계','진로'],['정보','일반'],['미디어 영어','진로']],
+      kw:['지역 브랜드 아이덴티티 디자인','사용자 인터뷰 기반 UI 개선','전시·포스터 기획과 제작','디자인 공모전 출품','타이포그래피·색채 실험 노트'],
+      note:'디자인 계열은 미술 교과 진로선택이 핵심이고, 여기에 영상·정보를 더하면 디지털 디자인 역량이 드러납니다. 실기 전형이면 미술 창작 비중을 더 높이세요.'}
+  ];
+
+  var MAJORS=[
+    {k:'m_biz', e:'₩', n:'경영·경제', g:'biz', track:'경영학 · 경제학 · 회계·세무 · 무역',
+      must:[['경제','진로'],['확률과 통계','일반'],['미적분Ⅰ','진로'],['사회와 문화','일반']],
+      good:[['경제 수학','진로'],['정치','진로'],['정보','일반'],['화법과 언어','진로']],
+      kw:['기업 사례 분석과 재무비율 계산','지역 상권 데이터로 본 소비 트렌드','가격 전략과 손익분기점 모의 실험','경제 기사 스크랩과 논평'],
+      note:'경영·경제는 확률과 통계·경제가 핵심이고, 미적분Ⅰ을 얹으면 상위권 대학 권장과목에 가까워집니다.'},
+    {k:'m_eng', e:'⚙', n:'공학·컴퓨터', g:'eng', track:'기계 · 전자 · 컴퓨터 · 신소재 · 산업공학',
+      must:[['미적분Ⅱ','진로'],['기하','진로'],['물리학','일반'],['정보','일반']],
+      good:[['화학','일반'],['확률과 통계','일반'],['전자기와 양자','진로'],['인공지능 기초','진로']],
+      kw:['간단한 장치·로봇 제작과 오류 분석','공학 설계 보고서','시뮬레이션으로 확인한 물리 현상','지역 산업 현장 탐방'],
+      note:'공학 계열은 미적분Ⅱ·기하·물리학 세 과목이 거의 공통으로 권장됩니다. 3학년에 전자기와 양자·역학과 에너지를 더하세요.'},
+    {k:'m_sci', e:'⚛', n:'자연과학', g:'sci', track:'수학 · 물리 · 화학 · 생명 · 지구과학',
+      must:[['미적분Ⅱ','진로'],['기하','진로'],['화학','일반'],['생명과학','일반']],
+      good:[['물리학','일반'],['세포와 물질대사','진로'],['지구시스템과학','진로'],['확률과 통계','일반']],
+      kw:['실험 설계와 오차 분석','논문 요약과 재현 실험','지역 자연환경 장기 관찰 기록','수학적 모델링으로 설명한 자연 현상'],
+      note:'자연과학은 수학(미적분Ⅱ·기하)과 과학 진로선택 3과목 이상이 기본입니다. 전공 축에 맞춰 물리·화학·생명·지구 중 두 축을 깊게 가져가세요.'},
+    {k:'m_med', e:'＋', n:'의약·보건', g:'med', track:'의예 · 약학 · 간호 · 치위생 · 물리치료',
+      must:[['화학','일반'],['생명과학','일반'],['세포와 물질대사','진로'],['미적분Ⅱ','진로']],
+      good:[['생물의 유전','진로'],['보건','교양'],['확률과 통계','일반'],['인문과 심리','진로']],
+      kw:['질환의 발생 원리와 치료법 조사','임상 사례·의료 윤리 토론','보건의료 격차 리포트','생명과학 실험 보고서'],
+      note:'의약·보건은 화학·생명과학과 과학 진로선택이 핵심입니다. 간호·보건 계열이면 보건·인문과 심리를 함께 두면 좋습니다.'},
+    {k:'m_hum', e:'文', n:'인문·어문', g:'hum', track:'국어국문 · 사학 · 철학 · 외국어 · 문헌정보',
+      must:[['화법과 언어','진로'],['사회와 문화','일반'],['문학과 영상','진로'],['세계사','진로']],
+      good:[['인문학과 윤리','진로'],['일본어','제2외'],['독서 토론과 글쓰기','진로'],['언어생활 탐구','진로']],
+      kw:['고전 원문 읽기와 주제 탐구','우리 지역 역사 자료 조사','언어·문화 비교 에세이','철학자 사상 비교 발표'],
+      note:'인문·어문은 국어·사회 교과의 깊이와 제2외국어가 함께 평가됩니다. 서울대 등은 인문계열에 제2외국어/한문 1과목 이상을 권장합니다.'},
+    {k:'m_soc', e:'⚖', n:'사회과학(정치·행정·법)', g:'hum', track:'정치외교 · 행정 · 법학 · 사회학 · 언론',
+      must:[['사회와 문화','일반'],['정치','진로'],['법과 사회','일반'],['국제 관계의 이해','진로']],
+      good:[['경제','진로'],['사회문제 탐구','진로'],['세계사','진로'],['확률과 통계','일반']],
+      kw:['주요 사회 이슈 찬반 논거 정리','모의 법정·정책 토론','공공데이터로 본 지역 문제','국제 분쟁 사례 분석'],
+      note:'사회과학은 사회 교과 여러 과목을 고르게 이수하는 것이 유리합니다. 정치·법과 사회·국제 관계의 이해에 경제를 더하면 폭이 넓어집니다.'},
+    {k:'m_edu', e:'📚', n:'사범·교육', g:'hum', track:'교육학 · 초등교육 · 교과교육 · 유아교육',
+      must:[['화법과 언어','진로'],['인문과 심리','진로'],['사회와 문화','일반'],['보건','교양']],
+      good:[['확률과 통계','일반'],['문학과 영상','진로'],['언어생활 탐구','진로'],['미디어 영어','진로']],
+      kw:['또래 멘토링과 수업 시연','교육 제도 비교와 개선 제안','학습 부진 학생 지원 프로그램 설계','진로·생활 상담 사례'],
+      note:'교육 계열은 가르칠 교과에 따라 선택이 갈리지만, 화법과 언어·인문과 심리는 거의 공통으로 도움이 됩니다.'},
+    {k:'m_art', e:'△', n:'예술·디자인', g:'des', track:'시각·산업디자인 · 영상 · 공예 · 실용음악',
+      must:[['미술 창작','진로'],['미술 감상과 비평','진로'],['문학과 영상','진로'],['화법과 언어','진로']],
+      good:[['인문과 심리','진로'],['창의 공학 설계','진로'],['사회와 문화','일반'],['정보','일반']],
+      kw:['포트폴리오형 작품 시리즈 제작','전시 기획과 도록 편집','브랜드·공공디자인 사례 분석','작가·디자이너 인터뷰'],
+      note:'예술·디자인은 미술 교과 진로선택과 작품 기록(세특)이 핵심입니다. 실기 전형은 미술 창작 비중을 높이세요.'},
+    {k:'m_media', e:'🎬', n:'미디어·커뮤니케이션', g:'hum', track:'미디어학 · 광고홍보 · 저널리즘 · 콘텐츠',
+      must:[['문학과 영상','진로'],['미디어 영어','진로'],['화법과 언어','진로'],['사회문제 탐구','진로']],
+      good:[['인문과 심리','진로'],['사회와 문화','일반'],['미술 감상과 비평','진로'],['정보','일반']],
+      kw:['미디어 콘텐츠 제작 프로젝트','여론·알고리즘·가짜뉴스 분석','브랜드 캠페인 기획서','인터뷰와 기사 작성'],
+      note:'미디어 계열은 글·영상·사회 이슈를 함께 봅니다. 문학과 영상·화법과 언어·미디어 영어 세 과목이 축입니다.'},
+    {k:'m_free', e:'◎', n:'자유전공·융합', g:'hum', track:'자유전공학부 · 융합전공 · 기초과학·인문 융합',
+      must:[['사회와 문화','일반'],['확률과 통계','일반'],['화법과 언어','진로'],['정보','일반']],
+      good:[['경제','진로'],['인공지능 기초','진로'],['문학과 영상','진로'],['물리학','일반']],
+      kw:['두 교과를 연결한 융합 탐구 보고서','전공 탐색 로드맵 작성','데이터·인문 결합 프로젝트','학제적 주제 발표'],
+      note:'자유전공은 한쪽으로 치우치지 않는 조합이 유리합니다. 국어·사회·수학·정보를 고르게 두고, 관심 분야 진로선택을 1~2개 얹으세요.'}
+  ];
+
+  var revSel=null, revConfirm=false;
+
+  function revItem(){
+    if(!revSel) return null;
+    var p=revSel.split(':'), list=p[0]==='job'?JOBS:MAJORS;
+    for(var i=0;i<list.length;i++) if(list[i].k===p[1]) return list[i];
+    return null;
+  }
+  function secTags(nm){
+    var out=[];
+    SECTIONS.forEach(function(sec){ if(allNames(sec).indexOf(nm)>=0) out.push(sec.id); });
+    return out;
+  }
+  function recChips(items){
+    return items.map(function(it){
+      var nm=it[0], kd=it[1], tags=secTags(nm), off=subjState(nm)==='off';
+      return '<span class="tk '+(off?'off':(kd==='진로'?'y':'g'))+'">'+esc(nm)
+        +'<em>'+esc(kd)+(tags.length?' '+esc(tags.join('/')):'')+(off?' · 미개설':'')+'</em></span>';
+    }).join('');
+  }
+
+  function renderRev(){
+    var jb=$('#jobChips'), mb=$('#majorChips'), box=$('#revBox');
+    if(!jb||!box) return;
+    var onJob=/^job:/.test(revSel||''), onMaj=/^major:/.test(revSel||'');
+    jb.innerHTML=JOBS.map(function(j){
+      return '<button class="dchip" type="button" data-rev="job:'+j.k+'" aria-pressed="'+(revSel==='job:'+j.k)+'">'+esc(j.e)+' '+esc(j.n)+'</button>';
+    }).join('');
+    mb.innerHTML=MAJORS.map(function(m){
+      return '<button class="dchip" type="button" data-rev="major:'+m.k+'" aria-pressed="'+(revSel==='major:'+m.k)+'">'+esc(m.e)+' '+esc(m.n)+'</button>';
+    }).join('');
+    var it=revItem();
+    if(!it){
+      box.innerHTML='<p class="pnote" style="padding:2px 15px 16px">직업이나 학과군을 하나 고르면 <b>먼저 들을 과목 → 세특 키워드 → 조합기 채우기</b> 순서로 안내합니다.'
+        +'<br>학과군만 고르고 싶으면 아래 ‘학과군’ 칩을 눌러도 됩니다.</p>';
+      return;
+    }
+    var h='<div class="revhead"><b>'+esc(it.e)+' '+esc(it.n)+'</b><em>'+esc(it.track)+'</em></div>';
+    h+='<div class="revsec"><h3>① 반드시 들으면 좋은 과목</h3><div>'+recChips(it.must)+'</div></div>';
+    h+='<div class="revsec"><h3>② 있으면 힘이 되는 과목</h3><div>'+recChips(it.good)+'</div></div>';
+    h+='<div class="revsec"><h3>③ 세특·탐구 키워드</h3></div><ul class="rkw">'+it.kw.map(function(t){ return '<li>'+esc(t)+'</li>'; }).join('')+'</ul>';
+    if(it.note) h+='<p class="pnote">'+esc(it.note)+'</p>';
+    var offs=(it.must.concat(it.good)).filter(function(x){ return subjState(x[0])==='off'; });
+    if(offs.length) h+='<p class="pnote" style="color:var(--amber)">우리 학교 미개설로 표시한 '+offs.length+'과목('+offs.map(function(x){ return esc(x[0]); }).join(', ')+')은 조합기 채우기에서 건너뜁니다.</p>';
+    if(revConfirm){
+      h+='<div class="revask"><span>기존 선택과목을 지우고 이 추천으로 바꿉니다.</span>'
+        +'<button class="sbtn pri" type="button" data-revgo="1" style="padding:7px 12px;font-size:12px">적용</button>'
+        +'<button class="sbtn" type="button" data-revcancel="1" style="padding:7px 12px;font-size:12px">취소</button></div>';
+    }else{
+      h+='<div class="sharebar" style="padding:0 15px 14px;margin:0">'
+        +'<button class="sbtn pri" type="button" data-revask="1">이 추천 과목으로 조합기 채우기</button>'
+        +'<button class="sbtn" type="button" data-revgroup="1">계열 권장과목 진단에서 보기</button>'
+        +'</div>';
+    }
+    box.innerHTML=h;
+  }
+
+  function revFill(it){
+    var order=[];
+    it.must.forEach(function(x){ if(order.indexOf(x[0])<0) order.push(x[0]); });
+    it.good.forEach(function(x){ if(order.indexOf(x[0])<0) order.push(x[0]); });
+    var want={}, skipped=[];
+    order.forEach(function(nm){
+      if(subjState(nm)==='off'){ skipped.push(nm); return; }
+      var secs=sectionsFor(nm);
+      if(!secs.length){ skipped.push(nm); return; }
+      for(var i=0;i<secs.length;i++){
+        var s=secs[i];
+        if(!want[s.id]) want[s.id]=[];
+        if(want[s.id].indexOf(nm)>=0) return;
+        if(want[s.id].length<s.limit){ want[s.id].push(nm); return; }
+      }
+      skipped.push(nm);
+    });
+    var ids=Object.keys(want);
+    if(!ids.length){ toast('넣을 수 있는 추천 과목이 없습니다. 우리 학교 개설과목을 먼저 확인해 주세요.'); return; }
+    SECTIONS.forEach(function(sec){
+      if(!want[sec.id]) return;
+      allNames(sec).forEach(function(nm){
+        LS.set(pk(sec.id,nm), want[sec.id].indexOf(nm)>=0?'1':'0');
+      });
+    });
+    loadPicks();
+    renderPickAll();
+    var msg=ids.map(function(id){ return id+' '+want[id].length+'과목'; }).join(' · ');
+    toast('조합기를 '+msg+'으로 채웠습니다.'+(skipped.length?' ('+skipped.length+'과목 제외)':''));
+    try{ var el=document.getElementById('sections'); if(el&&el.scrollIntoView) el.scrollIntoView({behavior:'smooth',block:'start'}); }catch(e){}
+  }
+
+  /* ============================================================
+     학업설계서 사진 OCR 도우미
+     ============================================================ */
+
+  var ocrFileObj=null, ocrImgURL=null, ocrEngine=null, ocrBusy=false, ocrFound=[], ocrRaw='';
+
+  function ocrStatus(html){ var el=$('#ocrStat'); if(el) el.innerHTML=html; }
+
+  function ocrLoadScript(src){
+    return new Promise(function(res,rej){
+      var s=document.createElement('script'), done=false;
+      s.src=src;
+      s.onload=function(){ if(!done){ done=true; res(src); } };
+      s.onerror=function(){ if(!done){ done=true; rej(new Error('load')); } };
+      document.head.appendChild(s);
+      setTimeout(function(){ if(!done){ done=true; rej(new Error('timeout')); } },9000);
+    });
+  }
+
+  function ensureTess(){
+    if(window.Tesseract) return Promise.resolve();
+    return ocrLoadScript('tess/tesseract.min.js').catch(function(){
+      return ocrLoadScript('https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js');
+    });
+  }
+
+  function makeOcrWorker(){
+    var base=document.baseURI||location.href;
+    if(!/\/$/.test(base)) base=base.replace(/[^\/]*$/,'');
+    var cfgs=[
+      {workerPath:'tess/worker.min.js', corePath:'tess/', langPath:'tess/lang', workerBlobURL:true},
+      {workerPath:base+'tess/worker.min.js', corePath:base+'tess/', langPath:base+'tess/lang', workerBlobURL:false},
+      {workerPath:'https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/worker.min.js', corePath:'https://cdn.jsdelivr.net/npm/tesseract.js-core@5.1.1', langPath:'https://tessdata.projectnaptha.com/4.0.0_fast', workerBlobURL:true}
+    ];
+    var i=0;
+    function tryOne(){
+      if(i>=cfgs.length) return Promise.reject(new Error('worker'));
+      var c=cfgs[i++];
+      var opt={
+        workerPath:c.workerPath,
+        corePath:c.corePath,
+        langPath:c.langPath,
+        workerBlobURL:!!c.workerBlobURL,
+        logger:function(m){ if(m&&m.status==='recognizing text') ocrStatus('사진에서 글자를 읽는 중… '+Math.round((m.progress||0)*100)+'%'); }
+      };
+      return Tesseract.createWorker('kor',1,opt).then(function(w){
+        return w.setParameters({tessedit_pageseg_mode:'11',preserve_interword_spaces:'1'}).then(function(){ return w; });
+      }).catch(function(){ return tryOne(); });
+    }
+    return tryOne();
+  }
+
+  function ocrLoadImg(url){
+    return new Promise(function(res,rej){
+      var im=new Image();
+      im.onload=function(){ res(im); };
+      im.onerror=function(){ rej(new Error('img')); };
+      im.src=url;
+    });
+  }
+  function ocrScale(im,max){
+    return new Promise(function(res){
+      var w=im.naturalWidth||im.width, h=im.naturalHeight||im.height;
+      var sc=Math.min(1,max/Math.max(w,h,1));
+      var c=document.createElement('canvas');
+      c.width=Math.max(1,Math.round(w*sc)); c.height=Math.max(1,Math.round(h*sc));
+      var g=c.getContext('2d');
+      g.fillStyle='#fff'; g.fillRect(0,0,c.width,c.height);
+      g.drawImage(im,0,0,c.width,c.height);
+      c.toBlob(function(b){ res(b||im); },'image/jpeg',0.92);
+    });
+  }
+
+  function ocrNorm(s){
+    return String(s||'').replace(/\s+/g,'')
+      .replace(/[·ㆍ.,:;'"“”‘’()\[\]{}<>|/\\~!?*=+_\-–—※★＊]/g,'')
+      .replace(/Ⅰ/g,'1').replace(/Ⅱ/g,'2').replace(/Ⅲ/g,'3')
+      .replace(/[lI]/g,'1').toLowerCase();
+  }
+  function ocrLev(a,b){
+    var n=a.length, m=b.length;
+    if(!n) return m; if(!m) return n;
+    var prev=[], cur=[], i, j;
+    for(j=0;j<=m;j++) prev[j]=j;
+    for(i=1;i<=n;i++){
+      cur[0]=i;
+      for(j=1;j<=m;j++){
+        var cost=a.charAt(i-1)===b.charAt(j-1)?0:1;
+        cur[j]=Math.min(prev[j]+1,cur[j-1]+1,prev[j-1]+cost);
+      }
+      for(j=0;j<=m;j++) prev[j]=cur[j];
+    }
+    return prev[m];
+  }
+  function ocrMatch(lines){
+    var subs=allSubjects(), joined=ocrNorm(lines.join(' ')), out=[], seen={};
+    subs.forEach(function(s){
+      var ns=ocrNorm(s.n);
+      if(ns.length<2||seen[s.n]) return;
+      var hit=false, fuzzy=false;
+      if(joined.indexOf(ns)>=0) hit=true;
+      if(!hit){
+        for(var i=0;i<lines.length;i++){
+          var ln=ocrNorm(lines[i]);
+          if(!ln) continue;
+          if(ln.indexOf(ns)>=0){ hit=true; break; }
+          if(ns.length>=3&&Math.abs(ln.length-ns.length)<=2&&(1-ocrLev(ln,ns)/Math.max(ln.length,ns.length))>=0.75){ hit=true; fuzzy=true; break; }
+        }
+      }
+      if(hit){ seen[s.n]=1; out.push({n:s.n,g:s.g,secs:s.secs,fuzzy:fuzzy}); }
+    });
+    out.sort(function(a,b){ return a.n<b.n?-1:(a.n>b.n?1:0); });
+    return out;
+  }
+
+  function renderOcrRes(){
+    var el=$('#ocrRes'); if(!el) return;
+    if(!ocrFound.length){
+      el.innerHTML='<p class="pnote" style="padding:0">사진에서 아는 과목 이름을 찾지 못했습니다. 아래 <b>사진 보면서 직접 체크</b>를 눌러 목록에서 골라 주세요.</p>'
+        +'<details class="rawbox"><summary>인식한 글자 보기</summary><pre class="rawtext">'+esc(ocrRaw||'(없음)')+'</pre></details>';
+      return;
+    }
+    var h='<div class="sharebar" style="margin:0 0 4px">'
+      +'<button class="sbtn pri" type="button" id="ocrApply">선택 과목 개설로 체크</button>'
+      +'<button class="sbtn" type="button" id="ocrOnly">인식한 과목만 남기기</button>'
+      +'</div>';
+    h+=ocrFound.map(function(f){
+      return '<label class="ocrrow"><input type="checkbox" data-ocrpick="'+esc(f.n)+'" checked>'
+        +'<span>'+esc(f.n)+'</span><em>'+esc(f.g)+(f.secs.length?' '+esc(f.secs.join('/')):'')+(f.fuzzy?' · 비슷한 이름':'')+'</em></label>';
+    }).join('');
+    h+='<details class="rawbox"><summary>인식한 글자 보기</summary><pre class="rawtext">'+esc(ocrRaw)+'</pre></details>';
+    el.innerHTML=h;
+  }
+
+  function ocrApply(only){
+    if(only){
+      var keep={};
+      ocrFound.forEach(function(f){ keep[f.n]=1; });
+      var n=0;
+      allSubjects().forEach(function(s){ if(!keep[s.n]){ if(subjState(s.n)!=='off'){ setSubjState(s.n,'off'); n++; } } });
+      ocrFound.forEach(function(f){ setSubjState(f.n,'on'); });
+      renderSchool(); renderSections(); renderRev();
+      toast('인식한 '+ocrFound.length+'과목만 개설로 두었습니다.');
+      return;
+    }
+    var boxes=$$('#ocrRes input[data-ocrpick]'), n2=0;
+    boxes.forEach(function(b){ if(b.checked){ setSubjState(b.getAttribute('data-ocrpick'),'on'); n2++; } });
+    if(!n2){ toast('체크한 과목이 없습니다.'); return; }
+    renderSchool(); renderSections(); renderRev();
+    toast(n2+'과목을 개설로 체크했습니다.');
+  }
+
+  function ocrFallback(msg){
+    ocrStatus('<span style="color:var(--amber)">'+esc(msg)+'</span> 앱 안이나 오프라인에서는 자동 인식이 막힐 수 있습니다. <b>사진 보면서 직접 체크</b>로 같은 일을 할 수 있습니다.');
+    openManual();
+  }
+
+  function ocrBegin(){
+    if(!ocrFileObj){ toast('먼저 사진을 선택해 주세요.'); return; }
+    if(ocrBusy) return;
+    ocrBusy=true;
+    var btn=$('#ocrRun'); if(btn){ btn.disabled=true; btn.textContent='읽는 중…'; }
+    ocrStatus('사진을 준비하는 중…');
+    var done=function(){ ocrBusy=false; var b=$('#ocrRun'); if(b){ b.disabled=false; b.textContent='사진에서 과목 읽기'; } };
+    (async function(){
+      try{
+        var im=await ocrLoadImg(ocrImgURL);
+        var blob=await ocrScale(im,2200);
+        ocrStatus('글자를 읽는 준비 중… (처음 한 번은 몇 초 걸립니다)');
+        await ensureTess();
+        if(!ocrEngine) ocrEngine=await makeOcrWorker();
+        ocrStatus('사진에서 글자를 읽는 중… 0%');
+        var r=await ocrEngine.recognize(blob);
+        ocrRaw=(r&&r.data&&r.data.text)||'';
+        var lines=ocrRaw.split('\n').map(function(s){ return s.trim(); }).filter(function(s){ return s.length>1; });
+        ocrFound=ocrMatch(lines);
+        renderOcrRes();
+        ocrStatus(ocrFound.length
+          ? '<b>'+ocrFound.length+'개</b> 과목을 찾았습니다. 실제로 열리는 과목만 체크하고 아래 버튼을 눌러 주세요.'
+          : '아는 과목 이름을 찾지 못했습니다.');
+      }catch(e){
+        ocrFallback('이 화면에서는 사진 자동 인식이 동작하지 않습니다.');
+      }finally{ done(); }
+    })();
+  }
+
+  function openManual(){
+    manualOpen=true;
+    var box=$('#manualBox'); if(!box) return;
+    if(!$('#manualList')){
+      box.innerHTML='<div class="fr" style="display:grid;gap:6px;margin:2px 0 8px">'
+        +'<input type="text" id="manualQ" placeholder="과목 이름 검색 (예: 경제, 인공지능)" aria-label="과목 이름 검색" style="appearance:none;border:1px solid var(--rule);background:var(--paper2);border-radius:9px;padding:9px 10px;font-size:14px;color:var(--ink);width:100%">'
+        +'</div>'
+        +'<div class="mleg"><span>사진을 보며 찾은 과목을 누르면 ✓개설이 됩니다. 두 번 누르면 미개설입니다.</span></div>'
+        +'<div id="manualList"></div>';
+      var q=$('#manualQ');
+      if(q) q.addEventListener('input',function(){ manualQuery=q.value||''; renderMarkList('#manualList',manualQuery); });
+    }
+    renderMarkList('#manualList',manualQuery);
+    try{ var p=$('#ocrPrev'); if(p) p.scrollIntoView({behavior:'smooth',block:'center'}); }catch(e){}
+  }
+
 
   /* ================= summary / share ================= */
 
@@ -3169,6 +3861,124 @@ a.sbtn{text-decoration:none;display:inline-flex;align-items:center;justify-conte
   $('#saveA').addEventListener('click',function(){ saveSnap(K_CMPA); });
   $('#saveB').addEventListener('click',function(){ saveSnap(K_CMPB); });
 
+  /* ---- 목표 직업·학과 역설계 · 우리 학교 교육과정 · OCR ---- */
+
+  function revPick(e){
+    var b=e.target.closest?e.target.closest('[data-rev]'):null;
+    if(!b) return;
+    var v=b.getAttribute('data-rev');
+    revSel=(revSel===v)?null:v;
+    revConfirm=false;
+    if(revSel) LS.set(K_REV,revSel); else LS.del(K_REV);
+    renderRev();
+  }
+  $('#jobChips').addEventListener('click',revPick);
+  $('#majorChips').addEventListener('click',revPick);
+
+  $('#revBox').addEventListener('click',function(e){
+    var b=e.target.closest?e.target.closest('button'):null;
+    if(!b) return;
+    if(b.hasAttribute('data-revask')){ revConfirm=true; renderRev(); return; }
+    if(b.hasAttribute('data-revcancel')){ revConfirm=false; renderRev(); return; }
+    if(b.hasAttribute('data-revgo')){
+      revConfirm=false;
+      var it=revItem();
+      renderRev();
+      if(it) revFill(it);
+      return;
+    }
+    if(b.hasAttribute('data-revgroup')){
+      var it2=revItem();
+      if(!it2) return;
+      LS.set(K_GRP,it2.g);
+      renderGroups();
+      var g=groupByKey(it2.g);
+      toast((g?g.name:'계열')+' 권장과목 진단으로 이동했습니다.');
+      try{ $('#gcards').scrollIntoView({behavior:'smooth',block:'center'}); }catch(x){}
+      return;
+    }
+  });
+
+  $('#schFilters').addEventListener('click',function(e){
+    var b=e.target.closest?e.target.closest('[data-fh],[data-fo]'):null;
+    if(!b) return;
+    if(b.hasAttribute('data-fh')){ if(hideOff()) LS.del(K_FH); else LS.set(K_FH,'1'); }
+    if(b.hasAttribute('data-fo')){ if(onlyOn()) LS.del(K_FO); else LS.set(K_FO,'1'); }
+    renderSchool(); renderSections();
+  });
+
+  function markClick(e){
+    var b=e.target.closest?e.target.closest('[data-mark]'):null;
+    if(!b) return;
+    cycleMark(b.getAttribute('data-mark'));
+  }
+  $('#markBox').addEventListener('click',markClick);
+  $('#manualBox').addEventListener('click',markClick);
+
+  $('#markWrap').addEventListener('click',function(e){
+    var b=e.target.closest?e.target.closest('[data-markall]'):null;
+    if(!b) return;
+    var mode=b.getAttribute('data-markall');
+    allSubjects().forEach(function(s){ setSubjState(s.n, mode==='none'?'':mode); });
+    renderSchool(); renderSections(); renderRev();
+    toast(mode==='none'?'개설 표시를 모두 지웠습니다.':(mode==='on'?'모든 과목을 개설로 표시했습니다.':'모든 과목을 미개설로 표시했습니다.'));
+  });
+
+  $('#customList').addEventListener('click',function(e){
+    var b=e.target.closest?e.target.closest('[data-cdel]'):null;
+    if(!b) return;
+    delCustom(b.getAttribute('data-cdel'));
+  });
+
+  function renderCsPickers(){
+    var k=$('#csKind'), g=$('#csGroup');
+    if(k) k.innerHTML=CS_KINDS.map(function(x){ return '<button class="dchip" type="button" data-csk="'+x+'" aria-pressed="'+(csKindSel===x)+'">'+x+'</button>'; }).join('');
+    if(g) g.innerHTML=CS_GROUPS.map(function(x){ return '<button class="dchip" type="button" data-csg="'+x+'" aria-pressed="'+(csGroupSel===x)+'">'+x+'</button>'; }).join('');
+  }
+
+  $('#addSubjBtn').addEventListener('click',function(){
+    var f=$('#addSubjForm');
+    if(!f) return;
+    f.hidden=!f.hidden;
+    if(!f.hidden){ renderCsPickers(); try{ $('#csName').focus(); }catch(e){} }
+  });
+  $('#csCancel').addEventListener('click',function(){ var f=$('#addSubjForm'); if(f) f.hidden=true; });
+  $('#addSubjForm').addEventListener('click',function(e){
+    var b=e.target.closest?e.target.closest('[data-csk],[data-csg]'):null;
+    if(!b) return;
+    if(b.hasAttribute('data-csk')) csKindSel=b.getAttribute('data-csk');
+    else csGroupSel=b.getAttribute('data-csg');
+    renderCsPickers();
+  });
+  $('#csAdd').addEventListener('click',function(){
+    var inp=$('#csName');
+    if(addCustom(inp?inp.value:'',csKindSel,csGroupSel)&&inp) inp.value='';
+  });
+  $('#csName').addEventListener('keydown',function(e){
+    if(e.key==='Enter'){ e.preventDefault(); var b=$('#csAdd'); if(b) b.click(); }
+  });
+
+  $('#ocrFile').addEventListener('change',function(e){
+    var f=e.target.files&&e.target.files[0];
+    if(!f) return;
+    ocrFileObj=f;
+    if(ocrImgURL){ try{ URL.revokeObjectURL(ocrImgURL); }catch(x){} }
+    ocrImgURL=URL.createObjectURL(f);
+    var p=$('#ocrPrev'), im=$('#ocrImg');
+    if(p&&im){ im.src=ocrImgURL; p.hidden=false; }
+    ocrFound=[]; ocrRaw='';
+    renderOcrRes();
+    ocrStatus('사진을 올렸습니다. <b>사진에서 과목 읽기</b>를 눌러 주세요.');
+  });
+  $('#ocrRun').addEventListener('click',function(){ ocrBegin(); });
+  $('#ocrManual').addEventListener('click',function(){ openManual(); toast('사진을 보며 찾은 과목을 눌러 체크하세요.'); });
+  $('#ocrRes').addEventListener('click',function(e){
+    var b=e.target.closest?e.target.closest('button'):null;
+    if(!b) return;
+    if(b.id==='ocrApply') ocrApply(false);
+    else if(b.id==='ocrOnly') ocrApply(true);
+  });
+
   $$('.tab').forEach(function(t){
     t.addEventListener('click',function(){
       var id=t.getAttribute('data-tab');
@@ -3201,7 +4011,8 @@ a.sbtn{text-decoration:none;display:inline-flex;align-items:center;justify-conte
       }
       ks.forEach(function(k){ localStorage.removeItem(k); });
     }catch(e){}
-    seedCalc(); seedPicks(); loadPicks();
+    loadCustom(); rebuildSections(); seedCalc(); seedPicks(); loadPicks();
+    revSel=null; revConfirm=false; ocrFound=[]; ocrRaw=''; manualOpen=false; manualQuery='';
     curGroup=null;
     diagSchool=''; diagG='hum'; diagUgrp=''; dTierSel=0; dCatSel='all'; dStSel='all'; dQuery=''; dShow=20; dOpen={};
     try{ $('#dQ').value=''; }catch(e){}
@@ -3210,6 +4021,11 @@ a.sbtn{text-decoration:none;display:inline-flex;align-items:center;justify-conte
     renderPickAll();
     renderDiagAll();
     renderCmp();
+    if($('#ocrRes')) $('#ocrRes').innerHTML='';
+    if($('#manualBox')) $('#manualBox').innerHTML='';
+    if($('#ocrPrev')) $('#ocrPrev').hidden=true;
+    if($('#addSubjForm')) $('#addSubjForm').hidden=true;
+    ocrStatus('사진을 올리면 준비됩니다.');
     $('#resetBox').hidden=true;
     $('#resetBtn').hidden=false;
     toast('처음 상태로 되돌렸습니다.');
@@ -3217,9 +4033,13 @@ a.sbtn{text-decoration:none;display:inline-flex;align-items:center;justify-conte
 
   /* ================= init ================= */
 
+  loadCustom();
+  rebuildSections();
   seedCalc();
   seedPicks();
   loadPicks();
+  revSel=LS.get(K_REV)||null;
+  renderCsPickers();
   syncGoalInputs();
   renderCalcAll();
   renderPickAll();
